@@ -19,6 +19,7 @@ class cPtr_C_5F_orComposition : public cPtr_AC_5F_machineDefinition {
                                                 Compiler * inCompiler) ;
 
 
+
 //--- START OF USER ZONE 2
 
   public : virtual void computeFromExpression (Compiler * inCompiler,
@@ -55,4 +56,5 @@ class cPtr_C_5F_orComposition : public cPtr_AC_5F_machineDefinition {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 

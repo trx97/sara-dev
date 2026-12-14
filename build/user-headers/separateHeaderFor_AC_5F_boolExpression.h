@@ -17,6 +17,7 @@ class cPtr_AC_5F_boolExpression : public AbstractStrongPtrClass {
   public: void AC_5F_boolExpression_init (Compiler * inCompiler) ;
 
 
+
 //--- START OF USER ZONE 2
 
   public : virtual BinaryDecisionDiagram computeBDD (Compiler * inCompiler,
@@ -42,4 +43,5 @@ class cPtr_AC_5F_boolExpression : public AbstractStrongPtrClass {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
+
 

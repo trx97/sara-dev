@@ -15,13 +15,14 @@ class cPtr_C_5F_machineDefinedByAdditiveModalComp : public cPtr_AC_5F_job {
 
 //--------------------------------- Initializers
   public: void C_5F_machineDefinedByAdditiveModalComp_init_21__21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
-                                                                                        const class GGS_uint & inOperand1,
-                                                                                        const class GGS_uint & inOperand2,
-                                                                                        const class GGS_uint & inOperand3,
+                                                                                        const class GGS_u_33__32_ & inOperand1,
+                                                                                        const class GGS_u_33__32_ & inOperand2,
+                                                                                        const class GGS_u_33__32_ & inOperand3,
                                                                                         const class GGS_M_5F_variablesMap & inOperand4,
                                                                                         const class GGS_M_5F_modesMap & inOperand5,
-                                                                                        const class GGS_ListForModes & inOperand6,
+                                                                                        const class GGS__5B_Mode_5D_ & inOperand6,
                                                                                         Compiler * inCompiler) ;
+
 
 
 //--- START OF USER ZONE 2
@@ -34,12 +35,12 @@ class cPtr_C_5F_machineDefinedByAdditiveModalComp : public cPtr_AC_5F_job {
 //--- END OF USER ZONE 2
 //--- Properties
   public: GGS_lstring mProperty_mMachineName ;
-  public: GGS_uint mProperty_mMachineIndex ;
-  public: GGS_uint mProperty_mInputVariableCount ;
-  public: GGS_uint mProperty_mInputAndInternalVariableCount ;
+  public: GGS_u_33__32_ mProperty_mMachineIndex ;
+  public: GGS_u_33__32_ mProperty_mInputVariableCount ;
+  public: GGS_u_33__32_ mProperty_mInputAndInternalVariableCount ;
   public: GGS_M_5F_variablesMap mProperty_mVariablesMap ;
   public: GGS_M_5F_modesMap mProperty_mModeMap ;
-  public: GGS_ListForModes mProperty_mInclusionList ;
+  public: GGS__5B_Mode_5D_ mProperty_mInclusionList ;
 
 
 //--- Default constructor
@@ -47,12 +48,12 @@ class cPtr_C_5F_machineDefinedByAdditiveModalComp : public cPtr_AC_5F_job {
 
 //--- Constructor
   public: cPtr_C_5F_machineDefinedByAdditiveModalComp (const GGS_lstring & in_mMachineName,
-                                                       const GGS_uint & in_mMachineIndex,
-                                                       const GGS_uint & in_mInputVariableCount,
-                                                       const GGS_uint & in_mInputAndInternalVariableCount,
+                                                       const GGS_u_33__32_ & in_mMachineIndex,
+                                                       const GGS_u_33__32_ & in_mInputVariableCount,
+                                                       const GGS_u_33__32_ & in_mInputAndInternalVariableCount,
                                                        const GGS_M_5F_variablesMap & in_mVariablesMap,
                                                        const GGS_M_5F_modesMap & in_mModeMap,
-                                                       const GGS_ListForModes & in_mInclusionList,
+                                                       const GGS__5B_Mode_5D_ & in_mInclusionList,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
 
@@ -68,4 +69,5 @@ class cPtr_C_5F_machineDefinedByAdditiveModalComp : public cPtr_AC_5F_job {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 

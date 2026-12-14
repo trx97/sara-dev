@@ -5,13 +5,13 @@
 //---------------------------------------------------------------------------*
 
 map @M_variablesMap {
-  public var @uint mIndex
+  public var @u32 mIndex
   #insertSetter insertKey #errorMessage "the '%K' variable has been already declared"
   #searchMethod searchKey #errorMessage "the '%K' variable is not declared"
 }
 
 map @M_stateMap {
-  public var @uint mIndex
+  public var @u32 mIndex
   #insertSetter insertKey #errorMessage "the '%K' state has been already declared"
   #insertSetter defineState #errorMessage "the '%K' state has been already defined"
   #searchMethod searchKey #errorMessage "the '%K' state is not declared"
@@ -19,50 +19,50 @@ map @M_stateMap {
 
 //---------------------------------------------------------------------------*
 
-list @L_translationVector {
-  public var @uint mTargetSlot
+struct @L_translationVectorElement {
+  public var @u32 mTargetSlot
 }
 
 abstract class @AC_boolExpression #generatedInSeparateFile {
 }
 
 class @C_importBoolMachine : @AC_boolExpression {
-  public var @uint mIndexOfImportedMachine
+  public var @u32 mIndexOfImportedMachine
   public var @location mErrorLocation
-  public var @L_translationVector mTranslationVector
+  public var [@L_translationVectorElement] mTranslationVector
 }
 
 class @C_andExpression : @AC_boolExpression {
   public var @AC_boolExpression mLeftExpression
   public var @AC_boolExpression mRightExpression
 }
-  
+
 class @C_orExpression : @AC_boolExpression {
   public var @AC_boolExpression mLeftExpression
   public var @AC_boolExpression mRightExpression
 }
-  
+
 class @C_xorExpression : @AC_boolExpression {
   public var @AC_boolExpression mLeftExpression
   public var @AC_boolExpression mRightExpression
 }
-  
+
 class @C_impliesExpression : @AC_boolExpression  {
   public var @AC_boolExpression mLeftExpression
   public var @AC_boolExpression mRightExpression
 }
-  
+
 class @C_equalExpression : @AC_boolExpression {
   public var @AC_boolExpression mLeftExpression
   public var @AC_boolExpression mRightExpression
 }
-  
+
 class @C_notExpression : @AC_boolExpression {
   public var @AC_boolExpression mExpression
 }
-    
+
 class @C_VariableExpression : @AC_boolExpression {
-  public var @uint mInputVarIndex
+  public var @u32 mInputVarIndex
 }
 
 class @C_trueExpression : @AC_boolExpression {
@@ -73,24 +73,24 @@ class @C_falseExpression : @AC_boolExpression {
 
 //---------------------------------------------------------------------------*
 
-list @L_transitionDefinition {
-  public var @AC_boolExpression mActionExpression
-  public var @location mEndOfExpression
-  public var @uint mTargetStateIndex
+struct @L_transitionDefinitionElement {
+  let @AC_boolExpression mActionExpression
+  let @location mEndOfExpression
+  let @u32 mTargetStateIndex
 }
 
-list @L_stateDefinition {
-  public var @uint mStateIndex
-  public var @AC_boolExpression mStateExpression
-  public var @location mEndOfStateExpression
-  public var @L_transitionDefinition mTransitionsList
+struct @L_stateDefinitionElement {
+  let @u32 mStateIndex
+  let @AC_boolExpression mStateExpression
+  let @location mEndOfStateExpression
+  let [@L_transitionDefinitionElement] mTransitionsList
 }
 
 //---------------------------------------------------------------------------*
 
-list @L_statesDefinitionList {
-  public var @uint mStateIndex
-  public var @location mStateLocation
+struct @L_statesDefinition {
+  let @u32 mStateIndex
+  let @location mStateLocation
 }
 
 //---------------------------------------------------------------------------*
@@ -99,58 +99,58 @@ abstract class @AC_machineDefinition #generatedInSeparateFile {
 }
 
 map @M_modesMap {
-  public var @uint mIndex
+  public var @u32 mIndex
   public var @AC_machineDefinition mModeDefinition
   #insertSetter insertKey #errorMessage "the '%K' mode has been already declared"
   #searchMethod searchKey #errorMessage "the '%K' mode is not declared"
 }
 
-list @ListForModes {
-  public var @uint mSourceMode
-  public var @uint mTargetMode
+struct @Mode {
+  public var @u32 mSourceMode
+  public var @u32 mTargetMode
 }
 
 class @C_substractiveModalCompositionComponent : @AC_machineDefinition {
   public var @M_modesMap mModeMap
-  public var @ListForModes mExclusionList
+  public var [@Mode] mExclusionList
 }
 
 class @C_additiveModalCompositionComponent : @AC_machineDefinition {
   public var @M_modesMap mModeMap
-  public var @ListForModes mInclusionList
+  public var [@Mode] mInclusionList
 }
 
 class @C_trans : @AC_machineDefinition {
   public var @AC_boolExpression mSourceStateExpression
   public var @AC_boolExpression mTargetStateExpression
 }
-  
+
 class @C_importMachine : @AC_machineDefinition {
-  public var @uint mIndexOfImportedMachine
-  public var @L_translationVector mTranslationVector
+  public var @u32 mIndexOfImportedMachine
+  public var [@L_translationVectorElement] mTranslationVector
 }
 
 class @C_explicitAutomatonDefinition : @AC_machineDefinition {
   public var @M_stateMap mStatesMap
-  public var @L_statesDefinitionList mInitialStatesDefinitionList
-  public var @L_statesDefinitionList mTerminalStatesDefinitionList
-  public var @L_stateDefinition mStateDefinitionList
+  public var [@L_statesDefinition] mInitialStatesDefinitionList
+  public var [@L_statesDefinition] mTerminalStatesDefinitionList
+  public var [@L_stateDefinitionElement] mStateDefinitionList
   public var @location mEndOfDefinition
 }
 
  class @C_boolToSeqExpression : @AC_machineDefinition {
    public var @AC_boolExpression mExpression
  }
-  
+
 class @C_existsDefinition : @AC_machineDefinition {
-  public var @uint mPreviousVariableCount
-  public var @uint mTotalVariableCount
+  public var @u32 mPreviousVariableCount
+  public var @u32 mTotalVariableCount
   public var @AC_machineDefinition mOperand
 }
 
 class @C_forallDefinition : @AC_machineDefinition {
-  public var @uint mPreviousVariableCount
-  public var @uint mTotalVariableCount
+  public var @u32 mPreviousVariableCount
+  public var @u32 mTotalVariableCount
   public var @AC_machineDefinition mOperand
 }
 
@@ -196,39 +196,39 @@ class @C_suppressInitialStatesOperation : @AC_machineDefinition {
 
 abstract class @AC_job #generatedInSeparateFile {
 }
- 
+
 class @C_machineDisplayStates : @AC_job {
-  public var @uint mMachineIndex
+  public var @u32 mMachineIndex
 }
 
 class @C_machineDisplayInitialStates : @AC_job {
-  public var @uint mMachineIndex
+  public var @u32 mMachineIndex
 }
 
 class @C_machineDisplayTerminalStates : @AC_job {
-  public var @uint mMachineIndex
+  public var @u32 mMachineIndex
 }
 
 class @C_machineDisplayTransitions : @AC_job {
-  public var @uint mMachineIndex
+  public var @u32 mMachineIndex
 }
 
 class @C_machineCheck : @AC_job {
-  public var @uint mMachineIndex
+  public var @u32 mMachineIndex
   public var @bool mCheckMachineIsBoolean
 }
 
 
 class @C_machineCheckIdentical : @AC_job {
-  public var @uint mMachineIndex1
-  public var @uint mMachineIndex2
+  public var @u32 mMachineIndex1
+  public var @u32 mMachineIndex2
 }
 
 class @C_machineComponent : @AC_job {
   public var @lstring mMachineName
-  public var @uint mMachineIndex
-  public var @uint mInputVariableCount
-  public var @uint mInputAndInternalVariableCount
+  public var @u32 mMachineIndex
+  public var @u32 mInputVariableCount
+  public var @u32 mInputAndInternalVariableCount
   public var @M_variablesMap mVariablesMap
   public var [@string] mNameList
   public var @AC_machineDefinition mDefinition
@@ -236,43 +236,43 @@ class @C_machineComponent : @AC_job {
 
 class @C_machineDefinedByAdditiveModalComp : @AC_job {
   public var @lstring mMachineName
-  public var @uint mMachineIndex
-  public var @uint mInputVariableCount
-  public var @uint mInputAndInternalVariableCount
+  public var @u32 mMachineIndex
+  public var @u32 mInputVariableCount
+  public var @u32 mInputAndInternalVariableCount
   public var @M_variablesMap mVariablesMap
   public var @M_modesMap mModeMap
-  public var @ListForModes mInclusionList
+  public var [@Mode] mInclusionList
 }
 
 class @C_machineDefinedBySubstractiveModalComp : @AC_job {
   public var @lstring mMachineName
-  public var @uint mMachineIndex
-  public var @uint mInputVariableCount
-  public var @uint mInputAndInternalVariableCount
+  public var @u32 mMachineIndex
+  public var @u32 mInputVariableCount
+  public var @u32 mInputAndInternalVariableCount
   public var @M_variablesMap mVariablesMap
   public var @M_modesMap mModeMap
-  public var @ListForModes mExclusionList
+  public var [@Mode] mExclusionList
 }
 
-list @L_inputConfigurationForScenario {
-  public var @luint mInputValue
+struct @L_inputConfigurationForScenarioElement {
+  public var @lu32 mInputValue
 }
 
-list @L_inputScenario {
-  public var @L_inputConfigurationForScenario mInputConfiguration
+struct @L_inputScenarioElement {
+  public var [@L_inputConfigurationForScenarioElement] mInputConfiguration
 }
 
-list @L_scenarioList {
+struct @L_scenario {
   public var @lstring mScenarioTitle
-  public var @L_inputScenario mInputScenario
+  public var [@L_inputScenarioElement] mInputScenario
 }
 
 class @C_scenarioComponent : @AC_job {
-  public var @uint mMachineIndex
-  public var @uint mInputVariableCount
-  public var @uint mInputAndInternalVariableCount
+  public var @u32 mMachineIndex
+  public var @u32 mInputVariableCount
+  public var @u32 mInputAndInternalVariableCount
   public var @M_variablesMap mVariablesMap
-  public var @L_scenarioList mScenarioList
+  public var [@L_scenario] mScenarioList
 }
 
 //class @typeUse_AND : @AC_job {
@@ -285,15 +285,15 @@ class @C_scenarioComponent : @AC_job {
 //}
 //
 //class @typeResize_AND_cache : @AC_job {
-//  @luint mNewSize
+//  @lu32 mNewSize
 //}
 //
 //class @typeResize_ITE_cache : @AC_job {
-//  @luint mNewSize
+//  @lu32 mNewSize
 //}
 //
 //class @typeResizeMap : @AC_job {
-//  @luint mNewSize
+//  @lu32 mNewSize
 //}
 
 class @typeDisplayBDDstats : @AC_job {
@@ -301,16 +301,10 @@ class @typeDisplayBDDstats : @AC_job {
 
 //---------------------------------------------------------------------------*
 
-list @L_jobList {
-  public var @AC_job mComponent
-}
-
-//---------------------------------------------------------------------------*
-
 map @M_machinesMap {
-  public var @uint mIndex
-  public var @uint mInputVariableCount
-  public var @uint mInputAndInternalVariableCount
+  public var @u32 mIndex
+  public var @u32 mInputVariableCount
+  public var @u32 mInputAndInternalVariableCount
   public var @M_variablesMap mVariablesMap
   public var [@string] mNameList
   #insertSetter insertKey #errorMessage "the '%K' machine has been already declared"
@@ -321,14 +315,13 @@ map @M_machinesMap {
 //---------------------------------------------------------------------------*
 
 struct @semanticContext {
-  public var @L_jobList componentsMap
+  public var [@AC_job] componentsMap
   public var @M_machinesMap machinesMap
 }
 
 //---------------------------------------------------------------------------*
 
-extern proc performComputations
-  (let @L_jobList ioJobList)
+extern proc performComputations (let [@AC_job] ioJobList)
 
 //---------------------------------------------------------------------------*
 

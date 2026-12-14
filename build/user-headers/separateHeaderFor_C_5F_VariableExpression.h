@@ -14,8 +14,9 @@ class cPtr_C_5F_VariableExpression : public cPtr_AC_5F_boolExpression {
   #endif
 
 //--------------------------------- Initializers
-  public: void C_5F_VariableExpression_init_21_ (const class GGS_uint & inOperand0,
+  public: void C_5F_VariableExpression_init_21_ (const class GGS_u_33__32_ & inOperand0,
                                                  Compiler * inCompiler) ;
+
 
 
 //--- START OF USER ZONE 2
@@ -27,14 +28,14 @@ class cPtr_C_5F_VariableExpression : public cPtr_AC_5F_boolExpression {
 
 //--- END OF USER ZONE 2
 //--- Properties
-  public: GGS_uint mProperty_mInputVarIndex ;
+  public: GGS_u_33__32_ mProperty_mInputVarIndex ;
 
 
 //--- Default constructor
   public: cPtr_C_5F_VariableExpression (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_C_5F_VariableExpression (const GGS_uint & in_mInputVarIndex,
+  public: cPtr_C_5F_VariableExpression (const GGS_u_33__32_ & in_mInputVarIndex,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) ;
 
@@ -50,4 +51,5 @@ class cPtr_C_5F_VariableExpression : public cPtr_AC_5F_boolExpression {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 

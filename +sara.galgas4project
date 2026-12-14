@@ -1,8 +1,21 @@
-project (0:0:1) -> "sara" {
-  #makefile-unix
-  #makefile-x86linux32-on-macosx
-  #makefile-x86linux64-on-macosx
-  #makefile-win32-on-macosx
-  #MacSwiftApp
-  #applicationBundleBase : "fr.irccyn"
-}
+#version : 0.0.1
+#productName : "sara"
+#makefile-unix
+#makefile-x86linux32-on-macosx
+#makefile-x86linux64-on-macosx
+#makefile-win32-on-macosx
+#macSwiftApp
+#macAppBundleBaseName : "fr.irccyn"
+
+#lexical-style identifier : "Identifiers"
+#lexical-style keyWords : "Key words"
+#lexical-style machineNameStyle : "Machine names"
+#lexical-style delimitors : "Delimitors"
+#lexical-style integerStyle : "Integer constants"
+#lexical-style stringStyle : "Character strings"
+#lexical-style commentStyle : "Comments"
+
+// Utilisé dans le code externe en C++
+#bool-build-option displayBDDvaluesCount : 'c' "display-bdd-values-count" -> "displays values count for every BDD"
+#bool-build-option displayBDDvalues : 'v' "display-bdd-values" -> "displays values for every BDD"
+

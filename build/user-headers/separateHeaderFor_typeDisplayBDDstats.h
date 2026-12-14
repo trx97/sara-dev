@@ -17,6 +17,7 @@ class cPtr_typeDisplayBDDstats : public cPtr_AC_5F_job {
   public: void typeDisplayBDDstats_init (Compiler * inCompiler) ;
 
 
+
 //--- START OF USER ZONE 2
 
   public : virtual void compute (Compiler * inCompiler,
@@ -45,4 +46,5 @@ class cPtr_typeDisplayBDDstats : public cPtr_AC_5F_job {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 

@@ -17,6 +17,7 @@ class cPtr_C_5F_falseExpression : public cPtr_AC_5F_boolExpression {
   public: void C_5F_falseExpression_init (Compiler * inCompiler) ;
 
 
+
 //--- START OF USER ZONE 2
 
   public : virtual BinaryDecisionDiagram computeBDD (Compiler * inCompiler,
@@ -45,4 +46,5 @@ class cPtr_C_5F_falseExpression : public cPtr_AC_5F_boolExpression {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 

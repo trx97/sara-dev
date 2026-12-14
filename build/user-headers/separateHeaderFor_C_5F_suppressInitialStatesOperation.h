@@ -18,6 +18,7 @@ class cPtr_C_5F_suppressInitialStatesOperation : public cPtr_AC_5F_machineDefini
                                                              Compiler * inCompiler) ;
 
 
+
 //--- START OF USER ZONE 2
 
   public : virtual void computeFromExpression (Compiler * inCompiler,
@@ -52,4 +53,5 @@ class cPtr_C_5F_suppressInitialStatesOperation : public cPtr_AC_5F_machineDefini
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 

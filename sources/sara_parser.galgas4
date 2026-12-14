@@ -4,13 +4,13 @@
 //                                                                           *
 //---------------------------------------------------------------------------*
 
-syntax sara_parser (sara_scanner) {
+syntax sara_parser : sara_scanner {
 
 //---------------------------------------------------------------------------*
 
 rule <start_symbol> () {
   var semanticContext =@semanticContext (
-    @L_jobList (),
+    [@AC_job] (),
     @M_machinesMap ()
   )
   repeat
@@ -33,7 +33,7 @@ rule <component>
   ioSemanticContext.machinesMap.searchKey (machineName, ?let machineIndex, ?*, ?*, ?*, ?*)
 //--- Insert into component map
   let @AC_job job = @C_machineDisplayStates ( machineIndex)
-  ioSemanticContext.componentsMap ++= @(job)
+  ioSemanticContext.componentsMap ++= job
 }
 
 //---------------------------------------------------------------------------*
@@ -49,7 +49,7 @@ rule <component>
   ioSemanticContext.machinesMap.searchKey (machineName, ?let machineIndex, ?*, ?*, ?*, ?*)
 //--- Insert into component map
   let @AC_job job = @C_machineDisplayTransitions ( machineIndex)
-  ioSemanticContext.componentsMap ++= @(job)
+  ioSemanticContext.componentsMap ++= job
 }
 
 //---------------------------------------------------------------------------*
@@ -66,7 +66,7 @@ rule <component>
   ioSemanticContext.machinesMap.searchKey (machineName, ?let machineIndex, ?*, ?*, ?*, ?*)
 //--- Insert into component map
   let @AC_job job = @C_machineDisplayInitialStates ( machineIndex)
-  ioSemanticContext.componentsMap ++= @(job)
+  ioSemanticContext.componentsMap ++= job
 }
 
 //---------------------------------------------------------------------------*
@@ -83,7 +83,7 @@ rule <component>
   ioSemanticContext.machinesMap.searchKey (machineName, ?let machineIndex, ?*, ?*, ?*, ?*)
 //--- Insert into component map
   let @AC_job job = @C_machineDisplayTerminalStates ( machineIndex)
-  ioSemanticContext.componentsMap ++= @(job)
+  ioSemanticContext.componentsMap ++= job
 }
 
 //---------------------------------------------------------------------------*
@@ -98,7 +98,7 @@ rule <component>
   ioSemanticContext.machinesMap.searchKey (machineName, ?let machineIndex, ?*, ?*, ?*, ?*)
 //--- Insert into component map
   let @AC_job job = @C_machineCheck ( machineIndex, false)
-  ioSemanticContext.componentsMap ++= @(job)
+  ioSemanticContext.componentsMap ++= job
 }
 
 //---------------------------------------------------------------------------*
@@ -117,7 +117,7 @@ rule <component>
   ioSemanticContext.machinesMap.searchKey (machineName2, ?let machineIndex2, ?*, ?*, ?*, ?*)
 //--- Insert into component map
   let @AC_job job = @C_machineCheckIdentical ( machineIndex1, machineIndex2)
-  ioSemanticContext.componentsMap ++= @(job)
+  ioSemanticContext.componentsMap ++= job
 }
 
 //---------------------------------------------------------------------------*
@@ -132,7 +132,7 @@ rule <component>
   ioSemanticContext.machinesMap.searchKey (machineName, ?let machineIndex, ?*, ?*, ?*, ?*)
 //--- Insert into component map
   let @AC_job job = @C_machineCheck ( machineIndex, true)
-  ioSemanticContext.componentsMap ++= @(job)
+  ioSemanticContext.componentsMap ++= job
 }
 
 //---------------------------------------------------------------------------*
@@ -142,7 +142,7 @@ rule <component>
   $bdd$
   $;$
   let @AC_job job = @typeDisplayBDDstats ()
-  ioSemanticContext.componentsMap ++= @(job)
+  ioSemanticContext.componentsMap ++= job
 }
 
 //---------------------------------------------------------------------------*
@@ -162,7 +162,7 @@ rule <component>
   while
     $,$
   end
-  let @uint inputVariablesCount = variablesMap.count
+  let @u32 inputVariablesCount = variablesMap.count
   $)$
 //--- Parse internal variables
   $($
@@ -177,7 +177,7 @@ rule <component>
     end
   end
   $)$
-  let @uint inputAndInternalVariablesCount = variablesMap.count
+  let @u32 inputAndInternalVariablesCount = variablesMap.count
 //--- Parse output variables
   $($
   repeat
@@ -192,7 +192,7 @@ rule <component>
 //--- Machine definition
   <definition_expression> (ioSemanticContext, !?variablesMap, ?let definition)
 //--- Insert machine into machine map
-  let @uint machineIndex = ioSemanticContext.machinesMap.count
+  let @u32 machineIndex = ioSemanticContext.machinesMap.count
   !?ioSemanticContext.machinesMap.insertKey
     (machineName,
     machineIndex,
@@ -203,7 +203,7 @@ rule <component>
   )
 //--- Insert into component map
   let @AC_job machine = @C_machineComponent ( machineName, machineIndex, inputVariablesCount, inputAndInternalVariablesCount, variablesMap, nameList, definition)
-  ioSemanticContext.componentsMap ++= @(machine)
+  ioSemanticContext.componentsMap ++= machine
   $;$
 }
 
@@ -225,7 +225,7 @@ rule <component>
   while
     $,$
   end
-  let @uint inputVariablesCount = variablesMap.count
+  let @u32 inputVariablesCount = variablesMap.count
   $)$
 //--- Parse internal variables
   $($
@@ -240,7 +240,7 @@ rule <component>
     end
   end
   $)$
-  let @uint inputAndInternalVariablesCount = variablesMap.count
+  let @u32 inputAndInternalVariablesCount = variablesMap.count
 //--- Parse output variables
   $($
   repeat
@@ -259,7 +259,7 @@ rule <component>
     ?let modeMap,
     ?let inclusionList)
 //--- Insert machine into machine map
-  let @uint machineIndex = ioSemanticContext.machinesMap.count
+  let @u32 machineIndex = ioSemanticContext.machinesMap.count
   !?ioSemanticContext.machinesMap.insertKey (machineName, machineIndex, inputVariablesCount, inputAndInternalVariablesCount, variablesMap, nameList)
 //--- Insert into component map
   let @AC_job machine = @C_machineDefinedByAdditiveModalComp (
@@ -270,7 +270,7 @@ rule <component>
    variablesMap,
    modeMap,
    inclusionList)
-  ioSemanticContext.componentsMap ++= @(machine)
+  ioSemanticContext.componentsMap ++= machine
   $;$
 }
 
@@ -292,7 +292,7 @@ rule <component>
   while
     $,$
   end
-  let @uint inputVariablesCount = variablesMap.count
+  let @u32 inputVariablesCount = variablesMap.count
   $)$
 //--- Parse internal variables
   $($
@@ -307,7 +307,7 @@ rule <component>
     end
   end
   $)$
-  let @uint inputAndInternalVariablesCount = variablesMap.count
+  let @u32 inputAndInternalVariablesCount = variablesMap.count
 //--- Parse output variables
   $($
   repeat
@@ -326,7 +326,7 @@ rule <component>
     ?let modeMap,
     ?let exclusionList)
 //--- Insert machine into machine map
-  let @uint machineIndex = ioSemanticContext.machinesMap.count
+  let @u32 machineIndex = ioSemanticContext.machinesMap.count
   !?ioSemanticContext.machinesMap.insertKey (machineName, machineIndex, inputVariablesCount, inputAndInternalVariablesCount, variablesMap, nameList)
 //--- Insert into component map
   let @AC_job machine = @C_machineDefinedBySubstractiveModalComp (
@@ -337,13 +337,13 @@ rule <component>
    variablesMap,
    modeMap,
    exclusionList)
-  ioSemanticContext.componentsMap ++= @(machine)
+  ioSemanticContext.componentsMap ++= machine
   $;$
 }
 //---------------------------------------------------------------------------*
 rule <component> (?!@semanticContext ioSemanticContext ) {
   $scenario$
-  var variablesMap =@M_variablesMap ()
+  var variablesMap = @M_variablesMap ()
 //--- Machine name
   $machineIdf$ (?let machineName)
 //--- Search machine from machine map
@@ -356,12 +356,12 @@ rule <component> (?!@semanticContext ioSemanticContext ) {
   while
     $,$
   end
-  let @uint inputVariablesCount = variablesMap.count
+  let @u32 inputVariablesCount = variablesMap.count
   $)$
 //--- Check correct number of input variables
   if inputVariablesCountFromDefinition != inputVariablesCount then
-    error (@location.here : "This declaration names " + inputVariablesCount.string
-      + " input variable(s), but machine definition names " + inputVariablesCountFromDefinition.string + " input variable(s)")
+    error @location.here : "This declaration names " + inputVariablesCount.string
+      + " input variable(s), but machine definition names " + inputVariablesCountFromDefinition.string + " input variable(s)"
   end
 //--- Parse internal variables
   $($
@@ -376,10 +376,10 @@ rule <component> (?!@semanticContext ioSemanticContext ) {
   end
   $)$
 //--- Check correct number of internal variables
-  let @uint inputAndInternalVariablesCount = variablesMap.count
+  let @u32 inputAndInternalVariablesCount = variablesMap.count
   if inputAndInternalVariablesCountFromDefinition != inputAndInternalVariablesCount then
-    error (@location.here : "This declaration names " + inputAndInternalVariablesCount.string
-      + " input and internal variable(s), but machine definition names " + inputAndInternalVariablesCountFromDefinition.string + " input and internal variable(s)")
+    error @location.here : "This declaration names " + inputAndInternalVariablesCount.string
+      + " input and internal variable(s), but machine definition names " + inputAndInternalVariablesCountFromDefinition.string + " input and internal variable(s)"
   end
 //--- Parse output variables
   $($
@@ -391,31 +391,31 @@ rule <component> (?!@semanticContext ioSemanticContext ) {
   end
   $)$
 //--- Check correct number of internal variables
-  let @uint outputVariablesCount = variablesMap.count
-  let @uint outputVariablesCountFromDefinition = variablesMapFromDefinition.count
+  let @u32 outputVariablesCount = variablesMap.count
+  let @u32 outputVariablesCountFromDefinition = variablesMapFromDefinition.count
   if outputVariablesCountFromDefinition != outputVariablesCount then
-    error (@location.here : "This declaration names " + outputVariablesCount.string
-      + " variables, but machine definition names " + outputVariablesCountFromDefinition.string + " variables")
+    error @location.here : "This declaration names " + outputVariablesCount.string
+      + " variables, but machine definition names " + outputVariablesCountFromDefinition.string + " variables"
   end
   ${$
-  var scenarioList =@L_scenarioList ()
+  var scenarioList = [@L_scenario] ()
   repeat
     $literal_string$ (? let scenarioTitle)
-    var inputScenario =@L_inputScenario ()
+    var inputScenario = [@L_inputScenarioElement] ()
     repeat
       $:$
-      var inputConfigurationForScenario =@L_inputConfigurationForScenario ()
+      var inputConfigurationForScenario = [@L_inputConfigurationForScenarioElement] ()
       repeat
        $literal_integer$  (? let v)
-       if v.uint > 1 then
-         error (v : "this value is not a  binary digit")
+       if v.u32 > 1 then
+         error v : "this value is not a  binary digit"
        end
        inputConfigurationForScenario ++= @(v)
       while
        $,$
       end
       if inputVariablesCount != inputConfigurationForScenario.count then
-        error (@location.here : "this input configuration names " + inputConfigurationForScenario.count.string + " input variable(s), instead of " + inputVariablesCount.string)
+        error @location.here : "this input configuration names " + inputConfigurationForScenario.count.string + " input variable(s), instead of " + inputVariablesCount.string
       end
       inputScenario ++= @(inputConfigurationForScenario)
     while
@@ -427,7 +427,7 @@ rule <component> (?!@semanticContext ioSemanticContext ) {
   $}$
 //--- Insert job into job list
   let @AC_job machine = @C_scenarioComponent ( machineIndex, inputVariablesCount, inputAndInternalVariablesCount, variablesMap, scenarioList)
-  ioSemanticContext.componentsMap ++= @(machine)
+  ioSemanticContext.componentsMap ++= machine
 }
 
 //---------------------------------------------------------------------------*
@@ -533,7 +533,7 @@ rule <io_primary>
   !@AC_boolExpression outExpression ) {
   $machineIdf$ (?let machineIdentifier)
   inSemanticContext.machinesMap.searchKey (machineIdentifier, ?let indexOfImportedMachine, ?let machineInputVariableCount, ?let machineInputAndInternalVariableCount, ?let machineVariablesMap, ?*)
-  var translationVector =@L_translationVector ()
+  var translationVector = [@L_translationVectorElement] ()
 //--- Parse input variables
   $($
   repeat
@@ -544,10 +544,10 @@ rule <io_primary>
     $,$
   end
   $)$
-  let @uint inputVariablesCount = translationVector.count
+  let @u32 inputVariablesCount = translationVector.count
   if inputVariablesCount != machineInputVariableCount then
-    error (@location.here : "The '$" + machineIdentifier + "' machine defines " + machineInputVariableCount.string
-    + " input variable(s), but this operand defines " + inputVariablesCount.string + " input variable(s)")
+    error @location.here : "The '$" + machineIdentifier + "' machine defines " + machineInputVariableCount.string
+    + " input variable(s), but this operand defines " + inputVariablesCount.string + " input variable(s)"
   end
 //--- Parse internal variables
   $($
@@ -562,10 +562,10 @@ rule <io_primary>
     end
   end
   $)$
-  let @uint inputAndInternalVariablesCount = translationVector.count
+  let @u32 inputAndInternalVariablesCount = translationVector.count
   if inputAndInternalVariablesCount != machineInputAndInternalVariableCount then
-    error (@location.here : "The '$" + machineIdentifier.string + "' machine defines " + machineInputAndInternalVariableCount.string
-    + " input and internal variable(s), but this operand defines " + inputAndInternalVariablesCount.string + " input and internal variable(s)")
+    error @location.here : "The '$" + machineIdentifier.string + "' machine defines " + machineInputAndInternalVariableCount.string
+    + " input and internal variable(s), but this operand defines " + inputAndInternalVariablesCount.string + " input and internal variable(s)"
   end
 //--- Parse output variables
   $($
@@ -577,11 +577,11 @@ rule <io_primary>
     $,$
   end
   $)$
-  let @uint allVariablesCount = translationVector.count
-  let @uint machineAllVariablesCount = machineVariablesMap.count
+  let @u32 allVariablesCount = translationVector.count
+  let @u32 machineAllVariablesCount = machineVariablesMap.count
   if allVariablesCount != machineAllVariablesCount then
-    error (@location.here : "The '$" + machineIdentifier.string + "' machine defines " + machineAllVariablesCount.string
-    + " variables, but this operand defines " + allVariablesCount.string + " variables")
+    error @location.here : "The '$" + machineIdentifier.string + "' machine defines " + machineAllVariablesCount.string
+    + " variables, but this operand defines " + allVariablesCount.string + " variables"
   end
   outExpression = @C_importBoolMachine (
     indexOfImportedMachine,
@@ -641,9 +641,9 @@ rule <modalcompadd_definition>
   (let @semanticContext inSemanticContext,
   ?!@M_variablesMap variablesMap,
   !@M_modesMap outModeMap,
-  !@ListForModes outInclusionList ) {
+  ![@Mode] outInclusionList ) {
   outModeMap = @M_modesMap ()
-  outInclusionList = @ListForModes ()
+  outInclusionList = [@Mode] ()
   repeat
     $identifier$ (?let modeName)
     $:$
@@ -675,9 +675,9 @@ rule <modalcompsub_definition>
   (let @semanticContext inSemanticContext,
   ?!@M_variablesMap variablesMap,
   !@M_modesMap outModeMap,
-  !@ListForModes outExclusionList ) {
+  ![@Mode] outExclusionList ) {
   outModeMap = @M_modesMap ()
-  outExclusionList = @ListForModes ()
+  outExclusionList = [@Mode] ()
   repeat
     $identifier$ (?let modeName)
     $:$
@@ -717,7 +717,7 @@ rule <definition_expression_factor>
     $)$
   or
     var @M_variablesMap extendedVariablesMap = variablesMap
-    let @uint previousVariableCount = extendedVariablesMap.count
+    let @u32 previousVariableCount = extendedVariablesMap.count
     $?$
     repeat
       $identifier$ (?let variableName)
@@ -725,14 +725,14 @@ rule <definition_expression_factor>
     while
       $,$
     end
-    let @uint actualVariableCount = extendedVariablesMap.count
+    let @u32 actualVariableCount = extendedVariablesMap.count
     $($
     <definition_expression> (inSemanticContext, !?extendedVariablesMap, ?let def)
     $)$
     outDefinition = @C_existsDefinition ( previousVariableCount, actualVariableCount, def)
   or
     var @M_variablesMap extendedVariablesMap = variablesMap
-    let @uint previousVariableCount = extendedVariablesMap.count
+    let @u32 previousVariableCount = extendedVariablesMap.count
     $!$
     repeat
       $identifier$ (?let variableName)
@@ -740,7 +740,7 @@ rule <definition_expression_factor>
     while
       $,$
     end
-    let @uint actualVariableCount = extendedVariablesMap.count
+    let @u32 actualVariableCount = extendedVariablesMap.count
     $($
     <definition_expression> (inSemanticContext, !?extendedVariablesMap, ?let def)
     $)$
@@ -810,7 +810,7 @@ rule <definition_expression_factor>
   !@AC_machineDefinition outDefinition ) {
   $machineIdf$ (?let machineIdentifier)
   inSemanticContext.machinesMap.searchKey (machineIdentifier, ?let indexOfImportedMachine, ?let machineInputVariableCount, ?let machineInputAndInternalVariableCount, ?let machineVariablesMap, ?*)
-  var translationVector =@L_translationVector ()
+  var translationVector = [@L_translationVectorElement] ()
 //--- Parse input variables
   $($
   repeat
@@ -821,10 +821,10 @@ rule <definition_expression_factor>
     $,$
   end
   $)$
-  let @uint inputVariablesCount = translationVector.count
+  let @u32 inputVariablesCount = translationVector.count
   if inputVariablesCount != machineInputVariableCount then
-    error (@location.here : "The '$" + machineIdentifier.string + "' machine defines " + machineInputVariableCount.string
-    + " input variable(s), but this operand defines " + inputVariablesCount.string + " input variable(s)")
+    error @location.here : "The '$" + machineIdentifier.string + "' machine defines " + machineInputVariableCount.string
+    + " input variable(s), but this operand defines " + inputVariablesCount.string + " input variable(s)"
   end
 //--- Parse internal variables
   $($
@@ -839,10 +839,10 @@ rule <definition_expression_factor>
     end
   end
   $)$
-  let @uint inputAndInternalVariablesCount = translationVector.count
+  let @u32 inputAndInternalVariablesCount = translationVector.count
   if inputAndInternalVariablesCount != machineInputAndInternalVariableCount then
-    error (@location.here : "The '$" + machineIdentifier.string + "' machine defines " + machineInputAndInternalVariableCount.string
-    + " input and internal variable(s), but this operand defines " + inputAndInternalVariablesCount.string + " input and internal variable(s)")
+    error @location.here : "The '$" + machineIdentifier.string + "' machine defines " + machineInputAndInternalVariableCount.string
+    + " input and internal variable(s), but this operand defines " + inputAndInternalVariablesCount.string + " input and internal variable(s)"
   end
 //--- Parse output variables
   $($
@@ -854,11 +854,11 @@ rule <definition_expression_factor>
     $,$
   end
   $)$
-  let @uint allVariablesCount = translationVector.count
-  let @uint machineAllVariablesCount = machineVariablesMap.count
+  let @u32 allVariablesCount = translationVector.count
+  let @u32 machineAllVariablesCount = machineVariablesMap.count
   if allVariablesCount != machineAllVariablesCount then
-    error (@location.here : "The '$" + machineIdentifier.string + "' machine defines " + machineAllVariablesCount.string
-    + " variables, but this operand defines " + allVariablesCount.string + " variables")
+    error @location.here : "The '$" + machineIdentifier.string + "' machine defines " + machineAllVariablesCount.string
+    + " variables, but this operand defines " + allVariablesCount.string + " variables"
   end
   outDefinition = @C_importMachine ( indexOfImportedMachine, translationVector)
 }
@@ -872,7 +872,7 @@ rule <explicit_automaton>
   ?!@M_variablesMap variablesMap,
   !@AC_machineDefinition outDefinition ) {
   var statesMap =@M_stateMap ()
-  var stateDefinitionList =@L_stateDefinition ()
+  var stateDefinitionList = [@L_stateDefinitionElement] ()
   $auto$
   ${$
 //--- States declaration
@@ -885,7 +885,7 @@ rule <explicit_automaton>
   end
   $;$
 //--- Initial states
-  var initialStatesDefinitionList =@L_statesDefinitionList ()
+  var initialStatesDefinitionList = [@L_statesDefinition] ()
   $first$
   repeat
     $identifier$ (?let initialState)
@@ -896,7 +896,7 @@ rule <explicit_automaton>
   end
   $;$
 //--- terminal states
-  var terminalStatesDefinitionList =@L_statesDefinitionList ()
+  var terminalStatesDefinitionList = [@L_statesDefinition] ()
   select
   or
     $last$
@@ -922,7 +922,7 @@ rule <explicit_automaton>
     let @location endOfStateExpression = @location.here
     ${$
   //--- Parse state transition
-    var transitionsList =@L_transitionDefinition ()
+    var transitionsList = [@L_transitionDefinitionElement] ()
     repeat
     while
       <io_bool_expression> (inSemanticContext, !?variablesMap, ?let transitionInputExpression)
@@ -941,7 +941,7 @@ rule <explicit_automaton>
 //--- Check all states are defined
   for state in statesMap do
     if not stateDefinitionMap.contains (state.lkey.string) then
-      error (@location.here : "'" + state.lkey + "' state is not described")
+      error @location.here : "'" + state.lkey + "' state is not described"
     end
   end
 //--- End of input source

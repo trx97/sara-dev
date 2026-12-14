@@ -14,9 +14,10 @@ class cPtr_C_5F_machineCheckIdentical : public cPtr_AC_5F_job {
   #endif
 
 //--------------------------------- Initializers
-  public: void C_5F_machineCheckIdentical_init_21__21_ (const class GGS_uint & inOperand0,
-                                                        const class GGS_uint & inOperand1,
+  public: void C_5F_machineCheckIdentical_init_21__21_ (const class GGS_u_33__32_ & inOperand0,
+                                                        const class GGS_u_33__32_ & inOperand1,
                                                         Compiler * inCompiler) ;
+
 
 
 //--- START OF USER ZONE 2
@@ -28,16 +29,16 @@ class cPtr_C_5F_machineCheckIdentical : public cPtr_AC_5F_job {
 
 //--- END OF USER ZONE 2
 //--- Properties
-  public: GGS_uint mProperty_mMachineIndex_31_ ;
-  public: GGS_uint mProperty_mMachineIndex_32_ ;
+  public: GGS_u_33__32_ mProperty_mMachineIndex_31_ ;
+  public: GGS_u_33__32_ mProperty_mMachineIndex_32_ ;
 
 
 //--- Default constructor
   public: cPtr_C_5F_machineCheckIdentical (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_C_5F_machineCheckIdentical (const GGS_uint & in_mMachineIndex_31_,
-                                           const GGS_uint & in_mMachineIndex_32_,
+  public: cPtr_C_5F_machineCheckIdentical (const GGS_u_33__32_ & in_mMachineIndex_31_,
+                                           const GGS_u_33__32_ & in_mMachineIndex_32_,
                                            Compiler * inCompiler
                                            COMMA_LOCATION_ARGS) ;
 
@@ -53,4 +54,5 @@ class cPtr_C_5F_machineCheckIdentical : public cPtr_AC_5F_job {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 

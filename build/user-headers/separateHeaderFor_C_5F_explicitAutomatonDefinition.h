@@ -15,11 +15,12 @@ class cPtr_C_5F_explicitAutomatonDefinition : public cPtr_AC_5F_machineDefinitio
 
 //--------------------------------- Initializers
   public: void C_5F_explicitAutomatonDefinition_init_21__21__21__21__21_ (const class GGS_M_5F_stateMap & inOperand0,
-                                                                          const class GGS_L_5F_statesDefinitionList & inOperand1,
-                                                                          const class GGS_L_5F_statesDefinitionList & inOperand2,
-                                                                          const class GGS_L_5F_stateDefinition & inOperand3,
+                                                                          const class GGS__5B_L_5F_statesDefinition_5D_ & inOperand1,
+                                                                          const class GGS__5B_L_5F_statesDefinition_5D_ & inOperand2,
+                                                                          const class GGS__5B_L_5F_stateDefinitionElement_5D_ & inOperand3,
                                                                           const class GGS_location & inOperand4,
                                                                           Compiler * inCompiler) ;
+
 
 
 //--- START OF USER ZONE 2
@@ -34,9 +35,9 @@ class cPtr_C_5F_explicitAutomatonDefinition : public cPtr_AC_5F_machineDefinitio
 //--- END OF USER ZONE 2
 //--- Properties
   public: GGS_M_5F_stateMap mProperty_mStatesMap ;
-  public: GGS_L_5F_statesDefinitionList mProperty_mInitialStatesDefinitionList ;
-  public: GGS_L_5F_statesDefinitionList mProperty_mTerminalStatesDefinitionList ;
-  public: GGS_L_5F_stateDefinition mProperty_mStateDefinitionList ;
+  public: GGS__5B_L_5F_statesDefinition_5D_ mProperty_mInitialStatesDefinitionList ;
+  public: GGS__5B_L_5F_statesDefinition_5D_ mProperty_mTerminalStatesDefinitionList ;
+  public: GGS__5B_L_5F_stateDefinitionElement_5D_ mProperty_mStateDefinitionList ;
   public: GGS_location mProperty_mEndOfDefinition ;
 
 
@@ -45,9 +46,9 @@ class cPtr_C_5F_explicitAutomatonDefinition : public cPtr_AC_5F_machineDefinitio
 
 //--- Constructor
   public: cPtr_C_5F_explicitAutomatonDefinition (const GGS_M_5F_stateMap & in_mStatesMap,
-                                                 const GGS_L_5F_statesDefinitionList & in_mInitialStatesDefinitionList,
-                                                 const GGS_L_5F_statesDefinitionList & in_mTerminalStatesDefinitionList,
-                                                 const GGS_L_5F_stateDefinition & in_mStateDefinitionList,
+                                                 const GGS__5B_L_5F_statesDefinition_5D_ & in_mInitialStatesDefinitionList,
+                                                 const GGS__5B_L_5F_statesDefinition_5D_ & in_mTerminalStatesDefinitionList,
+                                                 const GGS__5B_L_5F_stateDefinitionElement_5D_ & in_mStateDefinitionList,
                                                  const GGS_location & in_mEndOfDefinition,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
@@ -64,4 +65,5 @@ class cPtr_C_5F_explicitAutomatonDefinition : public cPtr_AC_5F_machineDefinitio
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 

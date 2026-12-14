@@ -14,10 +14,11 @@ class cPtr_C_5F_importBoolMachine : public cPtr_AC_5F_boolExpression {
   #endif
 
 //--------------------------------- Initializers
-  public: void C_5F_importBoolMachine_init_21__21__21_ (const class GGS_uint & inOperand0,
+  public: void C_5F_importBoolMachine_init_21__21__21_ (const class GGS_u_33__32_ & inOperand0,
                                                         const class GGS_location & inOperand1,
-                                                        const class GGS_L_5F_translationVector & inOperand2,
+                                                        const class GGS__5B_L_5F_translationVectorElement_5D_ & inOperand2,
                                                         Compiler * inCompiler) ;
+
 
 
 //--- START OF USER ZONE 2
@@ -29,18 +30,18 @@ class cPtr_C_5F_importBoolMachine : public cPtr_AC_5F_boolExpression {
 
 //--- END OF USER ZONE 2
 //--- Properties
-  public: GGS_uint mProperty_mIndexOfImportedMachine ;
+  public: GGS_u_33__32_ mProperty_mIndexOfImportedMachine ;
   public: GGS_location mProperty_mErrorLocation ;
-  public: GGS_L_5F_translationVector mProperty_mTranslationVector ;
+  public: GGS__5B_L_5F_translationVectorElement_5D_ mProperty_mTranslationVector ;
 
 
 //--- Default constructor
   public: cPtr_C_5F_importBoolMachine (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_C_5F_importBoolMachine (const GGS_uint & in_mIndexOfImportedMachine,
+  public: cPtr_C_5F_importBoolMachine (const GGS_u_33__32_ & in_mIndexOfImportedMachine,
                                        const GGS_location & in_mErrorLocation,
-                                       const GGS_L_5F_translationVector & in_mTranslationVector,
+                                       const GGS__5B_L_5F_translationVectorElement_5D_ & in_mTranslationVector,
                                        Compiler * inCompiler
                                        COMMA_LOCATION_ARGS) ;
 
@@ -56,4 +57,5 @@ class cPtr_C_5F_importBoolMachine : public cPtr_AC_5F_boolExpression {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 

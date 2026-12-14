@@ -47,7 +47,7 @@ struct SettingsView : View {
 
   enum SidebarItem {
     case commandLineOptions
-    case sara_scanner_0
+    case editorSettings
     case allocationDebugView
   }
 
@@ -61,15 +61,14 @@ struct SettingsView : View {
     NavigationSplitView {
       List(selection: self.$mSelection) {
         Text ("Options").tag (SidebarItem.commandLineOptions)
-
-        Text ("Source").tag (SidebarItem.sara_scanner_0)
+        Text ("Editor Settings").tag (SidebarItem.editorSettings)
         Text ("Allocation Debug").tag (SidebarItem.allocationDebugView)
       }
       .toolbar (removing: .sidebarToggle)
     } detail: {
       switch self.mSelection {
         case .commandLineOptions : OptionView ()
-        case .sara_scanner_0 : SettingViewFor_sara_scanner ()
+        case .editorSettings : EditorSettingView ()
         case .allocationDebugView : AllocationDebugView ()
       }
     }

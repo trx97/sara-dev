@@ -15,8 +15,9 @@ class cPtr_C_5F_additiveModalCompositionComponent : public cPtr_AC_5F_machineDef
 
 //--------------------------------- Initializers
   public: void C_5F_additiveModalCompositionComponent_init_21__21_ (const class GGS_M_5F_modesMap & inOperand0,
-                                                                    const class GGS_ListForModes & inOperand1,
+                                                                    const class GGS__5B_Mode_5D_ & inOperand1,
                                                                     Compiler * inCompiler) ;
+
 
 
 //--- START OF USER ZONE 2
@@ -31,7 +32,7 @@ class cPtr_C_5F_additiveModalCompositionComponent : public cPtr_AC_5F_machineDef
 //--- END OF USER ZONE 2
 //--- Properties
   public: GGS_M_5F_modesMap mProperty_mModeMap ;
-  public: GGS_ListForModes mProperty_mInclusionList ;
+  public: GGS__5B_Mode_5D_ mProperty_mInclusionList ;
 
 
 //--- Default constructor
@@ -39,7 +40,7 @@ class cPtr_C_5F_additiveModalCompositionComponent : public cPtr_AC_5F_machineDef
 
 //--- Constructor
   public: cPtr_C_5F_additiveModalCompositionComponent (const GGS_M_5F_modesMap & in_mModeMap,
-                                                       const GGS_ListForModes & in_mInclusionList,
+                                                       const GGS__5B_Mode_5D_ & in_mInclusionList,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
 
@@ -55,4 +56,5 @@ class cPtr_C_5F_additiveModalCompositionComponent : public cPtr_AC_5F_machineDef
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 

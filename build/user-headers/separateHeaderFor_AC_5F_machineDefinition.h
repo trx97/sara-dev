@@ -17,6 +17,7 @@ class cPtr_AC_5F_machineDefinition : public AbstractStrongPtrClass {
   public: void AC_5F_machineDefinition_init (Compiler * inCompiler) ;
 
 
+
 //--- START OF USER ZONE 2
 
   public : virtual void computeFromExpression (Compiler * inCompiler,
@@ -44,4 +45,5 @@ class cPtr_AC_5F_machineDefinition : public AbstractStrongPtrClass {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override = 0 ;
 
 } ;
+
 

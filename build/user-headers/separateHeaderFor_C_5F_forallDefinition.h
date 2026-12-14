@@ -14,10 +14,11 @@ class cPtr_C_5F_forallDefinition : public cPtr_AC_5F_machineDefinition {
   #endif
 
 //--------------------------------- Initializers
-  public: void C_5F_forallDefinition_init_21__21__21_ (const class GGS_uint & inOperand0,
-                                                       const class GGS_uint & inOperand1,
+  public: void C_5F_forallDefinition_init_21__21__21_ (const class GGS_u_33__32_ & inOperand0,
+                                                       const class GGS_u_33__32_ & inOperand1,
                                                        const class GGS_AC_5F_machineDefinition & inOperand2,
                                                        Compiler * inCompiler) ;
+
 
 
 //--- START OF USER ZONE 2
@@ -31,8 +32,8 @@ class cPtr_C_5F_forallDefinition : public cPtr_AC_5F_machineDefinition {
 
 //--- END OF USER ZONE 2
 //--- Properties
-  public: GGS_uint mProperty_mPreviousVariableCount ;
-  public: GGS_uint mProperty_mTotalVariableCount ;
+  public: GGS_u_33__32_ mProperty_mPreviousVariableCount ;
+  public: GGS_u_33__32_ mProperty_mTotalVariableCount ;
   public: GGS_AC_5F_machineDefinition mProperty_mOperand ;
 
 
@@ -40,8 +41,8 @@ class cPtr_C_5F_forallDefinition : public cPtr_AC_5F_machineDefinition {
   public: cPtr_C_5F_forallDefinition (Compiler * inCompiler COMMA_LOCATION_ARGS) ;
 
 //--- Constructor
-  public: cPtr_C_5F_forallDefinition (const GGS_uint & in_mPreviousVariableCount,
-                                      const GGS_uint & in_mTotalVariableCount,
+  public: cPtr_C_5F_forallDefinition (const GGS_u_33__32_ & in_mPreviousVariableCount,
+                                      const GGS_u_33__32_ & in_mTotalVariableCount,
                                       const GGS_AC_5F_machineDefinition & in_mOperand,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) ;
@@ -58,4 +59,5 @@ class cPtr_C_5F_forallDefinition : public cPtr_AC_5F_machineDefinition {
   public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
 
 } ;
+
 

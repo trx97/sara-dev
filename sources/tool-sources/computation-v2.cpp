@@ -33,7 +33,7 @@ computeBDD (Compiler * /* inCompiler */,
             const GenericArray <C_saraMachine> & /* inSaraSystemArray */,
             const uint32_t /* inVariablesCount */,
             const uint32_t inBDDslotOffset) const {
-  return BinaryDecisionDiagram ( (mProperty_mInputVarIndex.uintValue () + inBDDslotOffset), true) ;
+  return BinaryDecisionDiagram ( (mProperty_mInputVarIndex.u32 () + inBDDslotOffset), true) ;
 }
 
 //---------------------------------------------------------------------------*
@@ -140,7 +140,7 @@ computeBDD (Compiler * inCompiler,
             const uint32_t /* inVariablesCount */,
             const uint32_t /* inBDDslotOffset */) const {
 //--- Get index of imported machine
-  const int32_t indexOfImportedMachine = (int32_t) mProperty_mIndexOfImportedMachine.uintValue () ;
+  const int32_t indexOfImportedMachine = (int32_t) mProperty_mIndexOfImportedMachine.u32 () ;
 //--- Check that imported machine is actually boolean
   const BinaryDecisionDiagram initialStatesOfImportedMachine = inSaraSystemArray (indexOfImportedMachine COMMA_HERE).mInitialStatesBDD ;
   const BinaryDecisionDiagram terminalStatesOfImportedMachine = inSaraSystemArray (indexOfImportedMachine COMMA_HERE).mTerminalStatesBDD ;
@@ -158,10 +158,10 @@ computeBDD (Compiler * inCompiler,
 //--- Construct substitution arraies
   uint32_t * statesSubstitutionArray = NULL ;
   macroMyNewPODArray (statesSubstitutionArray, uint32_t, importedMachineVariableCount) ;
-  UpEnumerator_L_5F_translationVector e (mProperty_mTranslationVector) ;
+  UpEnumerator__5B_L_5F_translationVectorElement_5D_ e (mProperty_mTranslationVector) ;
   int32_t index = 0 ;
   while (e.hasCurrentObject ()) {
-    statesSubstitutionArray [index] =  e.current_mTargetSlot (HERE).uintValue () ;
+    statesSubstitutionArray [index] =  e.current (HERE).mProperty_mTargetSlot.u32 () ;
     e.gotoNextObject () ;
     index ++ ;
   }
@@ -205,19 +205,19 @@ void swap (C_saraMachine & ioOperand1,
 
 //---------------------------------------------------------------------------*
 
-void routine_performComputations_3F_ (const GGS_L_5F_jobList inComponentMap,
+void routine_performComputations_3F_ (const GGS__5B_AC_5F_job_5D_ inComponentMap,
                                       Compiler * inCompiler
                                       COMMA_UNUSED_LOCATION_ARGS) {
   if (totalErrorCount () == 0) {
     GenericArray <C_saraMachine> saraSystemArray (0 COMMA_HERE) ;
   //--- Options
-    const bool displayBDDvaluesCount = gOption_sara_5F_cli_5F_options_displayBDDvaluesCount.mValue ;
-    const bool displayBDDvalues = gOption_sara_5F_cli_5F_options_displayBDDvalues.mValue ;
+    const bool displayBDDvaluesCount = gBuildOption_displayBDDvaluesCount.mValue ;
+    const bool displayBDDvalues = gBuildOption_displayBDDvalues.mValue ;
   //--- Loop for each component
-    UpEnumerator_L_5F_jobList currentComponent (inComponentMap) ;
+    UpEnumerator__5B_AC_5F_job_5D_ currentComponent (inComponentMap) ;
     while (currentComponent.hasCurrentObject ()) {
       C_saraMachine system ;
-      auto p = (const cPtr_AC_5F_job *) currentComponent.current_mComponent (HERE).ptr () ;
+      auto p = (const cPtr_AC_5F_job *) currentComponent.current (HERE).ptr () ;
       p->compute (inCompiler, saraSystemArray, displayBDDvaluesCount, displayBDDvalues) ;
       fflush (stdout) ;
       currentComponent.gotoNextObject () ;
@@ -238,10 +238,10 @@ compute (Compiler * inCompiler,
   C_saraMachine machine ;
   machine.mMachineName = mProperty_mMachineName.mProperty_string.stringValue () ;
 //--- Build input variables array names
-  const uint32_t inputVariablesCount = mProperty_mInputVariableCount.uintValue () ;
+  const uint32_t inputVariablesCount = mProperty_mInputVariableCount.u32 () ;
   machine.mInputVariablesCount = inputVariablesCount ;
   const uint32_t variableCount = uint32_t (mProperty_mVariablesMap.count ()) ;
-  const uint32_t inputAndInternalVariablesCount = mProperty_mInputAndInternalVariableCount.uintValue () ;
+  const uint32_t inputAndInternalVariablesCount = mProperty_mInputAndInternalVariableCount.u32 () ;
   machine.mInputAndInternalVariablesCount = inputAndInternalVariablesCount ;
   { GenericArray <String> variableNamesArray ((int32_t) variableCount, "" COMMA_HERE) ;
     swap (machine.mNamesArray, variableNamesArray) ;
@@ -408,8 +408,8 @@ compute (Compiler * /* inCompiler */,
          const bool /* inDisplayBDDvaluesCount */,
          const bool /* inDisplayBDDvalues */) const {
 //--- Get machine index
-  const int32_t machineIndex1 = (int32_t) mProperty_mMachineIndex_31_.uintValue () ;
-  const int32_t machineIndex2 = (int32_t) mProperty_mMachineIndex_32_.uintValue () ;
+  const int32_t machineIndex1 = (int32_t) mProperty_mMachineIndex_31_.u32 () ;
+  const int32_t machineIndex2 = (int32_t) mProperty_mMachineIndex_32_.u32 () ;
   const C_saraMachine & machine1 = ioSaraSystemArray (machineIndex1 COMMA_HERE) ;
   const C_saraMachine & machine2 = ioSaraSystemArray (machineIndex2 COMMA_HERE) ;
   gCout.appendString ("------------------ Checking '") ;
@@ -503,7 +503,7 @@ compute (Compiler * /* inCompiler */,
          const bool /* inDisplayBDDvaluesCount */,
          const bool /* inDisplayBDDvalues */) const {
 //--- Get machine index
-  const int32_t machineIndex = (int32_t) mProperty_mMachineIndex.uintValue () ;
+  const int32_t machineIndex = (int32_t) mProperty_mMachineIndex.u32 () ;
   const C_saraMachine & machine = ioSaraSystemArray (machineIndex COMMA_HERE) ;
   gCout.appendString ("------------------ States of '") ;
   gCout.appendString (machine.mMachineName) ;
@@ -523,7 +523,7 @@ compute (Compiler * /* inCompiler */,
          const bool /* inDisplayBDDvaluesCount */,
          const bool /* inDisplayBDDvalues */) const {
 //--- Get machine index
-  const int32_t machineIndex = (int32_t) mProperty_mMachineIndex.uintValue () ;
+  const int32_t machineIndex = (int32_t) mProperty_mMachineIndex.u32 () ;
   const C_saraMachine & machine = ioSaraSystemArray (machineIndex COMMA_HERE) ;
   gCout.appendString ("------------------ First states of '") ;
   gCout.appendString (machine.mMachineName) ;
@@ -543,7 +543,7 @@ compute (Compiler * /* inCompiler */,
          const bool /* inDisplayBDDvaluesCount */,
          const bool /* inDisplayBDDvalues */) const {
 //--- Get machine index
-  const int32_t machineIndex = (int32_t) mProperty_mMachineIndex.uintValue () ;
+  const int32_t machineIndex = (int32_t) mProperty_mMachineIndex.u32 () ;
   const C_saraMachine & machine = ioSaraSystemArray (machineIndex COMMA_HERE) ;
   gCout.appendString ("------------------ Last states of '") ;
   gCout.appendString (machine.mMachineName) ;
@@ -562,7 +562,7 @@ void cPtr_C_5F_machineDisplayTransitions::compute (Compiler * /* inCompiler */,
                                                    const bool /* inDisplayBDDvaluesCount */,
                                                    const bool /* inDisplayBDDvalues */) const {
 //--- Get machine index
-  const int32_t machineIndex = (int32_t) mProperty_mMachineIndex.uintValue () ;
+  const int32_t machineIndex = (int32_t) mProperty_mMachineIndex.u32 () ;
   const C_saraMachine & machine = ioSaraSystemArray (machineIndex COMMA_HERE) ;
   gCout.appendString ("------------------ Transitions (old) of '") ;
   gCout.appendString (machine.mMachineName) ;
@@ -601,7 +601,7 @@ compute (Compiler * /* inCompiler */,
          const bool /* inDisplayBDDvaluesCount */,
          const bool /* inDisplayBDDvalues */) const {
 //--- Get machine index
-  const int32_t machineIndex = (int32_t) mProperty_mMachineIndex.uintValue () ;
+  const int32_t machineIndex = (int32_t) mProperty_mMachineIndex.u32 () ;
   const C_saraMachine & machine = ioSaraSystemArray (machineIndex COMMA_HERE) ;
   gCout.appendString ("------------------ Checkings for '") ;
   gCout.appendString (machine.mMachineName) ;
@@ -756,10 +756,10 @@ compute (Compiler * /* inCompiler */,
 //         const bool /* inDisplayBDDvaluesCount */,
 //         const bool /* inDisplayBDDvalues */) const {
 //  /* C_Timer duree ;
-//    BinaryDecisionDiagram::setHashMapSize ( mNewSize.uintValue ()) ;
+//    BinaryDecisionDiagram::setHashMapSize ( mNewSize.u32 ()) ;
 //    duree.stopTimer () ;
 //    gCout.appendString ("------------------ map "
-//      .appendUnsigned (mNewSize.uintValue ())
+//      .appendUnsigned (mNewSize.u32 ())
 //       += ": BDD unique table resized to "
 //      .appendSigned (BinaryDecisionDiagram::getHashMapEntriesCount ())
 //       += " (done in "
@@ -775,10 +775,10 @@ compute (Compiler * /* inCompiler */,
 //         const bool /* inDisplayBDDvaluesCount */,
 //         const bool /* inDisplayBDDvalues */) const {
 //  /* C_Timer duree ;
-//    BinaryDecisionDiagram::setANDcacheSize ((int32_t) mNewSize.uintValue ()) ;
+//    BinaryDecisionDiagram::setANDcacheSize ((int32_t) mNewSize.u32 ()) ;
 //    duree.stopTimer () ;
 //    gCout.appendString ("------------------ and_cache "
-//      .appendUnsigned (mNewSize.uintValue ())
+//      .appendUnsigned (mNewSize.u32 ())
 //       += ": AND cache resized to "
 //      .appendSigned (BinaryDecisionDiagram::getANDcacheEntriesCount ())
 //       += " (done in "
@@ -794,10 +794,10 @@ compute (Compiler * /* inCompiler */,
 //         const bool /* inDisplayBDDvaluesCount */,
 //         const bool /* inDisplayBDDvalues */) const {
 //  /* C_Timer duree ;
-//    BinaryDecisionDiagram::setITEcacheSize ((int32_t) mNewSize.uintValue ()) ;
+//    BinaryDecisionDiagram::setITEcacheSize ((int32_t) mNewSize.u32 ()) ;
 //    duree.stopTimer () ;
 //    gCout.appendString ("------------------ ite_cache "
-//      .appendUnsigned (mNewSize.uintValue ())
+//      .appendUnsigned (mNewSize.u32 ())
 //       += ": ITE cache resized to "
 //      .appendSigned (BinaryDecisionDiagram::getITEcacheEntriesCount ())
 //       += " (done in "
@@ -846,28 +846,28 @@ compute (Compiler * /* inCompiler */,
          const bool /* inDisplayBDDvaluesCount */,
          const bool /* inDisplayBDDvalues */) const {
   gCout.appendString ("------------------ Scenarios for '") ;
-  gCout.appendString (ioSaraSystemArray ( (int32_t) mProperty_mMachineIndex.uintValue () COMMA_HERE).mMachineName) ;
+  gCout.appendString (ioSaraSystemArray ( (int32_t) mProperty_mMachineIndex.u32 () COMMA_HERE).mMachineName) ;
   gCout.appendString ("' machine\n") ;
 //--- Initial state BDD
-  const BinaryDecisionDiagram initialStateBDD = ioSaraSystemArray ((int32_t) mProperty_mMachineIndex.uintValue () COMMA_HERE).mInitialStatesBDD ;
+  const BinaryDecisionDiagram initialStateBDD = ioSaraSystemArray ((int32_t) mProperty_mMachineIndex.u32 () COMMA_HERE).mInitialStatesBDD ;
 //--- transitions BDD
-  const BinaryDecisionDiagram transitionsBDD = ioSaraSystemArray ((int32_t) mProperty_mMachineIndex.uintValue () COMMA_HERE).mTransitionRelationBDD ;
+  const BinaryDecisionDiagram transitionsBDD = ioSaraSystemArray ((int32_t) mProperty_mMachineIndex.u32 () COMMA_HERE).mTransitionRelationBDD ;
 //--- variables count
-  const uint32_t variableCount = (uint32_t) ioSaraSystemArray ((int32_t) mProperty_mMachineIndex.uintValue () COMMA_HERE).mNamesArray.count () ;
+  const uint32_t variableCount = (uint32_t) ioSaraSystemArray ((int32_t) mProperty_mMachineIndex.u32 () COMMA_HERE).mNamesArray.count () ;
 //--- Loop throuhgt all scenarios
-  UpEnumerator_L_5F_scenarioList scenario (mProperty_mScenarioList) ;
+  UpEnumerator__5B_L_5F_scenario_5D_ scenario (mProperty_mScenarioList) ;
   while (scenario.hasCurrentObject ()) {
   //--- Print scenario title
     gCout.appendString ("Scenario '") ;
-    gCout.appendString (scenario.current_mScenarioTitle (HERE).mProperty_string.stringValue()) ;
+    gCout.appendString (scenario.current (HERE).mProperty_mScenarioTitle.mProperty_string.stringValue()) ;
     gCout.appendString ("':\n") ;
   //--- Build initial configuration
-    UpEnumerator_L_5F_inputScenario currentInput (scenario.current_mInputScenario (HERE)) ;
+    UpEnumerator__5B_L_5F_inputScenarioElement_5D_ currentInput (scenario.current (HERE).mProperty_mInputScenario) ;
     uint64_t initialConfiguration = 0 ;
     uint32_t shift = 0 ;
-    UpEnumerator_L_5F_inputConfigurationForScenario vv (currentInput.current_mInputConfiguration (HERE)) ;
+    UpEnumerator__5B_L_5F_inputConfigurationForScenarioElement_5D_ vv (currentInput.current (HERE).mProperty_mInputConfiguration) ;
     while (vv.hasCurrentObject ()) {
-      initialConfiguration += ((uint64_t) vv.current_mInputValue (HERE).mProperty_uint.uintValue ()) << shift ;
+      initialConfiguration += ((uint64_t) vv.current (HERE).mProperty_mInputValue.mProperty_u_33__32_.u32 ()) << shift ;
       shift ++ ;
       vv.gotoNextObject () ;
     }
@@ -881,7 +881,7 @@ compute (Compiler * /* inCompiler */,
       substitutionVector [i + variableCount] = i ;
     }
   //--- Display initial configuration
-    printBDD (currentState, ioSaraSystemArray ((int32_t) mProperty_mMachineIndex.uintValue () COMMA_HERE).mNamesArray, 3) ;
+    printBDD (currentState, ioSaraSystemArray ((int32_t) mProperty_mMachineIndex.u32 () COMMA_HERE).mNamesArray, 3) ;
     uint64_t valuesCount = currentState.valueCount64 (shift) ;
   //--- Loop throught input sequence
     currentInput.gotoNextObject () ;
@@ -889,9 +889,9 @@ compute (Compiler * /* inCompiler */,
     //--- Parse new input configuration
       uint64_t inputConfiguration = 0 ;
       shift = 0 ;
-      UpEnumerator_L_5F_inputConfigurationForScenario v (currentInput.current_mInputConfiguration (HERE)) ;
+      UpEnumerator__5B_L_5F_inputConfigurationForScenarioElement_5D_ v (currentInput.current (HERE).mProperty_mInputConfiguration) ;
       while (v.hasCurrentObject ()) {
-        inputConfiguration += ((uint64_t) v.current_mInputValue (HERE).mProperty_uint.uintValue ()) << shift ;
+        inputConfiguration += ((uint64_t) v.current (HERE).mProperty_mInputValue.mProperty_u_33__32_.u32 ()) << shift ;
         shift ++ ;
         v.gotoNextObject () ;
       }
@@ -900,7 +900,7 @@ compute (Compiler * /* inCompiler */,
       currentState = newState.substitution (substitutionVector,  (variableCount + variableCount) COMMA_HERE) ;
       currentState = currentState.existsOnBitsAfterNumber (variableCount) ;
     //--- Display current configuration
-      printBDDWithoutHeader (currentState, ioSaraSystemArray ((int32_t) mProperty_mMachineIndex.uintValue () COMMA_HERE).mNamesArray, (int32_t) variableCount, 3) ;
+      printBDDWithoutHeader (currentState, ioSaraSystemArray ((int32_t) mProperty_mMachineIndex.u32 () COMMA_HERE).mNamesArray, (int32_t) variableCount, 3) ;
       valuesCount = currentState.valueCount64 (shift) ;
     //--- Goto next input
       currentInput.gotoNextObject () ;
@@ -941,12 +941,12 @@ computeFromExpression (Compiler * inCompiler,
 //---- For each state defined in source file, we compute the BDD built from
 //     state input configuration and state output configuration
   GenericArray <BinaryDecisionDiagram> stateExpressionBDD ((int32_t) mProperty_mStatesMap.count (), BinaryDecisionDiagram () COMMA_HERE) ;
-  UpEnumerator_L_5F_stateDefinition currentDefinition (mProperty_mStateDefinitionList) ;
+  UpEnumerator__5B_L_5F_stateDefinitionElement_5D_ currentDefinition (mProperty_mStateDefinitionList) ;
   while (currentDefinition.hasCurrentObject ()) {
   //--- Get state index
-    const int32_t stateIndex = (int32_t) currentDefinition.current_mStateIndex (HERE).uintValue () ;
+    const int32_t stateIndex = (int32_t) currentDefinition.current (HERE).mProperty_mStateIndex.u32 () ;
   //--- Enter state configuration
-    auto ptr = (const cPtr_AC_5F_boolExpression *) currentDefinition.current_mStateExpression (HERE).ptr () ;
+    auto ptr = (const cPtr_AC_5F_boolExpression *) currentDefinition.current (HERE).mProperty_mStateExpression.ptr () ;
     stateExpressionBDD (stateIndex COMMA_HERE) = ptr->computeBDD (inCompiler, inSaraSystemArray, inVariablesCount, 0) ;
   //--- Check state configuration is not empty
     if (stateExpressionBDD (stateIndex COMMA_HERE).isFalse ()) {
@@ -954,7 +954,7 @@ computeFromExpression (Compiler * inCompiler,
       errorMessage.appendString ("input configuration for state '") ;
       errorMessage.appendString (stateNameArray (stateIndex COMMA_HERE)) ;
       errorMessage.appendString ("' is empty") ;
-      inCompiler->semanticErrorAtLocation (currentDefinition.current_mEndOfStateExpression (HERE), errorMessage, GenericArray <FixItDescription> () COMMA_HERE) ;
+      inCompiler->semanticErrorAtLocation (currentDefinition.current (HERE).mProperty_mEndOfStateExpression, errorMessage, GenericArray <FixItDescription> () COMMA_HERE) ;
     }
   //--- Go to next state definition
     currentDefinition.gotoNextObject () ;
@@ -962,19 +962,19 @@ computeFromExpression (Compiler * inCompiler,
 //----------------------------------------------------------------------- Check that states are disjoined
   currentDefinition.rewind () ;
   while (currentDefinition.hasCurrentObject ()) {
-    UpEnumerator_L_5F_stateDefinition testedState (
-      mProperty_mStateDefinitionList.getter_subListFromIndex (GGS_uint (currentDefinition.index () + 1), inCompiler COMMA_HERE)
+    UpEnumerator__5B_L_5F_stateDefinitionElement_5D_ testedState (
+      mProperty_mStateDefinitionList.getter_removingFirst (GGS_u_33__32_ (uint32_t (currentDefinition.index ()) + 1), inCompiler COMMA_HERE)
     ) ;
     while (testedState.hasCurrentObject ()) {
-      if (! (stateExpressionBDD ((int32_t) currentDefinition.current_mStateIndex (HERE).uintValue () COMMA_HERE)
-           & stateExpressionBDD ((int32_t) testedState.current_mStateIndex (HERE).uintValue () COMMA_HERE)).isFalse ()) {
+      if (! (stateExpressionBDD ((int32_t) currentDefinition.current (HERE).mProperty_mStateIndex.u32 () COMMA_HERE)
+           & stateExpressionBDD ((int32_t) testedState.current (HERE).mProperty_mStateIndex.u32 () COMMA_HERE)).isFalse ()) {
         String errorMessage ;
         errorMessage.appendString ("expression for state '") ;
-        errorMessage.appendString (stateNameArray ((int32_t) testedState.current_mStateIndex (HERE).uintValue () COMMA_HERE)) ;
+        errorMessage.appendString (stateNameArray ((int32_t) testedState.current (HERE).mProperty_mStateIndex.u32 () COMMA_HERE)) ;
         errorMessage.appendString ("' intersects expression for state '") ;
-        errorMessage.appendString (stateNameArray ((int32_t) currentDefinition.current_mStateIndex (HERE).uintValue () COMMA_HERE)) ;
+        errorMessage.appendString (stateNameArray ((int32_t) currentDefinition.current (HERE).mProperty_mStateIndex.u32 () COMMA_HERE)) ;
         errorMessage.appendString ("'") ;
-        inCompiler->semanticErrorAtLocation (testedState.current_mEndOfStateExpression (HERE), errorMessage, GenericArray <FixItDescription> () COMMA_HERE) ;
+        inCompiler->semanticErrorAtLocation (testedState.current (HERE).mProperty_mEndOfStateExpression, errorMessage, GenericArray <FixItDescription> () COMMA_HERE) ;
       }
       testedState.gotoNextObject () ;
     }
@@ -987,29 +987,29 @@ computeFromExpression (Compiler * inCompiler,
 //    Slots 0 .. n-1 are assigned to inputs
 //    Slots n .. n+p-1 are assigned to outputs
 //--- Compute BDD initial states
-  UpEnumerator_L_5F_statesDefinitionList currentInitialState (mProperty_mInitialStatesDefinitionList) ;
+  UpEnumerator__5B_L_5F_statesDefinition_5D_ currentInitialState (mProperty_mInitialStatesDefinitionList) ;
   while (currentInitialState.hasCurrentObject ()) {
-    // printf ("INIT : %ld\n", currentInitialState->mStateIndex.uintValue ()) ;
-    outInitialStatesBDD |= stateExpressionBDD ((int32_t) currentInitialState.current_mStateIndex (HERE).uintValue () COMMA_HERE) ;
+    // printf ("INIT : %ld\n", currentInitialState->mStateIndex.u32 ()) ;
+    outInitialStatesBDD |= stateExpressionBDD ((int32_t) currentInitialState.current (HERE).mProperty_mStateIndex.u32 () COMMA_HERE) ;
     currentInitialState.gotoNextObject () ;
   }
 //--- Check initial states are disjoined
   currentInitialState.rewind () ;
   while (currentInitialState.hasCurrentObject ()) {
-    UpEnumerator_L_5F_statesDefinitionList testedInitialState (
-      mProperty_mInitialStatesDefinitionList.getter_subListFromIndex (GGS_uint (currentInitialState.index () + 1), inCompiler COMMA_HERE)
+    UpEnumerator__5B_L_5F_statesDefinition_5D_ testedInitialState (
+      mProperty_mInitialStatesDefinitionList.getter_removingFirst (GGS_u_33__32_ (uint32_t (currentInitialState.index ()) + 1), inCompiler COMMA_HERE)
     ) ;
     while (testedInitialState.hasCurrentObject ()) {
-      const BinaryDecisionDiagram intersection = stateExpressionBDD ((int32_t) currentInitialState.current_mStateIndex (HERE).uintValue () COMMA_HERE)
-        & stateExpressionBDD ((int32_t) testedInitialState.current_mStateIndex (HERE).uintValue () COMMA_HERE) ;
+      const BinaryDecisionDiagram intersection = stateExpressionBDD ((int32_t) currentInitialState.current (HERE).mProperty_mStateIndex.u32 () COMMA_HERE)
+        & stateExpressionBDD ((int32_t) testedInitialState.current (HERE).mProperty_mStateIndex.u32 () COMMA_HERE) ;
       if (! intersection.isFalse ()) {
         String errorMessage ;
         errorMessage.appendString ("initial state '") ;
-        errorMessage.appendString (stateNameArray ((int32_t) testedInitialState.current_mStateIndex (HERE).uintValue () COMMA_HERE)) ;
+        errorMessage.appendString (stateNameArray ((int32_t) testedInitialState.current (HERE).mProperty_mStateIndex.u32 () COMMA_HERE)) ;
         errorMessage.appendString ("' intersects previous initial state '") ;
-        errorMessage.appendString (stateNameArray ((int32_t) currentInitialState.current_mStateIndex (HERE).uintValue () COMMA_HERE)) ;
+        errorMessage.appendString (stateNameArray ((int32_t) currentInitialState.current (HERE).mProperty_mStateIndex.u32 () COMMA_HERE)) ;
         errorMessage.appendString ("'") ;
-        inCompiler->semanticErrorAtLocation (testedInitialState.current_mStateLocation (HERE), errorMessage, GenericArray <FixItDescription> () COMMA_HERE) ;
+        inCompiler->semanticErrorAtLocation (testedInitialState.current (HERE).mProperty_mStateLocation, errorMessage, GenericArray <FixItDescription> () COMMA_HERE) ;
       }
       testedInitialState.gotoNextObject () ;
     }
@@ -1021,9 +1021,9 @@ computeFromExpression (Compiler * inCompiler,
 //    Slots 0 .. n-1 are assigned to inputs
 //    Slots n .. n+p-1 are assigned to outputs
 //--- Compute BDD initial states
-  UpEnumerator_L_5F_statesDefinitionList currentTerminalState (mProperty_mTerminalStatesDefinitionList) ;
+  UpEnumerator__5B_L_5F_statesDefinition_5D_ currentTerminalState (mProperty_mTerminalStatesDefinitionList) ;
   while (currentTerminalState.hasCurrentObject ()) {
-    outTerminalStatesBDD |= stateExpressionBDD ((int32_t) currentTerminalState.current_mStateIndex (HERE).uintValue () COMMA_HERE) ;
+    outTerminalStatesBDD |= stateExpressionBDD ((int32_t) currentTerminalState.current (HERE).mProperty_mStateIndex.u32 () COMMA_HERE) ;
     currentTerminalState.gotoNextObject () ;
   }
 //----------------------------------------------------------------------- Transitions BDD
@@ -1040,14 +1040,14 @@ computeFromExpression (Compiler * inCompiler,
   currentDefinition.rewind () ;
   while (currentDefinition.hasCurrentObject ()) {
   //--- Get current state index
-    const int32_t currentStateIndex = (int32_t) currentDefinition.current_mStateIndex (HERE).uintValue () ;
+    const int32_t currentStateIndex = (int32_t) currentDefinition.current (HERE).mProperty_mStateIndex.u32 () ;
   //--- Accumulate transitions targets for each transition
     BinaryDecisionDiagram transitionsTargetBDD ;
-    UpEnumerator_L_5F_transitionDefinition currentTransition (currentDefinition.current_mTransitionsList (HERE)) ;
+    UpEnumerator__5B_L_5F_transitionDefinitionElement_5D_ currentTransition (currentDefinition.current (HERE).mProperty_mTransitionsList) ;
     while (currentTransition.hasCurrentObject ()) {
-      auto ptr = (const cPtr_AC_5F_boolExpression *) currentTransition.current_mActionExpression (HERE).ptr () ;
+      auto ptr = (const cPtr_AC_5F_boolExpression *) currentTransition.current (HERE).mProperty_mActionExpression.ptr () ;
       const BinaryDecisionDiagram actionBDD = ptr->computeBDD (inCompiler, inSaraSystemArray, inVariablesCount, inVariablesCount) ;
-      const int32_t targetStateIndex = (int32_t) currentTransition.current_mTargetStateIndex (HERE).uintValue () ;
+      const int32_t targetStateIndex = (int32_t) currentTransition.current (HERE).mProperty_mTargetStateIndex.u32 () ;
       const BinaryDecisionDiagram targetStateBDD = stateExpressionBDD (targetStateIndex COMMA_HERE).translate (inVariablesCount, inVariablesCount) ;
       transitionsTargetBDD |= actionBDD & targetStateBDD ;
       currentTransition.gotoNextObject () ;
@@ -1062,25 +1062,25 @@ computeFromExpression (Compiler * inCompiler,
 //--- Check transitions of each state
   currentDefinition.rewind () ;
   while (currentDefinition.hasCurrentObject ()) {
-    const int32_t stateIndex = (int32_t) currentDefinition.current_mStateIndex (HERE).uintValue () ;
+    const int32_t stateIndex = (int32_t) currentDefinition.current (HERE).mProperty_mStateIndex.u32 () ;
   //--- Check that action does not intersect with state input expression
     int32_t transitionIndex = 0 ;
-    UpEnumerator_L_5F_transitionDefinition currentTransition (currentDefinition.current_mTransitionsList (HERE)) ;
+    UpEnumerator__5B_L_5F_transitionDefinitionElement_5D_ currentTransition (currentDefinition.current (HERE).mProperty_mTransitionsList) ;
     while (currentTransition.hasCurrentObject ()) {
     //--- Compute action BDD
-      auto ptr = (const cPtr_AC_5F_boolExpression *) currentTransition.current_mActionExpression (HERE).ptr () ;
+      auto ptr = (const cPtr_AC_5F_boolExpression *) currentTransition.current (HERE).mProperty_mActionExpression.ptr () ;
       const BinaryDecisionDiagram actionBDD = ptr->computeBDD (inCompiler, inSaraSystemArray, inVariablesCount, 0) ;
     //--- Check action does not intersect with state input expression
       if (! (stateExpressionBDD (stateIndex COMMA_HERE) & actionBDD).isFalse ()) {
         String errorMessage ;
         errorMessage.appendString ("this action intersects with current state input configuration") ;
-        inCompiler->semanticErrorAtLocation (currentTransition.current_mEndOfExpression (HERE), errorMessage, GenericArray <FixItDescription> () COMMA_HERE) ;
+        inCompiler->semanticErrorAtLocation (currentTransition.current (HERE).mProperty_mEndOfExpression, errorMessage, GenericArray <FixItDescription> () COMMA_HERE) ;
       }
     //--- Check action does not intersect with other actions
-      UpEnumerator_L_5F_transitionDefinition testedTransition (currentDefinition.current_mTransitionsList (HERE).getter_subListFromIndex (GGS_uint (currentTransition.index () + 1), inCompiler COMMA_HERE)) ;
+      UpEnumerator__5B_L_5F_transitionDefinitionElement_5D_ testedTransition (currentDefinition.current (HERE).mProperty_mTransitionsList.getter_removingFirst (GGS_u_33__32_ (uint32_t (currentTransition.index ()) + 1), inCompiler COMMA_HERE)) ;
       while (testedTransition.hasCurrentObject ()) {
       //--- Compute action BDD
-        auto q = (const cPtr_AC_5F_boolExpression *) testedTransition.current_mActionExpression (HERE).ptr () ;
+        auto q = (const cPtr_AC_5F_boolExpression *) testedTransition.current (HERE).mProperty_mActionExpression.ptr () ;
         const BinaryDecisionDiagram testedActionBDD = q->computeBDD (inCompiler, inSaraSystemArray, inVariablesCount, 0) ;
       //--- Check action does not intersect with state input expression
         if (! (testedActionBDD & actionBDD).isFalse ()) {
@@ -1088,16 +1088,16 @@ computeFromExpression (Compiler * inCompiler,
           errorMessage.appendString ("this action intersects with #") ;
           errorMessage.appendSigned (transitionIndex) ;
           errorMessage.appendString (" previous action") ;
-          inCompiler->semanticErrorAtLocation (testedTransition.current_mEndOfExpression (HERE), errorMessage, GenericArray <FixItDescription> () COMMA_HERE) ;
+          inCompiler->semanticErrorAtLocation (testedTransition.current (HERE).mProperty_mEndOfExpression, errorMessage, GenericArray <FixItDescription> () COMMA_HERE) ;
         }
         testedTransition.gotoNextObject () ;
       }
     //--- Check that action is compatible input configuration of target state
-      const BinaryDecisionDiagram x = actionBDD & stateExpressionBDD ((int32_t) currentTransition.current_mTargetStateIndex (HERE).uintValue () COMMA_HERE) ;
+      const BinaryDecisionDiagram x = actionBDD & stateExpressionBDD ((int32_t) currentTransition.current (HERE).mProperty_mTargetStateIndex.u32 () COMMA_HERE) ;
       if (x.isFalse ()) {
         String errorMessage ;
         errorMessage.appendString ("this transition is not compatible with configuration of target state") ;
-        inCompiler->semanticErrorAtLocation (currentTransition.current_mEndOfExpression (HERE), errorMessage, GenericArray <FixItDescription> () COMMA_HERE) ;
+        inCompiler->semanticErrorAtLocation (currentTransition.current (HERE).mProperty_mEndOfExpression, errorMessage, GenericArray <FixItDescription> () COMMA_HERE) ;
       }
     //--- Goto next transition
       currentTransition.gotoNextObject () ;
@@ -1401,8 +1401,8 @@ computeFromExpression (Compiler * inCompiler,
                        BinaryDecisionDiagram & outInitialStatesBDD,
                        BinaryDecisionDiagram & outTerminalStatesBDD,
                        BinaryDecisionDiagram & outAccessibilityRelationBDD) const {
-  const uint32_t previousVariableCount =  mProperty_mPreviousVariableCount.uintValue () ;
-  const uint32_t totalVariableCount =  mProperty_mTotalVariableCount.uintValue () ;
+  const uint32_t previousVariableCount =  mProperty_mPreviousVariableCount.u32 () ;
+  const uint32_t totalVariableCount =  mProperty_mTotalVariableCount.u32 () ;
 //--- Compute operand
   BinaryDecisionDiagram initialStatesBDD ;
   BinaryDecisionDiagram terminalStatesBDD ;
@@ -1442,8 +1442,8 @@ computeFromExpression (Compiler * inCompiler,
                        BinaryDecisionDiagram & outInitialStatesBDD,
                        BinaryDecisionDiagram & outTerminalStatesBDD,
                        BinaryDecisionDiagram & outAccessibilityRelationBDD) const {
-  const uint32_t previousVariableCount =  mProperty_mPreviousVariableCount.uintValue () ;
-  const uint32_t totalVariableCount =  mProperty_mTotalVariableCount.uintValue () ;
+  const uint32_t previousVariableCount =  mProperty_mPreviousVariableCount.u32 () ;
+  const uint32_t totalVariableCount =  mProperty_mTotalVariableCount.u32 () ;
 //--- Compute operand
   BinaryDecisionDiagram initialStatesBDD ;
   BinaryDecisionDiagram terminalStatesBDD ;
@@ -1570,19 +1570,19 @@ computeFromExpression (Compiler * /* inCompiler */,
                        BinaryDecisionDiagram & outTerminalStatesBDD,
                        BinaryDecisionDiagram & outAccessibilityRelationBDD) const {
 //--- Get index of imported machine
-  const int32_t indexOfImportedMachine = (int32_t) mProperty_mIndexOfImportedMachine.uintValue () ;
+  const int32_t indexOfImportedMachine = (int32_t) mProperty_mIndexOfImportedMachine.u32 () ;
 //--- Construct substitution arraies
   const uint32_t importedMachineVariableCount =  mProperty_mTranslationVector.count () ;
   uint32_t * statesSubstitutionArray = NULL ;
   macroMyNewPODArray (statesSubstitutionArray, uint32_t, importedMachineVariableCount) ;
   uint32_t * transitionsSubstitutionArray = NULL ;
   macroMyNewPODArray (transitionsSubstitutionArray, uint32_t, importedMachineVariableCount + importedMachineVariableCount) ;
-  UpEnumerator_L_5F_translationVector p (mProperty_mTranslationVector) ;
+  UpEnumerator__5B_L_5F_translationVectorElement_5D_ p (mProperty_mTranslationVector) ;
   uint32_t index = 0 ;
   while (p.hasCurrentObject ()) {
-    statesSubstitutionArray [index] =  p.current_mTargetSlot (HERE).uintValue () ;
-    transitionsSubstitutionArray [index] =  p.current_mTargetSlot (HERE).uintValue () ;
-    transitionsSubstitutionArray [importedMachineVariableCount + index] =  (inVariablesCount + p.current_mTargetSlot (HERE).uintValue ()) ;
+    statesSubstitutionArray [index] =  p.current (HERE).mProperty_mTargetSlot.u32 () ;
+    transitionsSubstitutionArray [index] =  p.current (HERE).mProperty_mTargetSlot.u32 () ;
+    transitionsSubstitutionArray [importedMachineVariableCount + index] =  (inVariablesCount + p.current (HERE).mProperty_mTargetSlot.u32 ()) ;
     p.gotoNextObject () ;
     index ++ ;
   }
@@ -1728,10 +1728,10 @@ computeFromExpression (Compiler * inCompiler,
     outAccessibilityRelationBDD |= accessibilityRelationStatesArray (mode COMMA_HERE) ;
   }
 //--- Add to accessibility relation transition from terminal states to initial state (if accepted)
-  UpEnumerator_ListForModes currentInclusion (mProperty_mInclusionList) ;
+  UpEnumerator__5B_Mode_5D_ currentInclusion (mProperty_mInclusionList) ;
   while (currentInclusion.hasCurrentObject ()) {
-    const int32_t sourceMode = (int32_t) currentInclusion.current_mSourceMode (HERE).uintValue () ;
-    const int32_t targetMode = (int32_t) currentInclusion.current_mTargetMode (HERE).uintValue () ;
+    const int32_t sourceMode = (int32_t) currentInclusion.current (HERE).mProperty_mSourceMode.u32 () ;
+    const int32_t targetMode = (int32_t) currentInclusion.current (HERE).mProperty_mTargetMode.u32 () ;
   //--- translate initial state BDD by inVariablesCount slots
     const BinaryDecisionDiagram translatedInitialStates = initialStatesArray (targetMode COMMA_HERE).translate (inVariablesCount, inVariablesCount) ;
   //--- Transitions to from terminal states to initial states
@@ -1876,9 +1876,9 @@ computeFromExpression (Compiler * inCompiler,
       if (sourceMode != targetMode) {
       //--- Is theses transitions accepted ?
         bool isAccepted = true ;
-        UpEnumerator_ListForModes currentExclusion (mProperty_mExclusionList) ;
+        UpEnumerator__5B_Mode_5D_ currentExclusion (mProperty_mExclusionList) ;
         while ((currentExclusion.hasCurrentObject ()) && isAccepted) {
-          isAccepted = (sourceMode != (int32_t) currentExclusion.current_mSourceMode (HERE).uintValue ()) || (targetMode != (int32_t) currentExclusion.current_mTargetMode (HERE).uintValue ()) ;
+          isAccepted = (sourceMode != (int32_t) currentExclusion.current (HERE).mProperty_mSourceMode.u32 ()) || (targetMode != (int32_t) currentExclusion.current (HERE).mProperty_mTargetMode.u32 ()) ;
           currentExclusion.gotoNextObject () ;
         }
       //--- If accepted, add transition
@@ -1948,10 +1948,10 @@ compute (Compiler * inCompiler,
   C_saraMachine machine ;
   machine.mMachineName = mProperty_mMachineName.mProperty_string.stringValue () ;
 //--- Build input variables array names
-  const uint32_t inputVariablesCount =  mProperty_mInputVariableCount.uintValue () ;
+  const uint32_t inputVariablesCount =  mProperty_mInputVariableCount.u32 () ;
   machine.mInputVariablesCount = inputVariablesCount ;
   const uint32_t variableCount = uint32_t (mProperty_mVariablesMap.count ()) ;
-  const uint32_t inputAndInternalVariablesCount =  mProperty_mInputAndInternalVariableCount.uintValue () ;
+  const uint32_t inputAndInternalVariablesCount =  mProperty_mInputAndInternalVariableCount.u32 () ;
   machine.mInputAndInternalVariablesCount = inputAndInternalVariablesCount ;
   { GenericArray <String> variableNamesArray ((int32_t) variableCount, "" COMMA_HERE) ;
     swap (machine.mNamesArray, variableNamesArray) ;
@@ -2082,10 +2082,10 @@ compute (Compiler * inCompiler,
     machine.mTransitionRelationBDD |= accessibilityRelationStatesArray (mode COMMA_HERE) ;
   }
 //--- Add to accessibility relation transition from terminal states to initial state (if accepted)
-  UpEnumerator_ListForModes currentInclusion (mProperty_mInclusionList) ;
+  UpEnumerator__5B_Mode_5D_ currentInclusion (mProperty_mInclusionList) ;
   while (currentInclusion.hasCurrentObject ()) {
-    const int32_t sourceMode = (int32_t) currentInclusion.current_mSourceMode (HERE).uintValue () ;
-    const int32_t targetMode = (int32_t) currentInclusion.current_mTargetMode (HERE).uintValue () ;
+    const int32_t sourceMode = (int32_t) currentInclusion.current (HERE).mProperty_mSourceMode.u32 () ;
+    const int32_t targetMode = (int32_t) currentInclusion.current (HERE).mProperty_mTargetMode.u32 () ;
   //--- Add filtered transitions from terminal states to initial states
     addFilteredTransitions (machine.mTransitionRelationBDD,
                             accessibilityRelationStatesArray (sourceMode COMMA_HERE),
@@ -2242,10 +2242,10 @@ compute (Compiler * inCompiler,
   C_saraMachine machine ;
   machine.mMachineName = mProperty_mMachineName.mProperty_string.stringValue () ;
 //--- Build input variables array names
-  const uint32_t inputVariablesCount =  mProperty_mInputVariableCount.uintValue () ;
+  const uint32_t inputVariablesCount =  mProperty_mInputVariableCount.u32 () ;
   machine.mInputVariablesCount = inputVariablesCount ;
   const uint32_t variableCount = uint32_t (mProperty_mVariablesMap.count ()) ;
-  const uint32_t inputAndInternalVariablesCount =  mProperty_mInputAndInternalVariableCount.uintValue () ;
+  const uint32_t inputAndInternalVariablesCount =  mProperty_mInputAndInternalVariableCount.u32 () ;
   machine.mInputAndInternalVariablesCount = inputAndInternalVariablesCount ;
   { GenericArray <String> variableNamesArray ((int32_t) variableCount, "" COMMA_HERE) ;
     swap (machine.mNamesArray, variableNamesArray) ;
@@ -2382,9 +2382,9 @@ compute (Compiler * inCompiler,
       if (sourceMode != targetMode) {
       //--- Is theses transitions accepted ?
         bool isAccepted = true ;
-        UpEnumerator_ListForModes currentExclusion (mProperty_mExclusionList) ;
+        UpEnumerator__5B_Mode_5D_ currentExclusion (mProperty_mExclusionList) ;
         while ((currentExclusion.hasCurrentObject ()) && isAccepted) {
-          isAccepted = (sourceMode != (int32_t) currentExclusion.current_mSourceMode (HERE).uintValue ()) || (targetMode != (int32_t) currentExclusion.current_mTargetMode (HERE).uintValue ()) ;
+          isAccepted = (sourceMode != (int32_t) currentExclusion.current (HERE).mProperty_mSourceMode.u32 ()) || (targetMode != (int32_t) currentExclusion.current (HERE).mProperty_mTargetMode.u32 ()) ;
           currentExclusion.gotoNextObject () ;
         }
       //--- If accepted, add transition
