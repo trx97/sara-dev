@@ -9,10 +9,6 @@
 
 class cPtr_C_5F_weakModalComposition : public cPtr_AC_5F_machineDefinition {
 
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
 //--------------------------------- Initializers
   public: void C_5F_weakModalComposition_init_21__21__21_ (const class GGS_AC_5F_machineDefinition & inOperand0,
                                                            const class GGS_location & inOperand1,
@@ -48,15 +44,12 @@ class cPtr_C_5F_weakModalComposition : public cPtr_AC_5F_machineDefinition {
                                           COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
-//--- Attribute accessors
 //--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: virtual const char * internalDescription (void) const override { return "@C_weakModalComposition" ; }
 
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 

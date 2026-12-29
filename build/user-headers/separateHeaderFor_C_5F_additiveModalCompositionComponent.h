@@ -9,10 +9,6 @@
 
 class cPtr_C_5F_additiveModalCompositionComponent : public cPtr_AC_5F_machineDefinition {
 
-  #ifndef DO_NOT_GENERATE_CHECKINGS
-    public: virtual void printNonNullClassInstanceProperties (void) const override ;
-  #endif
-
 //--------------------------------- Initializers
   public: void C_5F_additiveModalCompositionComponent_init_21__21_ (const class GGS_M_5F_modesMap & inOperand0,
                                                                     const class GGS__5B_Mode_5D_ & inOperand1,
@@ -45,15 +41,12 @@ class cPtr_C_5F_additiveModalCompositionComponent : public cPtr_AC_5F_machineDef
                                                        COMMA_LOCATION_ARGS) ;
 
 //--- Duplication
-  public: virtual AbstractPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
+  public: virtual AbstractStrongPtrClass * duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const override ;
 
-//--- Attribute accessors
 //--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: virtual const char * internalDescription (void) const override { return "@C_additiveModalCompositionComponent" ; }
 
-//--- Class descriptor
-  public: virtual const GALGAS_TypeDescriptor * classDescriptor (void) const override ;
+
 
 } ;
 

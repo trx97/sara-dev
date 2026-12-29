@@ -31,10 +31,28 @@ GGS_M_5F_variablesMap & GGS_M_5F_variablesMap::operator = (const GGS_M_5F_variab
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_variablesMap GGS_M_5F_variablesMap::init (Compiler * COMMA_LOCATION_ARGS) {
+GGS_M_5F_variablesMap GGS_M_5F_variablesMap::init (LOCATION_ARGS) {
   GGS_M_5F_variablesMap result ;
   result.build (THERE) ;
   return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_M_5F_variablesMap::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedRoot->count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -44,18 +62,6 @@ GGS_bool GGS_M_5F_variablesMap::getter_contains (const GGS_string & inKey
   GGS_bool result ;
   if (isValid () && inKey.isValid ()) {
     result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_M_5F_variablesMap::getter_hasKeyAtLevel (const GGS_string & inKey,
-                                                      const GGS_u_33__32_ & inLevel
-                                                      COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
   }
   return result ;
 }
@@ -72,22 +78,12 @@ GGS_u_33__32_ GGS_M_5F_variablesMap::getter_count (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_M_5F_variablesMap::getter_levels (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
-  if (isValid ()) {
-    result = GGS_u_33__32_ (mSharedRoot->levels ()) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_location GGS_M_5F_variablesMap::getter_locationForKey (const GGS_string & inKey,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) const {
   GGS_location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -102,11 +98,10 @@ GGS_location GGS_M_5F_variablesMap::getter_locationForKey (const GGS_string & in
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_M_5F_variablesMap::getter_keyList (Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) const {
+GGS__5B_lstring_5D_ GGS_M_5F_variablesMap::getter_keyList (LOCATION_ARGS) const {
   GGS__5B_lstring_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
+    result = GGS__5B_lstring_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -127,18 +122,18 @@ void GGS_M_5F_variablesMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_M_5F_variablesMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_M_5F_variablesMap_2E_element>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_M_5F_variablesMap_2D_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_variablesMap::performInsert (const GGS_M_5F_variablesMap_2E_element & inElement,
+void GGS_M_5F_variablesMap::performInsert (const GGS_M_5F_variablesMap_2D_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_M_5F_variablesMap_2E_element>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_M_5F_variablesMap_2D_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -163,12 +158,12 @@ void GGS_M_5F_variablesMap::performInsert (const GGS_M_5F_variablesMap_2E_elemen
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2E_element>
+const SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2D_element>
 GGS_M_5F_variablesMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2E_element> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2D_element> () ;
   }
 }
 
@@ -184,22 +179,22 @@ int32_t GGS_M_5F_variablesMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2E_element>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2D_element>>
 GGS_M_5F_variablesMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2E_element>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2D_element>> () ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_M_5F_variablesMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                    COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -214,44 +209,19 @@ void GGS_M_5F_variablesMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_variablesMap_2E_element_3F_ GGS_M_5F_variablesMap::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_M_5F_variablesMap_2D_element_3F_ GGS_M_5F_variablesMap::readSubscript__3F_ (const class GGS_string & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_M_5F_variablesMap_2E_element_3F_ result ;
+  GGS_M_5F_variablesMap_2D_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_M_5F_variablesMap_2E_element_3F_::init_nil () ;
+      result = GGS_M_5F_variablesMap_2D_element_3F_::init_nil () ;
     }else{
-      GGS_M_5F_variablesMap_2E_element element ;
+      GGS_M_5F_variablesMap_2D_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mIndex = info->mProperty_mIndex ;
       result = element ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_M_5F_variablesMap GGS_M_5F_variablesMap::class_func_mapWithMapToOverride (const GGS_M_5F_variablesMap & inMapToOverride
-                                                                              COMMA_LOCATION_ARGS) {
-  GGS_M_5F_variablesMap result ;
-  if (inMapToOverride.isValid ()) {
-    result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_M_5F_variablesMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_M_5F_variablesMap GGS_M_5F_variablesMap::getter_overriddenMap (Compiler * inCompiler
-                                                                   COMMA_LOCATION_ARGS) const {
-  GGS_M_5F_variablesMap result ;
-  if (isValid ()) {
-    result.mSharedRoot = mSharedRoot->overriddenRoot () ;
-    if (result.mSharedRoot.isNil ()) {
-      inCompiler->onTheFlySemanticError ("getter 'overriddenMap': no overriden map" COMMA_THERE) ;
     }
   }
   return result ;
@@ -263,7 +233,7 @@ void GGS_M_5F_variablesMap::setter_insertKey (GGS_lstring inLKey,
                                               GGS_u_33__32_ inArgument0,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) {
-  const GGS_M_5F_variablesMap_2E_element element (inLKey, inArgument0) ;
+  const GGS_M_5F_variablesMap_2D_element element (inLKey, inArgument0) ;
   const char * kInsertErrorMessage = "the '%K' variable has been already declared" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -275,7 +245,7 @@ void GGS_M_5F_variablesMap::method_searchKey (GGS_lstring inLKey,
                                               GGS_u_33__32_ & outArgument0,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2E_element> info ;
+  SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2D_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -294,26 +264,6 @@ void GGS_M_5F_variablesMap::method_searchKey (GGS_lstring inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_M_5F_variablesMap::getter_mIndexForKey (const GGS_string & inKey,
-                                                          Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mIndex ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
 void GGS_M_5F_variablesMap::setter_setMIndexForKey (GGS_u_33__32_ inValue,
                                                     GGS_string inKey,
                                                     Compiler * inCompiler
@@ -321,7 +271,7 @@ void GGS_M_5F_variablesMap::setter_setMIndexForKey (GGS_u_33__32_ inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_M_5F_variablesMap_2E_element>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_M_5F_variablesMap_2D_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -332,60 +282,6 @@ void GGS_M_5F_variablesMap::setter_setMIndexForKey (GGS_u_33__32_ inValue,
     }
   }
 }
-//--------------------------------------------------------------------------------------------------
-
-static void GGS_M_5F_variablesMap_internalDescription (const GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2E_element>> & inArray,
-                                                        String & ioString,
-                                                        const int32_t inIndentation) {
-  const int32_t n = inArray.count () ;
-  ioString.appendString (" (") ;
-  ioString.appendSigned (n) ;
-  ioString.appendString (" object") ;
-  if (n > 1) {
-    ioString.appendString ("s") ;
-  }
-  ioString.appendString ("):") ;
-  for (int32_t i = 0 ; i < n ; i++) {
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation) ;
-    ioString.appendString ("|-at ") ;
-    ioString.appendSigned (i) ;
-    ioString.appendString (": key '") ;
-    ioString.appendString (inArray (i COMMA_HERE)->mProperty_lkey.mProperty_string.stringValue ()) ;
-    ioString.appendString ("'") ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mIndex:") ;
-    inArray (i COMMA_HERE)->mProperty_mIndex.description (ioString, inIndentation + 1) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_M_5F_variablesMap::description (String & ioString,
-                                          const int32_t inIndentation) const {
-  ioString.appendCString ("<map @M_5F_variablesMap") ;
-  if (isValid ()) {
-    const GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2E_element>> array = sortedInfoArray () ;
-    GGS_M_5F_variablesMap_internalDescription (array, ioString, inIndentation) ;
-    OptionalSharedRef <GenericMapRoot <GGS_M_5F_variablesMap_2E_element>> subRoot = mSharedRoot->overriddenRoot () ;
-    uint32_t idx = 0 ;
-    while (subRoot.isNotNil ()) {
-     idx += 1 ;
-     ioString.appendNewLine () ;
-     ioString.appendStringMultiple ("| ", inIndentation + 1) ;
-     ioString.appendString (" override #") ;
-     ioString.appendUnsigned (idx) ;
-     const auto subRootArray = subRoot->sortedInfoArray () ;
-     GGS_M_5F_variablesMap_internalDescription (subRootArray, ioString, inIndentation) ;
-     subRoot = subRoot->overriddenRoot () ;
-    }
-  }else{
-    ioString.appendCString (" not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
 //--------------------------------------------------------------------------------------------------
 //  Down Enumerator for @M_5F_variablesMap
 //--------------------------------------------------------------------------------------------------
@@ -398,7 +294,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_variablesMap_2E_element DownEnumerator_M_5F_variablesMap::current (LOCATION_ARGS) const {
+GGS_M_5F_variablesMap_2D_element DownEnumerator_M_5F_variablesMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -425,7 +321,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_variablesMap_2E_element UpEnumerator_M_5F_variablesMap::current (LOCATION_ARGS) const {
+GGS_M_5F_variablesMap_2D_element UpEnumerator_M_5F_variablesMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -442,19 +338,6 @@ GGS_u_33__32_ UpEnumerator_M_5F_variablesMap::current_mIndex (LOCATION_ARGS) con
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + M_variablesMap generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_variablesMap ("M_variablesMap",
-                                                                      nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_M_5F_variablesMap::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_M_5F_variablesMap ;
-}
 
 //--------------------------------------------------------------------------------------------------
 //  Map type @M_5F_stateMap
@@ -488,10 +371,28 @@ GGS_M_5F_stateMap & GGS_M_5F_stateMap::operator = (const GGS_M_5F_stateMap & inS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_stateMap GGS_M_5F_stateMap::init (Compiler * COMMA_LOCATION_ARGS) {
+GGS_M_5F_stateMap GGS_M_5F_stateMap::init (LOCATION_ARGS) {
   GGS_M_5F_stateMap result ;
   result.build (THERE) ;
   return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_M_5F_stateMap::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedRoot->count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -501,18 +402,6 @@ GGS_bool GGS_M_5F_stateMap::getter_contains (const GGS_string & inKey
   GGS_bool result ;
   if (isValid () && inKey.isValid ()) {
     result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_M_5F_stateMap::getter_hasKeyAtLevel (const GGS_string & inKey,
-                                                  const GGS_u_33__32_ & inLevel
-                                                  COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
   }
   return result ;
 }
@@ -529,22 +418,12 @@ GGS_u_33__32_ GGS_M_5F_stateMap::getter_count (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_M_5F_stateMap::getter_levels (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
-  if (isValid ()) {
-    result = GGS_u_33__32_ (mSharedRoot->levels ()) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_location GGS_M_5F_stateMap::getter_locationForKey (const GGS_string & inKey,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const {
   GGS_location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -559,11 +438,10 @@ GGS_location GGS_M_5F_stateMap::getter_locationForKey (const GGS_string & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_M_5F_stateMap::getter_keyList (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+GGS__5B_lstring_5D_ GGS_M_5F_stateMap::getter_keyList (LOCATION_ARGS) const {
   GGS__5B_lstring_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
+    result = GGS__5B_lstring_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -584,18 +462,18 @@ void GGS_M_5F_stateMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_M_5F_stateMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_M_5F_stateMap_2E_element>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_M_5F_stateMap_2D_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_stateMap::performInsert (const GGS_M_5F_stateMap_2E_element & inElement,
+void GGS_M_5F_stateMap::performInsert (const GGS_M_5F_stateMap_2D_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_M_5F_stateMap_2E_element>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_M_5F_stateMap_2D_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -620,12 +498,12 @@ void GGS_M_5F_stateMap::performInsert (const GGS_M_5F_stateMap_2E_element & inEl
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2E_element>
+const SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2D_element>
 GGS_M_5F_stateMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2E_element> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2D_element> () ;
   }
 }
 
@@ -641,22 +519,22 @@ int32_t GGS_M_5F_stateMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2E_element>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2D_element>>
 GGS_M_5F_stateMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2E_element>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2D_element>> () ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_M_5F_stateMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -671,44 +549,19 @@ void GGS_M_5F_stateMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_stateMap_2E_element_3F_ GGS_M_5F_stateMap::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_M_5F_stateMap_2D_element_3F_ GGS_M_5F_stateMap::readSubscript__3F_ (const class GGS_string & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_M_5F_stateMap_2E_element_3F_ result ;
+  GGS_M_5F_stateMap_2D_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_M_5F_stateMap_2E_element_3F_::init_nil () ;
+      result = GGS_M_5F_stateMap_2D_element_3F_::init_nil () ;
     }else{
-      GGS_M_5F_stateMap_2E_element element ;
+      GGS_M_5F_stateMap_2D_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mIndex = info->mProperty_mIndex ;
       result = element ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_M_5F_stateMap GGS_M_5F_stateMap::class_func_mapWithMapToOverride (const GGS_M_5F_stateMap & inMapToOverride
-                                                                      COMMA_LOCATION_ARGS) {
-  GGS_M_5F_stateMap result ;
-  if (inMapToOverride.isValid ()) {
-    result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_M_5F_stateMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_M_5F_stateMap GGS_M_5F_stateMap::getter_overriddenMap (Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) const {
-  GGS_M_5F_stateMap result ;
-  if (isValid ()) {
-    result.mSharedRoot = mSharedRoot->overriddenRoot () ;
-    if (result.mSharedRoot.isNil ()) {
-      inCompiler->onTheFlySemanticError ("getter 'overriddenMap': no overriden map" COMMA_THERE) ;
     }
   }
   return result ;
@@ -720,7 +573,7 @@ void GGS_M_5F_stateMap::setter_insertKey (GGS_lstring inLKey,
                                           GGS_u_33__32_ inArgument0,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) {
-  const GGS_M_5F_stateMap_2E_element element (inLKey, inArgument0) ;
+  const GGS_M_5F_stateMap_2D_element element (inLKey, inArgument0) ;
   const char * kInsertErrorMessage = "the '%K' state has been already declared" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -732,7 +585,7 @@ void GGS_M_5F_stateMap::setter_defineState (GGS_lstring inLKey,
                                             GGS_u_33__32_ inArgument0,
                                             Compiler * inCompiler
                                             COMMA_LOCATION_ARGS) {
-  const GGS_M_5F_stateMap_2E_element element (inLKey, inArgument0) ;
+  const GGS_M_5F_stateMap_2D_element element (inLKey, inArgument0) ;
   const char * kInsertErrorMessage = "the '%K' state has been already defined" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -744,7 +597,7 @@ void GGS_M_5F_stateMap::method_searchKey (GGS_lstring inLKey,
                                           GGS_u_33__32_ & outArgument0,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2E_element> info ;
+  SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2D_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -763,26 +616,6 @@ void GGS_M_5F_stateMap::method_searchKey (GGS_lstring inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_M_5F_stateMap::getter_mIndexForKey (const GGS_string & inKey,
-                                                      Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mIndex ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
 void GGS_M_5F_stateMap::setter_setMIndexForKey (GGS_u_33__32_ inValue,
                                                 GGS_string inKey,
                                                 Compiler * inCompiler
@@ -790,7 +623,7 @@ void GGS_M_5F_stateMap::setter_setMIndexForKey (GGS_u_33__32_ inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_M_5F_stateMap_2E_element>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_M_5F_stateMap_2D_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -801,60 +634,6 @@ void GGS_M_5F_stateMap::setter_setMIndexForKey (GGS_u_33__32_ inValue,
     }
   }
 }
-//--------------------------------------------------------------------------------------------------
-
-static void GGS_M_5F_stateMap_internalDescription (const GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2E_element>> & inArray,
-                                                        String & ioString,
-                                                        const int32_t inIndentation) {
-  const int32_t n = inArray.count () ;
-  ioString.appendString (" (") ;
-  ioString.appendSigned (n) ;
-  ioString.appendString (" object") ;
-  if (n > 1) {
-    ioString.appendString ("s") ;
-  }
-  ioString.appendString ("):") ;
-  for (int32_t i = 0 ; i < n ; i++) {
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation) ;
-    ioString.appendString ("|-at ") ;
-    ioString.appendSigned (i) ;
-    ioString.appendString (": key '") ;
-    ioString.appendString (inArray (i COMMA_HERE)->mProperty_lkey.mProperty_string.stringValue ()) ;
-    ioString.appendString ("'") ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mIndex:") ;
-    inArray (i COMMA_HERE)->mProperty_mIndex.description (ioString, inIndentation + 1) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_M_5F_stateMap::description (String & ioString,
-                                          const int32_t inIndentation) const {
-  ioString.appendCString ("<map @M_5F_stateMap") ;
-  if (isValid ()) {
-    const GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2E_element>> array = sortedInfoArray () ;
-    GGS_M_5F_stateMap_internalDescription (array, ioString, inIndentation) ;
-    OptionalSharedRef <GenericMapRoot <GGS_M_5F_stateMap_2E_element>> subRoot = mSharedRoot->overriddenRoot () ;
-    uint32_t idx = 0 ;
-    while (subRoot.isNotNil ()) {
-     idx += 1 ;
-     ioString.appendNewLine () ;
-     ioString.appendStringMultiple ("| ", inIndentation + 1) ;
-     ioString.appendString (" override #") ;
-     ioString.appendUnsigned (idx) ;
-     const auto subRootArray = subRoot->sortedInfoArray () ;
-     GGS_M_5F_stateMap_internalDescription (subRootArray, ioString, inIndentation) ;
-     subRoot = subRoot->overriddenRoot () ;
-    }
-  }else{
-    ioString.appendCString (" not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
 //--------------------------------------------------------------------------------------------------
 //  Down Enumerator for @M_5F_stateMap
 //--------------------------------------------------------------------------------------------------
@@ -867,7 +646,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_stateMap_2E_element DownEnumerator_M_5F_stateMap::current (LOCATION_ARGS) const {
+GGS_M_5F_stateMap_2D_element DownEnumerator_M_5F_stateMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -894,7 +673,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_stateMap_2E_element UpEnumerator_M_5F_stateMap::current (LOCATION_ARGS) const {
+GGS_M_5F_stateMap_2D_element UpEnumerator_M_5F_stateMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -911,19 +690,6 @@ GGS_u_33__32_ UpEnumerator_M_5F_stateMap::current_mIndex (LOCATION_ARGS) const {
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + M_stateMap generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_stateMap ("M_stateMap",
-                                                                  nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_M_5F_stateMap::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_M_5F_stateMap ;
-}
 
 //--------------------------------------------------------------------------------------------------
 
@@ -980,28 +746,14 @@ void GGS_L_5F_translationVectorElement::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_L_5F_translationVectorElement::description (String & ioString,
-                                                     const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @L_translationVectorElement:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_L_5F_translationVectorElement::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_mTargetSlot.description (ioString, inIndentation+1) ;
+    s = "@L_translationVectorElement" ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + L_translationVectorElement generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_L_5F_translationVectorElement ("L_translationVectorElement",
-                                                                                  nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_L_5F_translationVectorElement::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_L_5F_translationVectorElement ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1055,32 +807,10 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 
 
 //--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_AC_5F_boolExpression::printNonNullClassInstanceProperties (void) const {
-    AbstractStrongPtrClass::printNonNullClassInstanceProperties () ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + AC_boolExpression generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AC_5F_boolExpression ("AC_boolExpression",
-                                                                         nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_AC_5F_boolExpression::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_AC_5F_boolExpression ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_L_5F_translationVectorElement_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_L_5F_translationVectorElement_5D_::GGS__5B_L_5F_translationVectorElement_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -1088,7 +818,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_L_5F_translationVectorElement_5D_::GGS__5B_L_5F_translationVectorElement_5D_ (const GGS__5B_L_5F_translationVectorElement_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -1103,7 +832,7 @@ GGS__5B_L_5F_translationVectorElement_5D_ & GGS__5B_L_5F_translationVectorElemen
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_L_5F_translationVectorElement_5D_ GGS__5B_L_5F_translationVectorElement_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_L_5F_translationVectorElement_5D_ GGS__5B_L_5F_translationVectorElement_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_L_5F_translationVectorElement_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -1134,6 +863,23 @@ void GGS__5B_L_5F_translationVectorElement_5D_::plusPlusAssignOperation (const G
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS__5B_L_5F_translationVectorElement_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_u_33__32_ GGS__5B_L_5F_translationVectorElement_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
@@ -1156,17 +902,6 @@ GGS__5B_L_5F_translationVectorElement_5D_ GGS__5B_L_5F_translationVectorElement_
     ) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_L_5F_translationVectorElement_5D_::description (String & ioString,
-                                                             const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@L_5F_translationVectorElement], ") ;
-  ioString.appendSigned (mSharedArray.count ()) ;
-  ioString.appendCString (" object") ;
-  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
-  ioString.appendCString (">") ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1289,10 +1024,10 @@ GGS__5B_L_5F_translationVectorElement_5D_ GGS__5B_L_5F_translationVectorElement_
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_L_5F_translationVectorElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_translationVectorElement_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_L_5F_translationVectorElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_translationVectorElement_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -1318,10 +1053,10 @@ GGS__5B_L_5F_translationVectorElement_5D_ GGS__5B_L_5F_translationVectorElement_
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_L_5F_translationVectorElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_translationVectorElement_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_L_5F_translationVectorElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_translationVectorElement_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -1346,7 +1081,7 @@ GGS__5B_L_5F_translationVectorElement_5D_ GGS__5B_L_5F_translationVectorElement_
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_L_5F_translationVectorElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_translationVectorElement_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -1366,7 +1101,7 @@ GGS__5B_L_5F_translationVectorElement_5D_ GGS__5B_L_5F_translationVectorElement_
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_L_5F_translationVectorElement_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_L_5F_translationVectorElement_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -1464,12 +1199,6 @@ GGS_L_5F_translationVectorElement DownEnumerator__5B_L_5F_translationVectorEleme
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_L_5F_translationVectorElement DownEnumerator__5B_L_5F_translationVectorElement_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_L_5F_translationVectorElement_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -1482,25 +1211,6 @@ mCurrent (0) {
 
 GGS_L_5F_translationVectorElement UpEnumerator__5B_L_5F_translationVectorElement_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_L_5F_translationVectorElement UpEnumerator__5B_L_5F_translationVectorElement_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + [L_translationVectorElement] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_L_5F_translationVectorElement_5D_ ("[L_translationVectorElement]",
-                                                                                          nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_L_5F_translationVectorElement_5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_L_5F_translationVectorElement_5D_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1658,52 +1368,10 @@ mProperty_mTranslationVector () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_importBoolMachine::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_importBoolMachine ;
-}
-
-void cPtr_C_5F_importBoolMachine::description (String & ioString,
-                                               const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_importBoolMachine:") ;
-  mProperty_mIndexOfImportedMachine.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mErrorLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTranslationVector.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_importBoolMachine::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_importBoolMachine::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_importBoolMachine (mProperty_mIndexOfImportedMachine, mProperty_mErrorLocation, mProperty_mTranslationVector, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_importBoolMachine::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_boolExpression::printNonNullClassInstanceProperties () ;
-    mProperty_mIndexOfImportedMachine.printNonNullClassInstanceProperties ("mIndexOfImportedMachine") ;
-    mProperty_mErrorLocation.printNonNullClassInstanceProperties ("mErrorLocation") ;
-    mProperty_mTranslationVector.printNonNullClassInstanceProperties ("mTranslationVector") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_importBoolMachine generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_importBoolMachine ("C_importBoolMachine",
-                                                                           & kTypeDescriptor_GALGAS_AC_5F_boolExpression) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_importBoolMachine::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_importBoolMachine ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -1832,49 +1500,10 @@ mProperty_mRightExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_andExpression::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_andExpression ;
-}
-
-void cPtr_C_5F_andExpression::description (String & ioString,
-                                           const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_andExpression:") ;
-  mProperty_mLeftExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRightExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_andExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_andExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_andExpression (mProperty_mLeftExpression, mProperty_mRightExpression, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_andExpression::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_boolExpression::printNonNullClassInstanceProperties () ;
-    mProperty_mLeftExpression.printNonNullClassInstanceProperties ("mLeftExpression") ;
-    mProperty_mRightExpression.printNonNullClassInstanceProperties ("mRightExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_andExpression generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_andExpression ("C_andExpression",
-                                                                       & kTypeDescriptor_GALGAS_AC_5F_boolExpression) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_andExpression::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_andExpression ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2003,49 +1632,10 @@ mProperty_mRightExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_orExpression::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_orExpression ;
-}
-
-void cPtr_C_5F_orExpression::description (String & ioString,
-                                          const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_orExpression:") ;
-  mProperty_mLeftExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRightExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_orExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_orExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_orExpression (mProperty_mLeftExpression, mProperty_mRightExpression, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_orExpression::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_boolExpression::printNonNullClassInstanceProperties () ;
-    mProperty_mLeftExpression.printNonNullClassInstanceProperties ("mLeftExpression") ;
-    mProperty_mRightExpression.printNonNullClassInstanceProperties ("mRightExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_orExpression generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_orExpression ("C_orExpression",
-                                                                      & kTypeDescriptor_GALGAS_AC_5F_boolExpression) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_orExpression::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_orExpression ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2174,49 +1764,10 @@ mProperty_mRightExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_xorExpression::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_xorExpression ;
-}
-
-void cPtr_C_5F_xorExpression::description (String & ioString,
-                                           const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_xorExpression:") ;
-  mProperty_mLeftExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRightExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_xorExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_xorExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_xorExpression (mProperty_mLeftExpression, mProperty_mRightExpression, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_xorExpression::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_boolExpression::printNonNullClassInstanceProperties () ;
-    mProperty_mLeftExpression.printNonNullClassInstanceProperties ("mLeftExpression") ;
-    mProperty_mRightExpression.printNonNullClassInstanceProperties ("mRightExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_xorExpression generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_xorExpression ("C_xorExpression",
-                                                                       & kTypeDescriptor_GALGAS_AC_5F_boolExpression) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_xorExpression::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_xorExpression ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2345,49 +1896,10 @@ mProperty_mRightExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_impliesExpression::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_impliesExpression ;
-}
-
-void cPtr_C_5F_impliesExpression::description (String & ioString,
-                                               const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_impliesExpression:") ;
-  mProperty_mLeftExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRightExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_impliesExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_impliesExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_impliesExpression (mProperty_mLeftExpression, mProperty_mRightExpression, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_impliesExpression::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_boolExpression::printNonNullClassInstanceProperties () ;
-    mProperty_mLeftExpression.printNonNullClassInstanceProperties ("mLeftExpression") ;
-    mProperty_mRightExpression.printNonNullClassInstanceProperties ("mRightExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_impliesExpression generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_impliesExpression ("C_impliesExpression",
-                                                                           & kTypeDescriptor_GALGAS_AC_5F_boolExpression) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_impliesExpression::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_impliesExpression ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2516,49 +2028,10 @@ mProperty_mRightExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_equalExpression::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_equalExpression ;
-}
-
-void cPtr_C_5F_equalExpression::description (String & ioString,
-                                             const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_equalExpression:") ;
-  mProperty_mLeftExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRightExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_equalExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_equalExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_equalExpression (mProperty_mLeftExpression, mProperty_mRightExpression, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_equalExpression::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_boolExpression::printNonNullClassInstanceProperties () ;
-    mProperty_mLeftExpression.printNonNullClassInstanceProperties ("mLeftExpression") ;
-    mProperty_mRightExpression.printNonNullClassInstanceProperties ("mRightExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_equalExpression generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_equalExpression ("C_equalExpression",
-                                                                         & kTypeDescriptor_GALGAS_AC_5F_boolExpression) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_equalExpression::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_equalExpression ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2658,46 +2131,10 @@ mProperty_mExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_notExpression::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_notExpression ;
-}
-
-void cPtr_C_5F_notExpression::description (String & ioString,
-                                           const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_notExpression:") ;
-  mProperty_mExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_notExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_notExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_notExpression (mProperty_mExpression, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_notExpression::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_boolExpression::printNonNullClassInstanceProperties () ;
-    mProperty_mExpression.printNonNullClassInstanceProperties ("mExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_notExpression generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_notExpression ("C_notExpression",
-                                                                       & kTypeDescriptor_GALGAS_AC_5F_boolExpression) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_notExpression::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_notExpression ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2797,46 +2234,10 @@ mProperty_mInputVarIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_VariableExpression::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_VariableExpression ;
-}
-
-void cPtr_C_5F_VariableExpression::description (String & ioString,
-                                                const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_VariableExpression:") ;
-  mProperty_mInputVarIndex.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_VariableExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_VariableExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_VariableExpression (mProperty_mInputVarIndex, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_VariableExpression::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_boolExpression::printNonNullClassInstanceProperties () ;
-    mProperty_mInputVarIndex.printNonNullClassInstanceProperties ("mInputVarIndex") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_VariableExpression generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_VariableExpression ("C_VariableExpression",
-                                                                            & kTypeDescriptor_GALGAS_AC_5F_boolExpression) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_VariableExpression::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_VariableExpression ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2904,43 +2305,10 @@ cPtr_AC_5F_boolExpression (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_trueExpression::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_trueExpression ;
-}
-
-void cPtr_C_5F_trueExpression::description (String & ioString,
-                                            const int32_t /* inIndentation */) const {
-  ioString.appendCString ("[@C_trueExpression]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_trueExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_trueExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_trueExpression (inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_trueExpression::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_boolExpression::printNonNullClassInstanceProperties () ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_trueExpression generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_trueExpression ("C_trueExpression",
-                                                                        & kTypeDescriptor_GALGAS_AC_5F_boolExpression) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_trueExpression::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_trueExpression ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3008,43 +2376,10 @@ cPtr_AC_5F_boolExpression (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_falseExpression::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_falseExpression ;
-}
-
-void cPtr_C_5F_falseExpression::description (String & ioString,
-                                             const int32_t /* inIndentation */) const {
-  ioString.appendCString ("[@C_falseExpression]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_falseExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_falseExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_falseExpression (inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_falseExpression::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_boolExpression::printNonNullClassInstanceProperties () ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_falseExpression generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_falseExpression ("C_falseExpression",
-                                                                         & kTypeDescriptor_GALGAS_AC_5F_boolExpression) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_falseExpression::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_falseExpression ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3118,32 +2453,14 @@ void GGS_L_5F_transitionDefinitionElement::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_L_5F_transitionDefinitionElement::description (String & ioString,
-                                                        const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @L_transitionDefinitionElement:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_L_5F_transitionDefinitionElement::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_mActionExpression.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mEndOfExpression.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mTargetStateIndex.description (ioString, inIndentation+1) ;
+    s = "@L_transitionDefinitionElement" ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + L_transitionDefinitionElement generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_L_5F_transitionDefinitionElement ("L_transitionDefinitionElement",
-                                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_L_5F_transitionDefinitionElement::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_L_5F_transitionDefinitionElement ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3151,7 +2468,6 @@ const GALGAS_TypeDescriptor * GGS_L_5F_transitionDefinitionElement::staticTypeDe
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_L_5F_transitionDefinitionElement_5D_::GGS__5B_L_5F_transitionDefinitionElement_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -3159,7 +2475,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_L_5F_transitionDefinitionElement_5D_::GGS__5B_L_5F_transitionDefinitionElement_5D_ (const GGS__5B_L_5F_transitionDefinitionElement_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -3174,7 +2489,7 @@ GGS__5B_L_5F_transitionDefinitionElement_5D_ & GGS__5B_L_5F_transitionDefinition
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_L_5F_transitionDefinitionElement_5D_ GGS__5B_L_5F_transitionDefinitionElement_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_L_5F_transitionDefinitionElement_5D_ GGS__5B_L_5F_transitionDefinitionElement_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_L_5F_transitionDefinitionElement_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -3205,6 +2520,23 @@ void GGS__5B_L_5F_transitionDefinitionElement_5D_::plusPlusAssignOperation (cons
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS__5B_L_5F_transitionDefinitionElement_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_u_33__32_ GGS__5B_L_5F_transitionDefinitionElement_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
@@ -3227,17 +2559,6 @@ GGS__5B_L_5F_transitionDefinitionElement_5D_ GGS__5B_L_5F_transitionDefinitionEl
     ) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_L_5F_transitionDefinitionElement_5D_::description (String & ioString,
-                                                                const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@L_5F_transitionDefinitionElement], ") ;
-  ioString.appendSigned (mSharedArray.count ()) ;
-  ioString.appendCString (" object") ;
-  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
-  ioString.appendCString (">") ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3360,10 +2681,10 @@ GGS__5B_L_5F_transitionDefinitionElement_5D_ GGS__5B_L_5F_transitionDefinitionEl
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_L_5F_transitionDefinitionElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_transitionDefinitionElement_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_L_5F_transitionDefinitionElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_transitionDefinitionElement_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -3389,10 +2710,10 @@ GGS__5B_L_5F_transitionDefinitionElement_5D_ GGS__5B_L_5F_transitionDefinitionEl
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_L_5F_transitionDefinitionElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_transitionDefinitionElement_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_L_5F_transitionDefinitionElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_transitionDefinitionElement_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -3417,7 +2738,7 @@ GGS__5B_L_5F_transitionDefinitionElement_5D_ GGS__5B_L_5F_transitionDefinitionEl
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_L_5F_transitionDefinitionElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_transitionDefinitionElement_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -3437,7 +2758,7 @@ GGS__5B_L_5F_transitionDefinitionElement_5D_ GGS__5B_L_5F_transitionDefinitionEl
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_L_5F_transitionDefinitionElement_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_L_5F_transitionDefinitionElement_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -3535,12 +2856,6 @@ GGS_L_5F_transitionDefinitionElement DownEnumerator__5B_L_5F_transitionDefinitio
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_L_5F_transitionDefinitionElement DownEnumerator__5B_L_5F_transitionDefinitionElement_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_L_5F_transitionDefinitionElement_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -3553,25 +2868,6 @@ mCurrent (0) {
 
 GGS_L_5F_transitionDefinitionElement UpEnumerator__5B_L_5F_transitionDefinitionElement_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_L_5F_transitionDefinitionElement UpEnumerator__5B_L_5F_transitionDefinitionElement_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + [L_transitionDefinitionElement] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_L_5F_transitionDefinitionElement_5D_ ("[L_transitionDefinitionElement]",
-                                                                                             nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_L_5F_transitionDefinitionElement_5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_L_5F_transitionDefinitionElement_5D_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3653,34 +2949,14 @@ void GGS_L_5F_stateDefinitionElement::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_L_5F_stateDefinitionElement::description (String & ioString,
-                                                   const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @L_stateDefinitionElement:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_L_5F_stateDefinitionElement::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_mStateIndex.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mStateExpression.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mEndOfStateExpression.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mTransitionsList.description (ioString, inIndentation+1) ;
+    s = "@L_stateDefinitionElement" ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + L_stateDefinitionElement generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_L_5F_stateDefinitionElement ("L_stateDefinitionElement",
-                                                                                nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_L_5F_stateDefinitionElement::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_L_5F_stateDefinitionElement ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3746,30 +3022,14 @@ void GGS_L_5F_statesDefinition::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_L_5F_statesDefinition::description (String & ioString,
-                                             const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @L_statesDefinition:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_L_5F_statesDefinition::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_mStateIndex.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mStateLocation.description (ioString, inIndentation+1) ;
+    s = "@L_statesDefinition" ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + L_statesDefinition generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_L_5F_statesDefinition ("L_statesDefinition",
-                                                                          nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_L_5F_statesDefinition::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_L_5F_statesDefinition ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3823,27 +3083,6 @@ AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 
 
 //--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties (void) const {
-    AbstractStrongPtrClass::printNonNullClassInstanceProperties () ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + AC_machineDefinition generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AC_5F_machineDefinition ("AC_machineDefinition",
-                                                                            nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_AC_5F_machineDefinition::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_AC_5F_machineDefinition ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //  Map type @M_5F_modesMap
 //--------------------------------------------------------------------------------------------------
 
@@ -3875,10 +3114,28 @@ GGS_M_5F_modesMap & GGS_M_5F_modesMap::operator = (const GGS_M_5F_modesMap & inS
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_modesMap GGS_M_5F_modesMap::init (Compiler * COMMA_LOCATION_ARGS) {
+GGS_M_5F_modesMap GGS_M_5F_modesMap::init (LOCATION_ARGS) {
   GGS_M_5F_modesMap result ;
   result.build (THERE) ;
   return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_M_5F_modesMap::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedRoot->count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -3888,18 +3145,6 @@ GGS_bool GGS_M_5F_modesMap::getter_contains (const GGS_string & inKey
   GGS_bool result ;
   if (isValid () && inKey.isValid ()) {
     result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_M_5F_modesMap::getter_hasKeyAtLevel (const GGS_string & inKey,
-                                                  const GGS_u_33__32_ & inLevel
-                                                  COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
   }
   return result ;
 }
@@ -3916,22 +3161,12 @@ GGS_u_33__32_ GGS_M_5F_modesMap::getter_count (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_M_5F_modesMap::getter_levels (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
-  if (isValid ()) {
-    result = GGS_u_33__32_ (mSharedRoot->levels ()) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_location GGS_M_5F_modesMap::getter_locationForKey (const GGS_string & inKey,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) const {
   GGS_location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -3946,11 +3181,10 @@ GGS_location GGS_M_5F_modesMap::getter_locationForKey (const GGS_string & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_M_5F_modesMap::getter_keyList (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+GGS__5B_lstring_5D_ GGS_M_5F_modesMap::getter_keyList (LOCATION_ARGS) const {
   GGS__5B_lstring_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
+    result = GGS__5B_lstring_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -3971,18 +3205,18 @@ void GGS_M_5F_modesMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_M_5F_modesMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_M_5F_modesMap_2E_element>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_M_5F_modesMap_2D_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_modesMap::performInsert (const GGS_M_5F_modesMap_2E_element & inElement,
+void GGS_M_5F_modesMap::performInsert (const GGS_M_5F_modesMap_2D_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_M_5F_modesMap_2E_element>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_M_5F_modesMap_2D_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -4007,12 +3241,12 @@ void GGS_M_5F_modesMap::performInsert (const GGS_M_5F_modesMap_2E_element & inEl
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2E_element>
+const SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2D_element>
 GGS_M_5F_modesMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2E_element> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2D_element> () ;
   }
 }
 
@@ -4028,22 +3262,22 @@ int32_t GGS_M_5F_modesMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2E_element>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2D_element>>
 GGS_M_5F_modesMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2E_element>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2D_element>> () ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_M_5F_modesMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -4058,45 +3292,20 @@ void GGS_M_5F_modesMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_modesMap_2E_element_3F_ GGS_M_5F_modesMap::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_M_5F_modesMap_2D_element_3F_ GGS_M_5F_modesMap::readSubscript__3F_ (const class GGS_string & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_M_5F_modesMap_2E_element_3F_ result ;
+  GGS_M_5F_modesMap_2D_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_M_5F_modesMap_2E_element_3F_::init_nil () ;
+      result = GGS_M_5F_modesMap_2D_element_3F_::init_nil () ;
     }else{
-      GGS_M_5F_modesMap_2E_element element ;
+      GGS_M_5F_modesMap_2D_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mIndex = info->mProperty_mIndex ;
       element.mProperty_mModeDefinition = info->mProperty_mModeDefinition ;
       result = element ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_M_5F_modesMap GGS_M_5F_modesMap::class_func_mapWithMapToOverride (const GGS_M_5F_modesMap & inMapToOverride
-                                                                      COMMA_LOCATION_ARGS) {
-  GGS_M_5F_modesMap result ;
-  if (inMapToOverride.isValid ()) {
-    result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_M_5F_modesMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_M_5F_modesMap GGS_M_5F_modesMap::getter_overriddenMap (Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) const {
-  GGS_M_5F_modesMap result ;
-  if (isValid ()) {
-    result.mSharedRoot = mSharedRoot->overriddenRoot () ;
-    if (result.mSharedRoot.isNil ()) {
-      inCompiler->onTheFlySemanticError ("getter 'overriddenMap': no overriden map" COMMA_THERE) ;
     }
   }
   return result ;
@@ -4109,7 +3318,7 @@ void GGS_M_5F_modesMap::setter_insertKey (GGS_lstring inLKey,
                                           GGS_AC_5F_machineDefinition inArgument1,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) {
-  const GGS_M_5F_modesMap_2E_element element (inLKey, inArgument0, inArgument1) ;
+  const GGS_M_5F_modesMap_2D_element element (inLKey, inArgument0, inArgument1) ;
   const char * kInsertErrorMessage = "the '%K' mode has been already declared" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -4122,7 +3331,7 @@ void GGS_M_5F_modesMap::method_searchKey (GGS_lstring inLKey,
                                           GGS_AC_5F_machineDefinition & outArgument1,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2E_element> info ;
+  SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2D_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -4143,46 +3352,6 @@ void GGS_M_5F_modesMap::method_searchKey (GGS_lstring inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_M_5F_modesMap::getter_mIndexForKey (const GGS_string & inKey,
-                                                      Compiler * inCompiler
-                                                      COMMA_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mIndex ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_AC_5F_machineDefinition GGS_M_5F_modesMap::getter_mModeDefinitionForKey (const GGS_string & inKey,
-                                                                             Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) const {
-  GGS_AC_5F_machineDefinition result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mModeDefinition ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
 void GGS_M_5F_modesMap::setter_setMIndexForKey (GGS_u_33__32_ inValue,
                                                 GGS_string inKey,
                                                 Compiler * inCompiler
@@ -4190,7 +3359,7 @@ void GGS_M_5F_modesMap::setter_setMIndexForKey (GGS_u_33__32_ inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_M_5F_modesMap_2E_element>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_M_5F_modesMap_2D_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -4210,7 +3379,7 @@ void GGS_M_5F_modesMap::setter_setMModeDefinitionForKey (GGS_AC_5F_machineDefini
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_M_5F_modesMap_2E_element>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_M_5F_modesMap_2D_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -4221,64 +3390,6 @@ void GGS_M_5F_modesMap::setter_setMModeDefinitionForKey (GGS_AC_5F_machineDefini
     }
   }
 }
-//--------------------------------------------------------------------------------------------------
-
-static void GGS_M_5F_modesMap_internalDescription (const GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2E_element>> & inArray,
-                                                        String & ioString,
-                                                        const int32_t inIndentation) {
-  const int32_t n = inArray.count () ;
-  ioString.appendString (" (") ;
-  ioString.appendSigned (n) ;
-  ioString.appendString (" object") ;
-  if (n > 1) {
-    ioString.appendString ("s") ;
-  }
-  ioString.appendString ("):") ;
-  for (int32_t i = 0 ; i < n ; i++) {
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation) ;
-    ioString.appendString ("|-at ") ;
-    ioString.appendSigned (i) ;
-    ioString.appendString (": key '") ;
-    ioString.appendString (inArray (i COMMA_HERE)->mProperty_lkey.mProperty_string.stringValue ()) ;
-    ioString.appendString ("'") ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mIndex:") ;
-    inArray (i COMMA_HERE)->mProperty_mIndex.description (ioString, inIndentation + 1) ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mModeDefinition:") ;
-    inArray (i COMMA_HERE)->mProperty_mModeDefinition.description (ioString, inIndentation + 1) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_M_5F_modesMap::description (String & ioString,
-                                          const int32_t inIndentation) const {
-  ioString.appendCString ("<map @M_5F_modesMap") ;
-  if (isValid ()) {
-    const GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2E_element>> array = sortedInfoArray () ;
-    GGS_M_5F_modesMap_internalDescription (array, ioString, inIndentation) ;
-    OptionalSharedRef <GenericMapRoot <GGS_M_5F_modesMap_2E_element>> subRoot = mSharedRoot->overriddenRoot () ;
-    uint32_t idx = 0 ;
-    while (subRoot.isNotNil ()) {
-     idx += 1 ;
-     ioString.appendNewLine () ;
-     ioString.appendStringMultiple ("| ", inIndentation + 1) ;
-     ioString.appendString (" override #") ;
-     ioString.appendUnsigned (idx) ;
-     const auto subRootArray = subRoot->sortedInfoArray () ;
-     GGS_M_5F_modesMap_internalDescription (subRootArray, ioString, inIndentation) ;
-     subRoot = subRoot->overriddenRoot () ;
-    }
-  }else{
-    ioString.appendCString (" not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
 //--------------------------------------------------------------------------------------------------
 //  Down Enumerator for @M_5F_modesMap
 //--------------------------------------------------------------------------------------------------
@@ -4291,7 +3402,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_modesMap_2E_element DownEnumerator_M_5F_modesMap::current (LOCATION_ARGS) const {
+GGS_M_5F_modesMap_2D_element DownEnumerator_M_5F_modesMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -4324,7 +3435,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_modesMap_2E_element UpEnumerator_M_5F_modesMap::current (LOCATION_ARGS) const {
+GGS_M_5F_modesMap_2D_element UpEnumerator_M_5F_modesMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -4347,19 +3458,6 @@ GGS_AC_5F_machineDefinition UpEnumerator_M_5F_modesMap::current_mModeDefinition 
 }
 
 
-
-//--------------------------------------------------------------------------------------------------
-// @" + M_modesMap generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_modesMap ("M_modesMap",
-                                                                  nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_M_5F_modesMap::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_M_5F_modesMap ;
-}
 
 //--------------------------------------------------------------------------------------------------
 
@@ -4424,30 +3522,14 @@ void GGS_Mode::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_Mode::description (String & ioString,
-                              const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @Mode:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_Mode::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_mSourceMode.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mTargetMode.description (ioString, inIndentation+1) ;
+    s = "@Mode" ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + Mode generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_Mode ("Mode",
-                                                         nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_Mode::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_Mode ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4455,7 +3537,6 @@ const GALGAS_TypeDescriptor * GGS_Mode::staticTypeDescriptor (void) const {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_Mode_5D_::GGS__5B_Mode_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -4463,7 +3544,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_Mode_5D_::GGS__5B_Mode_5D_ (const GGS__5B_Mode_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -4478,7 +3558,7 @@ GGS__5B_Mode_5D_ & GGS__5B_Mode_5D_::operator = (const GGS__5B_Mode_5D_ & inSour
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_Mode_5D_ GGS__5B_Mode_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_Mode_5D_ GGS__5B_Mode_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_Mode_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -4509,6 +3589,23 @@ void GGS__5B_Mode_5D_::plusPlusAssignOperation (const GGS_Mode & inValue
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS__5B_Mode_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_u_33__32_ GGS__5B_Mode_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
@@ -4531,17 +3628,6 @@ GGS__5B_Mode_5D_ GGS__5B_Mode_5D_::add_operation (const GGS__5B_Mode_5D_ & inOpe
     ) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_Mode_5D_::description (String & ioString,
-                                    const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@Mode], ") ;
-  ioString.appendSigned (mSharedArray.count ()) ;
-  ioString.appendCString (" object") ;
-  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
-  ioString.appendCString (">") ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -4664,10 +3750,10 @@ GGS__5B_Mode_5D_ GGS__5B_Mode_5D_::getter_removingFirst (const GGS_u_33__32_ & i
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_Mode_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_Mode_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_Mode_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_Mode_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -4693,10 +3779,10 @@ GGS__5B_Mode_5D_ GGS__5B_Mode_5D_::getter_removingLast (const GGS_u_33__32_ & in
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_Mode_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_Mode_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_Mode_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_Mode_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -4721,7 +3807,7 @@ GGS__5B_Mode_5D_ GGS__5B_Mode_5D_::getter_sublist (const GGS_u_33__32_ & inStart
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_Mode_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_Mode_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -4741,7 +3827,7 @@ GGS__5B_Mode_5D_ GGS__5B_Mode_5D_::getter_sublist (const GGS_u_33__32_ & inStart
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_Mode_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_Mode_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -4839,12 +3925,6 @@ GGS_Mode DownEnumerator__5B_Mode_5D_::current (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_Mode DownEnumerator__5B_Mode_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_Mode_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -4857,25 +3937,6 @@ mCurrent (0) {
 
 GGS_Mode UpEnumerator__5B_Mode_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_Mode UpEnumerator__5B_Mode_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + [Mode] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_Mode_5D_ ("[Mode]",
-                                                                 nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_Mode_5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_Mode_5D_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5004,49 +4065,10 @@ mProperty_mExclusionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_substractiveModalCompositionComponent::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_substractiveModalCompositionComponent ;
-}
-
-void cPtr_C_5F_substractiveModalCompositionComponent::description (String & ioString,
-                                                                   const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_substractiveModalCompositionComponent:") ;
-  mProperty_mModeMap.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mExclusionList.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_substractiveModalCompositionComponent::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_substractiveModalCompositionComponent::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_substractiveModalCompositionComponent (mProperty_mModeMap, mProperty_mExclusionList, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_substractiveModalCompositionComponent::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mModeMap.printNonNullClassInstanceProperties ("mModeMap") ;
-    mProperty_mExclusionList.printNonNullClassInstanceProperties ("mExclusionList") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_substractiveModalCompositionComponent generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_substractiveModalCompositionComponent ("C_substractiveModalCompositionComponent",
-                                                                                               & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_substractiveModalCompositionComponent::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_substractiveModalCompositionComponent ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5175,49 +4197,10 @@ mProperty_mInclusionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_additiveModalCompositionComponent::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_additiveModalCompositionComponent ;
-}
-
-void cPtr_C_5F_additiveModalCompositionComponent::description (String & ioString,
-                                                               const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_additiveModalCompositionComponent:") ;
-  mProperty_mModeMap.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInclusionList.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_additiveModalCompositionComponent::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_additiveModalCompositionComponent::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_additiveModalCompositionComponent (mProperty_mModeMap, mProperty_mInclusionList, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_additiveModalCompositionComponent::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mModeMap.printNonNullClassInstanceProperties ("mModeMap") ;
-    mProperty_mInclusionList.printNonNullClassInstanceProperties ("mInclusionList") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_additiveModalCompositionComponent generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_additiveModalCompositionComponent ("C_additiveModalCompositionComponent",
-                                                                                           & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_additiveModalCompositionComponent::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_additiveModalCompositionComponent ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5346,49 +4329,10 @@ mProperty_mTargetStateExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_trans::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_trans ;
-}
-
-void cPtr_C_5F_trans::description (String & ioString,
-                                   const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_trans:") ;
-  mProperty_mSourceStateExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTargetStateExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_trans::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_trans::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_trans (mProperty_mSourceStateExpression, mProperty_mTargetStateExpression, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_trans::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mSourceStateExpression.printNonNullClassInstanceProperties ("mSourceStateExpression") ;
-    mProperty_mTargetStateExpression.printNonNullClassInstanceProperties ("mTargetStateExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_trans generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_trans ("C_trans",
-                                                               & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_trans::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_trans ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5517,49 +4461,10 @@ mProperty_mTranslationVector () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_importMachine::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_importMachine ;
-}
-
-void cPtr_C_5F_importMachine::description (String & ioString,
-                                           const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_importMachine:") ;
-  mProperty_mIndexOfImportedMachine.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTranslationVector.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_importMachine::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_importMachine::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_importMachine (mProperty_mIndexOfImportedMachine, mProperty_mTranslationVector, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_importMachine::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mIndexOfImportedMachine.printNonNullClassInstanceProperties ("mIndexOfImportedMachine") ;
-    mProperty_mTranslationVector.printNonNullClassInstanceProperties ("mTranslationVector") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_importMachine generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_importMachine ("C_importMachine",
-                                                                       & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_importMachine::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_importMachine ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5567,7 +4472,6 @@ const GALGAS_TypeDescriptor * GGS_C_5F_importMachine::staticTypeDescriptor (void
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_L_5F_statesDefinition_5D_::GGS__5B_L_5F_statesDefinition_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -5575,7 +4479,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_L_5F_statesDefinition_5D_::GGS__5B_L_5F_statesDefinition_5D_ (const GGS__5B_L_5F_statesDefinition_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -5590,7 +4493,7 @@ GGS__5B_L_5F_statesDefinition_5D_ & GGS__5B_L_5F_statesDefinition_5D_::operator 
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_L_5F_statesDefinition_5D_ GGS__5B_L_5F_statesDefinition_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_L_5F_statesDefinition_5D_ GGS__5B_L_5F_statesDefinition_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_L_5F_statesDefinition_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -5621,6 +4524,23 @@ void GGS__5B_L_5F_statesDefinition_5D_::plusPlusAssignOperation (const GGS_L_5F_
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS__5B_L_5F_statesDefinition_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_u_33__32_ GGS__5B_L_5F_statesDefinition_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
@@ -5643,17 +4563,6 @@ GGS__5B_L_5F_statesDefinition_5D_ GGS__5B_L_5F_statesDefinition_5D_::add_operati
     ) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_L_5F_statesDefinition_5D_::description (String & ioString,
-                                                     const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@L_5F_statesDefinition], ") ;
-  ioString.appendSigned (mSharedArray.count ()) ;
-  ioString.appendCString (" object") ;
-  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
-  ioString.appendCString (">") ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -5776,10 +4685,10 @@ GGS__5B_L_5F_statesDefinition_5D_ GGS__5B_L_5F_statesDefinition_5D_::getter_remo
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_L_5F_statesDefinition_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_statesDefinition_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_L_5F_statesDefinition_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_statesDefinition_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -5805,10 +4714,10 @@ GGS__5B_L_5F_statesDefinition_5D_ GGS__5B_L_5F_statesDefinition_5D_::getter_remo
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_L_5F_statesDefinition_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_statesDefinition_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_L_5F_statesDefinition_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_statesDefinition_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -5833,7 +4742,7 @@ GGS__5B_L_5F_statesDefinition_5D_ GGS__5B_L_5F_statesDefinition_5D_::getter_subl
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_L_5F_statesDefinition_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_statesDefinition_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -5853,7 +4762,7 @@ GGS__5B_L_5F_statesDefinition_5D_ GGS__5B_L_5F_statesDefinition_5D_::getter_subl
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_L_5F_statesDefinition_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_L_5F_statesDefinition_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -5951,12 +4860,6 @@ GGS_L_5F_statesDefinition DownEnumerator__5B_L_5F_statesDefinition_5D_::current 
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_L_5F_statesDefinition DownEnumerator__5B_L_5F_statesDefinition_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_L_5F_statesDefinition_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -5972,30 +4875,10 @@ GGS_L_5F_statesDefinition UpEnumerator__5B_L_5F_statesDefinition_5D_::current (L
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_L_5F_statesDefinition UpEnumerator__5B_L_5F_statesDefinition_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + [L_statesDefinition] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_L_5F_statesDefinition_5D_ ("[L_statesDefinition]",
-                                                                                  nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_L_5F_statesDefinition_5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_L_5F_statesDefinition_5D_ ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_L_5F_stateDefinitionElement_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_L_5F_stateDefinitionElement_5D_::GGS__5B_L_5F_stateDefinitionElement_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -6003,7 +4886,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_L_5F_stateDefinitionElement_5D_::GGS__5B_L_5F_stateDefinitionElement_5D_ (const GGS__5B_L_5F_stateDefinitionElement_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -6018,7 +4900,7 @@ GGS__5B_L_5F_stateDefinitionElement_5D_ & GGS__5B_L_5F_stateDefinitionElement_5D
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_L_5F_stateDefinitionElement_5D_ GGS__5B_L_5F_stateDefinitionElement_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_L_5F_stateDefinitionElement_5D_ GGS__5B_L_5F_stateDefinitionElement_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_L_5F_stateDefinitionElement_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -6049,6 +4931,23 @@ void GGS__5B_L_5F_stateDefinitionElement_5D_::plusPlusAssignOperation (const GGS
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS__5B_L_5F_stateDefinitionElement_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_u_33__32_ GGS__5B_L_5F_stateDefinitionElement_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
@@ -6071,17 +4970,6 @@ GGS__5B_L_5F_stateDefinitionElement_5D_ GGS__5B_L_5F_stateDefinitionElement_5D_:
     ) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_L_5F_stateDefinitionElement_5D_::description (String & ioString,
-                                                           const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@L_5F_stateDefinitionElement], ") ;
-  ioString.appendSigned (mSharedArray.count ()) ;
-  ioString.appendCString (" object") ;
-  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
-  ioString.appendCString (">") ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6204,10 +5092,10 @@ GGS__5B_L_5F_stateDefinitionElement_5D_ GGS__5B_L_5F_stateDefinitionElement_5D_:
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_L_5F_stateDefinitionElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_stateDefinitionElement_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_L_5F_stateDefinitionElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_stateDefinitionElement_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -6233,10 +5121,10 @@ GGS__5B_L_5F_stateDefinitionElement_5D_ GGS__5B_L_5F_stateDefinitionElement_5D_:
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_L_5F_stateDefinitionElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_stateDefinitionElement_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_L_5F_stateDefinitionElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_stateDefinitionElement_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -6261,7 +5149,7 @@ GGS__5B_L_5F_stateDefinitionElement_5D_ GGS__5B_L_5F_stateDefinitionElement_5D_:
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_L_5F_stateDefinitionElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_stateDefinitionElement_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -6281,7 +5169,7 @@ GGS__5B_L_5F_stateDefinitionElement_5D_ GGS__5B_L_5F_stateDefinitionElement_5D_:
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_L_5F_stateDefinitionElement_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_L_5F_stateDefinitionElement_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -6379,12 +5267,6 @@ GGS_L_5F_stateDefinitionElement DownEnumerator__5B_L_5F_stateDefinitionElement_5
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_L_5F_stateDefinitionElement DownEnumerator__5B_L_5F_stateDefinitionElement_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_L_5F_stateDefinitionElement_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -6397,25 +5279,6 @@ mCurrent (0) {
 
 GGS_L_5F_stateDefinitionElement UpEnumerator__5B_L_5F_stateDefinitionElement_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_L_5F_stateDefinitionElement UpEnumerator__5B_L_5F_stateDefinitionElement_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + [L_stateDefinitionElement] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_L_5F_stateDefinitionElement_5D_ ("[L_stateDefinitionElement]",
-                                                                                        nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_L_5F_stateDefinitionElement_5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_L_5F_stateDefinitionElement_5D_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6631,58 +5494,10 @@ mProperty_mEndOfDefinition () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_explicitAutomatonDefinition::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_explicitAutomatonDefinition ;
-}
-
-void cPtr_C_5F_explicitAutomatonDefinition::description (String & ioString,
-                                                         const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_explicitAutomatonDefinition:") ;
-  mProperty_mStatesMap.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInitialStatesDefinitionList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTerminalStatesDefinitionList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mStateDefinitionList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mEndOfDefinition.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_explicitAutomatonDefinition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_explicitAutomatonDefinition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_explicitAutomatonDefinition (mProperty_mStatesMap, mProperty_mInitialStatesDefinitionList, mProperty_mTerminalStatesDefinitionList, mProperty_mStateDefinitionList, mProperty_mEndOfDefinition, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_explicitAutomatonDefinition::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mStatesMap.printNonNullClassInstanceProperties ("mStatesMap") ;
-    mProperty_mInitialStatesDefinitionList.printNonNullClassInstanceProperties ("mInitialStatesDefinitionList") ;
-    mProperty_mTerminalStatesDefinitionList.printNonNullClassInstanceProperties ("mTerminalStatesDefinitionList") ;
-    mProperty_mStateDefinitionList.printNonNullClassInstanceProperties ("mStateDefinitionList") ;
-    mProperty_mEndOfDefinition.printNonNullClassInstanceProperties ("mEndOfDefinition") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_explicitAutomatonDefinition generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_explicitAutomatonDefinition ("C_explicitAutomatonDefinition",
-                                                                                     & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_explicitAutomatonDefinition::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_explicitAutomatonDefinition ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6782,46 +5597,10 @@ mProperty_mExpression () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_boolToSeqExpression::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_boolToSeqExpression ;
-}
-
-void cPtr_C_5F_boolToSeqExpression::description (String & ioString,
-                                                 const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_boolToSeqExpression:") ;
-  mProperty_mExpression.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_boolToSeqExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_boolToSeqExpression::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_boolToSeqExpression (mProperty_mExpression, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_boolToSeqExpression::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mExpression.printNonNullClassInstanceProperties ("mExpression") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_boolToSeqExpression generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_boolToSeqExpression ("C_boolToSeqExpression",
-                                                                             & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_boolToSeqExpression::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_boolToSeqExpression ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -6979,52 +5758,10 @@ mProperty_mOperand () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_existsDefinition::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_existsDefinition ;
-}
-
-void cPtr_C_5F_existsDefinition::description (String & ioString,
-                                              const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_existsDefinition:") ;
-  mProperty_mPreviousVariableCount.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTotalVariableCount.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mOperand.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_existsDefinition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_existsDefinition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_existsDefinition (mProperty_mPreviousVariableCount, mProperty_mTotalVariableCount, mProperty_mOperand, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_existsDefinition::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mPreviousVariableCount.printNonNullClassInstanceProperties ("mPreviousVariableCount") ;
-    mProperty_mTotalVariableCount.printNonNullClassInstanceProperties ("mTotalVariableCount") ;
-    mProperty_mOperand.printNonNullClassInstanceProperties ("mOperand") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_existsDefinition generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_existsDefinition ("C_existsDefinition",
-                                                                          & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_existsDefinition::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_existsDefinition ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7182,52 +5919,10 @@ mProperty_mOperand () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_forallDefinition::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_forallDefinition ;
-}
-
-void cPtr_C_5F_forallDefinition::description (String & ioString,
-                                              const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_forallDefinition:") ;
-  mProperty_mPreviousVariableCount.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mTotalVariableCount.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mOperand.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_forallDefinition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_forallDefinition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_forallDefinition (mProperty_mPreviousVariableCount, mProperty_mTotalVariableCount, mProperty_mOperand, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_forallDefinition::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mPreviousVariableCount.printNonNullClassInstanceProperties ("mPreviousVariableCount") ;
-    mProperty_mTotalVariableCount.printNonNullClassInstanceProperties ("mTotalVariableCount") ;
-    mProperty_mOperand.printNonNullClassInstanceProperties ("mOperand") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_forallDefinition generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_forallDefinition ("C_forallDefinition",
-                                                                          & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_forallDefinition::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_forallDefinition ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7356,49 +6051,10 @@ mProperty_mRightOperand () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_parallelComposition::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_parallelComposition ;
-}
-
-void cPtr_C_5F_parallelComposition::description (String & ioString,
-                                                 const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_parallelComposition:") ;
-  mProperty_mLeftOperand.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRightOperand.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_parallelComposition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_parallelComposition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_parallelComposition (mProperty_mLeftOperand, mProperty_mRightOperand, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_parallelComposition::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mLeftOperand.printNonNullClassInstanceProperties ("mLeftOperand") ;
-    mProperty_mRightOperand.printNonNullClassInstanceProperties ("mRightOperand") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_parallelComposition generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_parallelComposition ("C_parallelComposition",
-                                                                             & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_parallelComposition::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_parallelComposition ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7527,49 +6183,10 @@ mProperty_mRightOperand () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_orComposition::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_orComposition ;
-}
-
-void cPtr_C_5F_orComposition::description (String & ioString,
-                                           const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_orComposition:") ;
-  mProperty_mLeftOperand.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRightOperand.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_orComposition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_orComposition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_orComposition (mProperty_mLeftOperand, mProperty_mRightOperand, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_orComposition::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mLeftOperand.printNonNullClassInstanceProperties ("mLeftOperand") ;
-    mProperty_mRightOperand.printNonNullClassInstanceProperties ("mRightOperand") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_orComposition generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_orComposition ("C_orComposition",
-                                                                       & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_orComposition::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_orComposition ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7727,52 +6344,10 @@ mProperty_mRightOperand () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_strongModalComposition::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_strongModalComposition ;
-}
-
-void cPtr_C_5F_strongModalComposition::description (String & ioString,
-                                                    const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_strongModalComposition:") ;
-  mProperty_mLeftOperand.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mErrorLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRightOperand.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_strongModalComposition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_strongModalComposition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_strongModalComposition (mProperty_mLeftOperand, mProperty_mErrorLocation, mProperty_mRightOperand, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_strongModalComposition::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mLeftOperand.printNonNullClassInstanceProperties ("mLeftOperand") ;
-    mProperty_mErrorLocation.printNonNullClassInstanceProperties ("mErrorLocation") ;
-    mProperty_mRightOperand.printNonNullClassInstanceProperties ("mRightOperand") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_strongModalComposition generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_strongModalComposition ("C_strongModalComposition",
-                                                                                & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_strongModalComposition::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_strongModalComposition ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -7930,52 +6505,10 @@ mProperty_mRightOperand () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_weakModalComposition::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_weakModalComposition ;
-}
-
-void cPtr_C_5F_weakModalComposition::description (String & ioString,
-                                                  const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_weakModalComposition:") ;
-  mProperty_mLeftOperand.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mErrorLocation.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mRightOperand.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_weakModalComposition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_weakModalComposition::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_weakModalComposition (mProperty_mLeftOperand, mProperty_mErrorLocation, mProperty_mRightOperand, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_weakModalComposition::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mLeftOperand.printNonNullClassInstanceProperties ("mLeftOperand") ;
-    mProperty_mErrorLocation.printNonNullClassInstanceProperties ("mErrorLocation") ;
-    mProperty_mRightOperand.printNonNullClassInstanceProperties ("mRightOperand") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_weakModalComposition generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_weakModalComposition ("C_weakModalComposition",
-                                                                              & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_weakModalComposition::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_weakModalComposition ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8075,46 +6608,10 @@ mProperty_mOperand () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_fullSaturationOperation::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_fullSaturationOperation ;
-}
-
-void cPtr_C_5F_fullSaturationOperation::description (String & ioString,
-                                                     const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_fullSaturationOperation:") ;
-  mProperty_mOperand.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_fullSaturationOperation::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_fullSaturationOperation::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_fullSaturationOperation (mProperty_mOperand, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_fullSaturationOperation::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mOperand.printNonNullClassInstanceProperties ("mOperand") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_fullSaturationOperation generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_fullSaturationOperation ("C_fullSaturationOperation",
-                                                                                 & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_fullSaturationOperation::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_fullSaturationOperation ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8214,46 +6711,10 @@ mProperty_mOperand () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_complementationOperation::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_complementationOperation ;
-}
-
-void cPtr_C_5F_complementationOperation::description (String & ioString,
-                                                      const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_complementationOperation:") ;
-  mProperty_mOperand.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_complementationOperation::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_complementationOperation::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_complementationOperation (mProperty_mOperand, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_complementationOperation::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mOperand.printNonNullClassInstanceProperties ("mOperand") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_complementationOperation generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_complementationOperation ("C_complementationOperation",
-                                                                                  & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_complementationOperation::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_complementationOperation ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8353,46 +6814,10 @@ mProperty_mOperand () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_suppressTerminalStatesOperation::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_suppressTerminalStatesOperation ;
-}
-
-void cPtr_C_5F_suppressTerminalStatesOperation::description (String & ioString,
-                                                             const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_suppressTerminalStatesOperation:") ;
-  mProperty_mOperand.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_suppressTerminalStatesOperation::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_suppressTerminalStatesOperation::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_suppressTerminalStatesOperation (mProperty_mOperand, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_suppressTerminalStatesOperation::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mOperand.printNonNullClassInstanceProperties ("mOperand") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_suppressTerminalStatesOperation generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_suppressTerminalStatesOperation ("C_suppressTerminalStatesOperation",
-                                                                                         & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_suppressTerminalStatesOperation::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_suppressTerminalStatesOperation ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8492,46 +6917,10 @@ mProperty_mOperand () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_suppressInitialStatesOperation::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_suppressInitialStatesOperation ;
-}
-
-void cPtr_C_5F_suppressInitialStatesOperation::description (String & ioString,
-                                                            const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_suppressInitialStatesOperation:") ;
-  mProperty_mOperand.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_suppressInitialStatesOperation::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_suppressInitialStatesOperation::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_suppressInitialStatesOperation (mProperty_mOperand, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_suppressInitialStatesOperation::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_machineDefinition::printNonNullClassInstanceProperties () ;
-    mProperty_mOperand.printNonNullClassInstanceProperties ("mOperand") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_suppressInitialStatesOperation generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_suppressInitialStatesOperation ("C_suppressInitialStatesOperation",
-                                                                                        & kTypeDescriptor_GALGAS_AC_5F_machineDefinition) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_suppressInitialStatesOperation::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_suppressInitialStatesOperation ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8583,27 +6972,6 @@ cPtr_AC_5F_job::cPtr_AC_5F_job (Compiler * inCompiler
 AbstractStrongPtrClass (inCompiler COMMA_THERE) {
 }
 
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_AC_5F_job::printNonNullClassInstanceProperties (void) const {
-    AbstractStrongPtrClass::printNonNullClassInstanceProperties () ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + AC_job generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AC_5F_job ("AC_job",
-                                                              nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_AC_5F_job::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_AC_5F_job ;
-}
 
 //--------------------------------------------------------------------------------------------------
 // @C_5F_machineDisplayStates reference class
@@ -8702,46 +7070,10 @@ mProperty_mMachineIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_machineDisplayStates::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineDisplayStates ;
-}
-
-void cPtr_C_5F_machineDisplayStates::description (String & ioString,
-                                                  const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_machineDisplayStates:") ;
-  mProperty_mMachineIndex.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_machineDisplayStates::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_machineDisplayStates::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_machineDisplayStates (mProperty_mMachineIndex, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_machineDisplayStates::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_job::printNonNullClassInstanceProperties () ;
-    mProperty_mMachineIndex.printNonNullClassInstanceProperties ("mMachineIndex") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_machineDisplayStates generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineDisplayStates ("C_machineDisplayStates",
-                                                                              & kTypeDescriptor_GALGAS_AC_5F_job) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_machineDisplayStates::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineDisplayStates ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8841,46 +7173,10 @@ mProperty_mMachineIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_machineDisplayInitialStates::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineDisplayInitialStates ;
-}
-
-void cPtr_C_5F_machineDisplayInitialStates::description (String & ioString,
-                                                         const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_machineDisplayInitialStates:") ;
-  mProperty_mMachineIndex.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_machineDisplayInitialStates::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_machineDisplayInitialStates::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_machineDisplayInitialStates (mProperty_mMachineIndex, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_machineDisplayInitialStates::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_job::printNonNullClassInstanceProperties () ;
-    mProperty_mMachineIndex.printNonNullClassInstanceProperties ("mMachineIndex") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_machineDisplayInitialStates generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineDisplayInitialStates ("C_machineDisplayInitialStates",
-                                                                                     & kTypeDescriptor_GALGAS_AC_5F_job) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_machineDisplayInitialStates::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineDisplayInitialStates ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -8980,46 +7276,10 @@ mProperty_mMachineIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_machineDisplayTerminalStates::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineDisplayTerminalStates ;
-}
-
-void cPtr_C_5F_machineDisplayTerminalStates::description (String & ioString,
-                                                          const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_machineDisplayTerminalStates:") ;
-  mProperty_mMachineIndex.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_machineDisplayTerminalStates::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_machineDisplayTerminalStates::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_machineDisplayTerminalStates (mProperty_mMachineIndex, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_machineDisplayTerminalStates::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_job::printNonNullClassInstanceProperties () ;
-    mProperty_mMachineIndex.printNonNullClassInstanceProperties ("mMachineIndex") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_machineDisplayTerminalStates generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineDisplayTerminalStates ("C_machineDisplayTerminalStates",
-                                                                                      & kTypeDescriptor_GALGAS_AC_5F_job) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_machineDisplayTerminalStates::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineDisplayTerminalStates ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9119,46 +7379,10 @@ mProperty_mMachineIndex () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_machineDisplayTransitions::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineDisplayTransitions ;
-}
-
-void cPtr_C_5F_machineDisplayTransitions::description (String & ioString,
-                                                       const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_machineDisplayTransitions:") ;
-  mProperty_mMachineIndex.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_machineDisplayTransitions::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_machineDisplayTransitions::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_machineDisplayTransitions (mProperty_mMachineIndex, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_machineDisplayTransitions::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_job::printNonNullClassInstanceProperties () ;
-    mProperty_mMachineIndex.printNonNullClassInstanceProperties ("mMachineIndex") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_machineDisplayTransitions generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineDisplayTransitions ("C_machineDisplayTransitions",
-                                                                                   & kTypeDescriptor_GALGAS_AC_5F_job) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_machineDisplayTransitions::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineDisplayTransitions ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9287,49 +7511,10 @@ mProperty_mCheckMachineIsBoolean () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_machineCheck::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineCheck ;
-}
-
-void cPtr_C_5F_machineCheck::description (String & ioString,
-                                          const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_machineCheck:") ;
-  mProperty_mMachineIndex.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mCheckMachineIsBoolean.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_machineCheck::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_machineCheck::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_machineCheck (mProperty_mMachineIndex, mProperty_mCheckMachineIsBoolean, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_machineCheck::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_job::printNonNullClassInstanceProperties () ;
-    mProperty_mMachineIndex.printNonNullClassInstanceProperties ("mMachineIndex") ;
-    mProperty_mCheckMachineIsBoolean.printNonNullClassInstanceProperties ("mCheckMachineIsBoolean") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_machineCheck generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineCheck ("C_machineCheck",
-                                                                      & kTypeDescriptor_GALGAS_AC_5F_job) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_machineCheck::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineCheck ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9458,49 +7643,10 @@ mProperty_mMachineIndex_32_ () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_machineCheckIdentical::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineCheckIdentical ;
-}
-
-void cPtr_C_5F_machineCheckIdentical::description (String & ioString,
-                                                   const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_machineCheckIdentical:") ;
-  mProperty_mMachineIndex_31_.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mMachineIndex_32_.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_machineCheckIdentical::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_machineCheckIdentical::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_machineCheckIdentical (mProperty_mMachineIndex_31_, mProperty_mMachineIndex_32_, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_machineCheckIdentical::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_job::printNonNullClassInstanceProperties () ;
-    mProperty_mMachineIndex_31_.printNonNullClassInstanceProperties ("mMachineIndex1") ;
-    mProperty_mMachineIndex_32_.printNonNullClassInstanceProperties ("mMachineIndex2") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_machineCheckIdentical generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineCheckIdentical ("C_machineCheckIdentical",
-                                                                               & kTypeDescriptor_GALGAS_AC_5F_job) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_machineCheckIdentical::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineCheckIdentical ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -9774,64 +7920,10 @@ mProperty_mDefinition () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_machineComponent::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineComponent ;
-}
-
-void cPtr_C_5F_machineComponent::description (String & ioString,
-                                              const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_machineComponent:") ;
-  mProperty_mMachineName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mMachineIndex.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInputVariableCount.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInputAndInternalVariableCount.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mVariablesMap.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mNameList.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mDefinition.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_machineComponent::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_machineComponent::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_machineComponent (mProperty_mMachineName, mProperty_mMachineIndex, mProperty_mInputVariableCount, mProperty_mInputAndInternalVariableCount, mProperty_mVariablesMap, mProperty_mNameList, mProperty_mDefinition, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_machineComponent::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_job::printNonNullClassInstanceProperties () ;
-    mProperty_mMachineName.printNonNullClassInstanceProperties ("mMachineName") ;
-    mProperty_mMachineIndex.printNonNullClassInstanceProperties ("mMachineIndex") ;
-    mProperty_mInputVariableCount.printNonNullClassInstanceProperties ("mInputVariableCount") ;
-    mProperty_mInputAndInternalVariableCount.printNonNullClassInstanceProperties ("mInputAndInternalVariableCount") ;
-    mProperty_mVariablesMap.printNonNullClassInstanceProperties ("mVariablesMap") ;
-    mProperty_mNameList.printNonNullClassInstanceProperties ("mNameList") ;
-    mProperty_mDefinition.printNonNullClassInstanceProperties ("mDefinition") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_machineComponent generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineComponent ("C_machineComponent",
-                                                                          & kTypeDescriptor_GALGAS_AC_5F_job) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_machineComponent::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineComponent ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10105,64 +8197,10 @@ mProperty_mInclusionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_machineDefinedByAdditiveModalComp::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineDefinedByAdditiveModalComp ;
-}
-
-void cPtr_C_5F_machineDefinedByAdditiveModalComp::description (String & ioString,
-                                                               const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_machineDefinedByAdditiveModalComp:") ;
-  mProperty_mMachineName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mMachineIndex.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInputVariableCount.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInputAndInternalVariableCount.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mVariablesMap.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mModeMap.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInclusionList.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_machineDefinedByAdditiveModalComp::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_machineDefinedByAdditiveModalComp::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_machineDefinedByAdditiveModalComp (mProperty_mMachineName, mProperty_mMachineIndex, mProperty_mInputVariableCount, mProperty_mInputAndInternalVariableCount, mProperty_mVariablesMap, mProperty_mModeMap, mProperty_mInclusionList, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_machineDefinedByAdditiveModalComp::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_job::printNonNullClassInstanceProperties () ;
-    mProperty_mMachineName.printNonNullClassInstanceProperties ("mMachineName") ;
-    mProperty_mMachineIndex.printNonNullClassInstanceProperties ("mMachineIndex") ;
-    mProperty_mInputVariableCount.printNonNullClassInstanceProperties ("mInputVariableCount") ;
-    mProperty_mInputAndInternalVariableCount.printNonNullClassInstanceProperties ("mInputAndInternalVariableCount") ;
-    mProperty_mVariablesMap.printNonNullClassInstanceProperties ("mVariablesMap") ;
-    mProperty_mModeMap.printNonNullClassInstanceProperties ("mModeMap") ;
-    mProperty_mInclusionList.printNonNullClassInstanceProperties ("mInclusionList") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_machineDefinedByAdditiveModalComp generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineDefinedByAdditiveModalComp ("C_machineDefinedByAdditiveModalComp",
-                                                                                           & kTypeDescriptor_GALGAS_AC_5F_job) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_machineDefinedByAdditiveModalComp::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineDefinedByAdditiveModalComp ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10436,64 +8474,10 @@ mProperty_mExclusionList () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_machineDefinedBySubstractiveModalComp::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineDefinedBySubstractiveModalComp ;
-}
-
-void cPtr_C_5F_machineDefinedBySubstractiveModalComp::description (String & ioString,
-                                                                   const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_machineDefinedBySubstractiveModalComp:") ;
-  mProperty_mMachineName.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mMachineIndex.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInputVariableCount.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInputAndInternalVariableCount.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mVariablesMap.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mModeMap.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mExclusionList.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_machineDefinedBySubstractiveModalComp::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_machineDefinedBySubstractiveModalComp::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_machineDefinedBySubstractiveModalComp (mProperty_mMachineName, mProperty_mMachineIndex, mProperty_mInputVariableCount, mProperty_mInputAndInternalVariableCount, mProperty_mVariablesMap, mProperty_mModeMap, mProperty_mExclusionList, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_machineDefinedBySubstractiveModalComp::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_job::printNonNullClassInstanceProperties () ;
-    mProperty_mMachineName.printNonNullClassInstanceProperties ("mMachineName") ;
-    mProperty_mMachineIndex.printNonNullClassInstanceProperties ("mMachineIndex") ;
-    mProperty_mInputVariableCount.printNonNullClassInstanceProperties ("mInputVariableCount") ;
-    mProperty_mInputAndInternalVariableCount.printNonNullClassInstanceProperties ("mInputAndInternalVariableCount") ;
-    mProperty_mVariablesMap.printNonNullClassInstanceProperties ("mVariablesMap") ;
-    mProperty_mModeMap.printNonNullClassInstanceProperties ("mModeMap") ;
-    mProperty_mExclusionList.printNonNullClassInstanceProperties ("mExclusionList") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_machineDefinedBySubstractiveModalComp generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineDefinedBySubstractiveModalComp ("C_machineDefinedBySubstractiveModalComp",
-                                                                                               & kTypeDescriptor_GALGAS_AC_5F_job) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_machineDefinedBySubstractiveModalComp::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_machineDefinedBySubstractiveModalComp ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10551,28 +8535,14 @@ void GGS_L_5F_inputConfigurationForScenarioElement::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_L_5F_inputConfigurationForScenarioElement::description (String & ioString,
-                                                                 const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @L_inputConfigurationForScenarioElement:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_L_5F_inputConfigurationForScenarioElement::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_mInputValue.description (ioString, inIndentation+1) ;
+    s = "@L_inputConfigurationForScenarioElement" ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + L_inputConfigurationForScenarioElement generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_L_5F_inputConfigurationForScenarioElement ("L_inputConfigurationForScenarioElement",
-                                                                                              nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_L_5F_inputConfigurationForScenarioElement::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_L_5F_inputConfigurationForScenarioElement ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10580,7 +8550,6 @@ const GALGAS_TypeDescriptor * GGS_L_5F_inputConfigurationForScenarioElement::sta
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -10588,7 +8557,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ (const GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -10603,7 +8571,7 @@ GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ & GGS__5B_L_5F_inputConfig
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -10634,6 +8602,23 @@ void GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::plusPlusAssignOperat
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_u_33__32_ GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
@@ -10656,17 +8641,6 @@ GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ GGS__5B_L_5F_inputConfigur
     ) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::description (String & ioString,
-                                                                         const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@L_5F_inputConfigurationForScenarioElement], ") ;
-  ioString.appendSigned (mSharedArray.count ()) ;
-  ioString.appendCString (" object") ;
-  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
-  ioString.appendCString (">") ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -10789,10 +8763,10 @@ GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ GGS__5B_L_5F_inputConfigur
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -10818,10 +8792,10 @@ GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ GGS__5B_L_5F_inputConfigur
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -10846,7 +8820,7 @@ GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ GGS__5B_L_5F_inputConfigur
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -10866,7 +8840,7 @@ GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ GGS__5B_L_5F_inputConfigur
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -10964,12 +8938,6 @@ GGS_L_5F_inputConfigurationForScenarioElement DownEnumerator__5B_L_5F_inputConfi
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_L_5F_inputConfigurationForScenarioElement DownEnumerator__5B_L_5F_inputConfigurationForScenarioElement_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_L_5F_inputConfigurationForScenarioElement_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -10982,25 +8950,6 @@ mCurrent (0) {
 
 GGS_L_5F_inputConfigurationForScenarioElement UpEnumerator__5B_L_5F_inputConfigurationForScenarioElement_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_L_5F_inputConfigurationForScenarioElement UpEnumerator__5B_L_5F_inputConfigurationForScenarioElement_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + [L_inputConfigurationForScenarioElement] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_L_5F_inputConfigurationForScenarioElement_5D_ ("[L_inputConfigurationForScenarioElement]",
-                                                                                                      nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_L_5F_inputConfigurationForScenarioElement_5D_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11058,28 +9007,14 @@ void GGS_L_5F_inputScenarioElement::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_L_5F_inputScenarioElement::description (String & ioString,
-                                                 const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @L_inputScenarioElement:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_L_5F_inputScenarioElement::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_mInputConfiguration.description (ioString, inIndentation+1) ;
+    s = "@L_inputScenarioElement" ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + L_inputScenarioElement generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_L_5F_inputScenarioElement ("L_inputScenarioElement",
-                                                                              nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_L_5F_inputScenarioElement::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_L_5F_inputScenarioElement ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11087,7 +9022,6 @@ const GALGAS_TypeDescriptor * GGS_L_5F_inputScenarioElement::staticTypeDescripto
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_L_5F_inputScenarioElement_5D_::GGS__5B_L_5F_inputScenarioElement_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -11095,7 +9029,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_L_5F_inputScenarioElement_5D_::GGS__5B_L_5F_inputScenarioElement_5D_ (const GGS__5B_L_5F_inputScenarioElement_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -11110,7 +9043,7 @@ GGS__5B_L_5F_inputScenarioElement_5D_ & GGS__5B_L_5F_inputScenarioElement_5D_::o
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_L_5F_inputScenarioElement_5D_ GGS__5B_L_5F_inputScenarioElement_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_L_5F_inputScenarioElement_5D_ GGS__5B_L_5F_inputScenarioElement_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_L_5F_inputScenarioElement_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -11141,6 +9074,23 @@ void GGS__5B_L_5F_inputScenarioElement_5D_::plusPlusAssignOperation (const GGS_L
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS__5B_L_5F_inputScenarioElement_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_u_33__32_ GGS__5B_L_5F_inputScenarioElement_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
@@ -11163,17 +9113,6 @@ GGS__5B_L_5F_inputScenarioElement_5D_ GGS__5B_L_5F_inputScenarioElement_5D_::add
     ) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_L_5F_inputScenarioElement_5D_::description (String & ioString,
-                                                         const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@L_5F_inputScenarioElement], ") ;
-  ioString.appendSigned (mSharedArray.count ()) ;
-  ioString.appendCString (" object") ;
-  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
-  ioString.appendCString (">") ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11296,10 +9235,10 @@ GGS__5B_L_5F_inputScenarioElement_5D_ GGS__5B_L_5F_inputScenarioElement_5D_::get
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_L_5F_inputScenarioElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_inputScenarioElement_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_L_5F_inputScenarioElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_inputScenarioElement_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -11325,10 +9264,10 @@ GGS__5B_L_5F_inputScenarioElement_5D_ GGS__5B_L_5F_inputScenarioElement_5D_::get
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_L_5F_inputScenarioElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_inputScenarioElement_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_L_5F_inputScenarioElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_inputScenarioElement_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -11353,7 +9292,7 @@ GGS__5B_L_5F_inputScenarioElement_5D_ GGS__5B_L_5F_inputScenarioElement_5D_::get
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_L_5F_inputScenarioElement_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_inputScenarioElement_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -11373,7 +9312,7 @@ GGS__5B_L_5F_inputScenarioElement_5D_ GGS__5B_L_5F_inputScenarioElement_5D_::get
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_L_5F_inputScenarioElement_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_L_5F_inputScenarioElement_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -11471,12 +9410,6 @@ GGS_L_5F_inputScenarioElement DownEnumerator__5B_L_5F_inputScenarioElement_5D_::
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_L_5F_inputScenarioElement DownEnumerator__5B_L_5F_inputScenarioElement_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_L_5F_inputScenarioElement_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -11489,25 +9422,6 @@ mCurrent (0) {
 
 GGS_L_5F_inputScenarioElement UpEnumerator__5B_L_5F_inputScenarioElement_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_L_5F_inputScenarioElement UpEnumerator__5B_L_5F_inputScenarioElement_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + [L_inputScenarioElement] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_L_5F_inputScenarioElement_5D_ ("[L_inputScenarioElement]",
-                                                                                      nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_L_5F_inputScenarioElement_5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_L_5F_inputScenarioElement_5D_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11573,30 +9487,14 @@ void GGS_L_5F_scenario::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_L_5F_scenario::description (String & ioString,
-                                     const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @L_scenario:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_L_5F_scenario::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_mScenarioTitle.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mInputScenario.description (ioString, inIndentation+1) ;
+    s = "@L_scenario" ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + L_scenario generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_L_5F_scenario ("L_scenario",
-                                                                  nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_L_5F_scenario::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_L_5F_scenario ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11604,7 +9502,6 @@ const GALGAS_TypeDescriptor * GGS_L_5F_scenario::staticTypeDescriptor (void) con
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_L_5F_scenario_5D_::GGS__5B_L_5F_scenario_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -11612,7 +9509,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_L_5F_scenario_5D_::GGS__5B_L_5F_scenario_5D_ (const GGS__5B_L_5F_scenario_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -11627,7 +9523,7 @@ GGS__5B_L_5F_scenario_5D_ & GGS__5B_L_5F_scenario_5D_::operator = (const GGS__5B
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_L_5F_scenario_5D_ GGS__5B_L_5F_scenario_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_L_5F_scenario_5D_ GGS__5B_L_5F_scenario_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_L_5F_scenario_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -11658,6 +9554,23 @@ void GGS__5B_L_5F_scenario_5D_::plusPlusAssignOperation (const GGS_L_5F_scenario
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS__5B_L_5F_scenario_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_u_33__32_ GGS__5B_L_5F_scenario_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
@@ -11680,17 +9593,6 @@ GGS__5B_L_5F_scenario_5D_ GGS__5B_L_5F_scenario_5D_::add_operation (const GGS__5
     ) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_L_5F_scenario_5D_::description (String & ioString,
-                                             const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@L_5F_scenario], ") ;
-  ioString.appendSigned (mSharedArray.count ()) ;
-  ioString.appendCString (" object") ;
-  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
-  ioString.appendCString (">") ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -11813,10 +9715,10 @@ GGS__5B_L_5F_scenario_5D_ GGS__5B_L_5F_scenario_5D_::getter_removingFirst (const
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_L_5F_scenario_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_scenario_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_L_5F_scenario_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_scenario_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -11842,10 +9744,10 @@ GGS__5B_L_5F_scenario_5D_ GGS__5B_L_5F_scenario_5D_::getter_removingLast (const 
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_L_5F_scenario_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_scenario_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_L_5F_scenario_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_scenario_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -11870,7 +9772,7 @@ GGS__5B_L_5F_scenario_5D_ GGS__5B_L_5F_scenario_5D_::getter_sublist (const GGS_u
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_L_5F_scenario_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_L_5F_scenario_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -11890,7 +9792,7 @@ GGS__5B_L_5F_scenario_5D_ GGS__5B_L_5F_scenario_5D_::getter_sublist (const GGS_u
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_L_5F_scenario_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_L_5F_scenario_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -11988,12 +9890,6 @@ GGS_L_5F_scenario DownEnumerator__5B_L_5F_scenario_5D_::current (LOCATION_ARGS) 
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_L_5F_scenario DownEnumerator__5B_L_5F_scenario_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_L_5F_scenario_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -12006,25 +9902,6 @@ mCurrent (0) {
 
 GGS_L_5F_scenario UpEnumerator__5B_L_5F_scenario_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_L_5F_scenario UpEnumerator__5B_L_5F_scenario_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + [L_scenario] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_L_5F_scenario_5D_ ("[L_scenario]",
-                                                                          nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_L_5F_scenario_5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_L_5F_scenario_5D_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12240,58 +10117,10 @@ mProperty_mScenarioList () {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_C_5F_scenarioComponent::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_scenarioComponent ;
-}
-
-void cPtr_C_5F_scenarioComponent::description (String & ioString,
-                                               const int32_t inIndentation) const {
-  ioString.appendCString ("[@C_scenarioComponent:") ;
-  mProperty_mMachineIndex.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInputVariableCount.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mInputAndInternalVariableCount.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mVariablesMap.description (ioString, inIndentation+1) ;
-  ioString.appendCString (", ") ;
-  mProperty_mScenarioList.description (ioString, inIndentation+1) ;
-  ioString.appendCString ("]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_C_5F_scenarioComponent::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_C_5F_scenarioComponent::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_C_5F_scenarioComponent (mProperty_mMachineIndex, mProperty_mInputVariableCount, mProperty_mInputAndInternalVariableCount, mProperty_mVariablesMap, mProperty_mScenarioList, inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_C_5F_scenarioComponent::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_job::printNonNullClassInstanceProperties () ;
-    mProperty_mMachineIndex.printNonNullClassInstanceProperties ("mMachineIndex") ;
-    mProperty_mInputVariableCount.printNonNullClassInstanceProperties ("mInputVariableCount") ;
-    mProperty_mInputAndInternalVariableCount.printNonNullClassInstanceProperties ("mInputAndInternalVariableCount") ;
-    mProperty_mVariablesMap.printNonNullClassInstanceProperties ("mVariablesMap") ;
-    mProperty_mScenarioList.printNonNullClassInstanceProperties ("mScenarioList") ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + C_scenarioComponent generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_scenarioComponent ("C_scenarioComponent",
-                                                                           & kTypeDescriptor_GALGAS_AC_5F_job) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_C_5F_scenarioComponent::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_C_5F_scenarioComponent ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12359,43 +10188,10 @@ cPtr_AC_5F_job (inCompiler COMMA_THERE) {
 
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor * cPtr_typeDisplayBDDstats::classDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_typeDisplayBDDstats ;
-}
-
-void cPtr_typeDisplayBDDstats::description (String & ioString,
-                                            const int32_t /* inIndentation */) const {
-  ioString.appendCString ("[@typeDisplayBDDstats]") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-AbstractPtrClass * cPtr_typeDisplayBDDstats::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
-  AbstractPtrClass * ptr = nullptr ;
+AbstractStrongPtrClass * cPtr_typeDisplayBDDstats::duplicate (Compiler * inCompiler COMMA_LOCATION_ARGS) const {
+  AbstractStrongPtrClass * ptr = nullptr ;
   macroMyNew (ptr, cPtr_typeDisplayBDDstats (inCompiler COMMA_THERE)) ;
   return ptr ;
-}
-
-
-//--------------------------------------------------------------------------------------------------
-
-#ifndef DO_NOT_GENERATE_CHECKINGS
-  void cPtr_typeDisplayBDDstats::printNonNullClassInstanceProperties (void) const {
-    cPtr_AC_5F_job::printNonNullClassInstanceProperties () ;
-  }
-#endif
-
-//--------------------------------------------------------------------------------------------------
-// @" + typeDisplayBDDstats generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeDisplayBDDstats ("typeDisplayBDDstats",
-                                                                        & kTypeDescriptor_GALGAS_AC_5F_job) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_typeDisplayBDDstats::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_typeDisplayBDDstats ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12430,10 +10226,28 @@ GGS_M_5F_machinesMap & GGS_M_5F_machinesMap::operator = (const GGS_M_5F_machines
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_machinesMap GGS_M_5F_machinesMap::init (Compiler * COMMA_LOCATION_ARGS) {
+GGS_M_5F_machinesMap GGS_M_5F_machinesMap::init (LOCATION_ARGS) {
   GGS_M_5F_machinesMap result ;
   result.build (THERE) ;
   return result ;
+}
+
+
+//--------------------------------------------------------------------------------------------------
+
+GGS_string GGS_M_5F_machinesMap::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedRoot->count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -12443,18 +10257,6 @@ GGS_bool GGS_M_5F_machinesMap::getter_contains (const GGS_string & inKey
   GGS_bool result ;
   if (isValid () && inKey.isValid ()) {
     result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), 0)) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_bool GGS_M_5F_machinesMap::getter_hasKeyAtLevel (const GGS_string & inKey,
-                                                     const GGS_u_33__32_ & inLevel
-                                                     COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_bool result ;
-  if (isValid () && inKey.isValid ()) {
-    result = GGS_bool (mSharedRoot->hasKey (inKey.stringValue (), inLevel.u32 ())) ;
   }
   return result ;
 }
@@ -12471,22 +10273,12 @@ GGS_u_33__32_ GGS_M_5F_machinesMap::getter_count (UNUSED_LOCATION_ARGS) const {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_M_5F_machinesMap::getter_levels (UNUSED_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
-  if (isValid ()) {
-    result = GGS_u_33__32_ (mSharedRoot->levels ()) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
 GGS_location GGS_M_5F_machinesMap::getter_locationForKey (const GGS_string & inKey,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) const {
   GGS_location result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
       String message = "'locationForKey' map reader run-time error: the '" ;
       message.appendString (inKey.stringValue ()) ;
@@ -12501,11 +10293,10 @@ GGS_location GGS_M_5F_machinesMap::getter_locationForKey (const GGS_string & inK
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_lstring_5D_ GGS_M_5F_machinesMap::getter_keyList (Compiler * inCompiler
-                                                          COMMA_LOCATION_ARGS) const {
+GGS__5B_lstring_5D_ GGS_M_5F_machinesMap::getter_keyList (LOCATION_ARGS) const {
   GGS__5B_lstring_5D_ result ;
   if (isValid ()) {
-    result = GGS__5B_lstring_5D_::init (inCompiler COMMA_THERE) ;
+    result = GGS__5B_lstring_5D_::init (THERE) ;
     mSharedRoot->populateKeyList (result) ;
   }
   return result ;
@@ -12526,18 +10317,18 @@ void GGS_M_5F_machinesMap::drop (void)  {
 //--------------------------------------------------------------------------------------------------
 
 void GGS_M_5F_machinesMap::build (LOCATION_ARGS) {
-  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_M_5F_machinesMap_2E_element>>::make (THERE) ;
+  mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_M_5F_machinesMap_2D_element>>::make (THERE) ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_machinesMap::performInsert (const GGS_M_5F_machinesMap_2E_element & inElement,
+void GGS_M_5F_machinesMap::performInsert (const GGS_M_5F_machinesMap_2D_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) {
   if (isValid () && inElement.mProperty_lkey.isValid ()) {
-    OptionalSharedRef <GenericMapNode <GGS_M_5F_machinesMap_2E_element>> existingNode ;
+    OptionalSharedRef <GenericMapNode <GGS_M_5F_machinesMap_2D_element>> existingNode ;
     const bool allowReplacing = false ;
     mSharedRoot.insulate (THERE) ;
     mSharedRoot->insertOrReplaceInfo (
@@ -12562,12 +10353,12 @@ void GGS_M_5F_machinesMap::performInsert (const GGS_M_5F_machinesMap_2E_element 
 
 //--------------------------------------------------------------------------------------------------
 
-const SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element>
+const SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2D_element>
 GGS_M_5F_machinesMap::infoForKey (const String & inKey) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->infoForKey (inKey) ;
   }else{
-    return SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element> () ;
+    return SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2D_element> () ;
   }
 }
 
@@ -12583,22 +10374,22 @@ int32_t GGS_M_5F_machinesMap::count (void) const  {
 
 //--------------------------------------------------------------------------------------------------
 
-GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element>>
+GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2D_element>>
 GGS_M_5F_machinesMap::sortedInfoArray (void) const {
   if (mSharedRoot.isNotNil ()) {
     return mSharedRoot->sortedInfoArray () ;
   }else{
-    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element>> () ;
+    return GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2D_element>> () ;
   }
 }
 
 //--------------------------------------------------------------------------------------------------
 
 GGS_stringset GGS_M_5F_machinesMap::getter_keySet (Compiler * inCompiler
-                                                       COMMA_LOCATION_ARGS) const {
+                                                   COMMA_LOCATION_ARGS) const {
   GGS_stringset result ;
   if (isValid ()) {
-    result = GGS_stringset::init (inCompiler COMMA_THERE) ;
+    result = GGS_stringset::init (THERE) ;
     mSharedRoot->populateKeySet (result, inCompiler) ;
   }
   return result ;
@@ -12613,16 +10404,16 @@ void GGS_M_5F_machinesMap::findNearestKey (const String & inKey,
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_machinesMap_2E_element_3F_ GGS_M_5F_machinesMap::readSubscript__3F_ (const class GGS_string & inKey,
+GGS_M_5F_machinesMap_2D_element_3F_ GGS_M_5F_machinesMap::readSubscript__3F_ (const class GGS_string & inKey,
                       Compiler * /* inCompiler */
                       COMMA_UNUSED_LOCATION_ARGS) const {
-  GGS_M_5F_machinesMap_2E_element_3F_ result ;
+  GGS_M_5F_machinesMap_2D_element_3F_ result ;
   if (isValid () && inKey.isValid ()) {
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element> info = infoForKey (inKey.stringValue ()) ;
+    const SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2D_element> info = infoForKey (inKey.stringValue ()) ;
     if (info.isNil ()) {
-      result = GGS_M_5F_machinesMap_2E_element_3F_::init_nil () ;
+      result = GGS_M_5F_machinesMap_2D_element_3F_::init_nil () ;
     }else{
-      GGS_M_5F_machinesMap_2E_element element ;
+      GGS_M_5F_machinesMap_2D_element element ;
       element.mProperty_lkey = info->mProperty_lkey ;
       element.mProperty_mIndex = info->mProperty_mIndex ;
       element.mProperty_mInputVariableCount = info->mProperty_mInputVariableCount ;
@@ -12630,31 +10421,6 @@ GGS_M_5F_machinesMap_2E_element_3F_ GGS_M_5F_machinesMap::readSubscript__3F_ (co
       element.mProperty_mVariablesMap = info->mProperty_mVariablesMap ;
       element.mProperty_mNameList = info->mProperty_mNameList ;
       result = element ;
-    }
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_M_5F_machinesMap GGS_M_5F_machinesMap::class_func_mapWithMapToOverride (const GGS_M_5F_machinesMap & inMapToOverride
-                                                                            COMMA_LOCATION_ARGS) {
-  GGS_M_5F_machinesMap result ;
-  if (inMapToOverride.isValid ()) {
-    result.mSharedRoot = OptionalSharedRef <GenericMapRoot <GGS_M_5F_machinesMap_2E_element>>::make (inMapToOverride.mSharedRoot COMMA_THERE) ;
-  }
-  return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_M_5F_machinesMap GGS_M_5F_machinesMap::getter_overriddenMap (Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) const {
-  GGS_M_5F_machinesMap result ;
-  if (isValid ()) {
-    result.mSharedRoot = mSharedRoot->overriddenRoot () ;
-    if (result.mSharedRoot.isNil ()) {
-      inCompiler->onTheFlySemanticError ("getter 'overriddenMap': no overriden map" COMMA_THERE) ;
     }
   }
   return result ;
@@ -12670,7 +10436,7 @@ void GGS_M_5F_machinesMap::setter_insertKey (GGS_lstring inLKey,
                                              GGS__5B_string_5D_ inArgument4,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) {
-  const GGS_M_5F_machinesMap_2E_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4) ;
+  const GGS_M_5F_machinesMap_2D_element element (inLKey, inArgument0, inArgument1, inArgument2, inArgument3, inArgument4) ;
   const char * kInsertErrorMessage = "the '%K' machine has been already declared" ;
   const char * kShadowErrorMessage = nullptr ;
   performInsert (element, kInsertErrorMessage, kShadowErrorMessage, inCompiler COMMA_THERE) ;
@@ -12686,7 +10452,7 @@ void GGS_M_5F_machinesMap::method_searchKey (GGS_lstring inLKey,
                                              GGS__5B_string_5D_ & outArgument4,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const {
-  SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element> info ;
+  SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2D_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const String key = inLKey.mProperty_string.stringValue () ;
     info = infoForKey (key) ;
@@ -12721,7 +10487,7 @@ void GGS_M_5F_machinesMap::setter_removeKey (GGS_lstring inLKey,
                                              GGS__5B_string_5D_ & outArgument4,
                                              Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) {
-  SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element> info ;
+  SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2D_element> info ;
   if (isValid () && inLKey.isValid ()) {
     const char * kRemoveErrorMessage = "the '%K' machine is not defined" ;
     const String key = inLKey.mProperty_string.stringValue () ;
@@ -12749,106 +10515,6 @@ void GGS_M_5F_machinesMap::setter_removeKey (GGS_lstring inLKey,
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_u_33__32_ GGS_M_5F_machinesMap::getter_mIndexForKey (const GGS_string & inKey,
-                                                         Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mIndex ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ GGS_M_5F_machinesMap::getter_mInputVariableCountForKey (const GGS_string & inKey,
-                                                                      Compiler * inCompiler
-                                                                      COMMA_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mInputVariableCount ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_u_33__32_ GGS_M_5F_machinesMap::getter_mInputAndInternalVariableCountForKey (const GGS_string & inKey,
-                                                                                 Compiler * inCompiler
-                                                                                 COMMA_LOCATION_ARGS) const {
-  GGS_u_33__32_ result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mInputAndInternalVariableCount ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS_M_5F_variablesMap GGS_M_5F_machinesMap::getter_mVariablesMapForKey (const GGS_string & inKey,
-                                                                        Compiler * inCompiler
-                                                                        COMMA_LOCATION_ARGS) const {
-  GGS_M_5F_variablesMap result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mVariablesMap ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
-GGS__5B_string_5D_ GGS_M_5F_machinesMap::getter_mNameListForKey (const GGS_string & inKey,
-                                                                 Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) const {
-  GGS__5B_string_5D_ result ;
-  if (isValid () && inKey.isValid ()) {
-    const String key = inKey.stringValue () ;
-    const SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element> info = infoForKey (key) ;
-    if (info.isNil ()) {
-      String message = "cannot read property in map: the '" ;
-      message.appendString (key) ;
-      message.appendCString ("' key does not exist") ;
-      inCompiler->onTheFlySemanticError (message COMMA_THERE) ;
-    }else{
-      result = info->mProperty_mNameList ;
-    }
-  }
-  return result ;
-}
-//--------------------------------------------------------------------------------------------------
-
 void GGS_M_5F_machinesMap::setter_setMIndexForKey (GGS_u_33__32_ inValue,
                                                    GGS_string inKey,
                                                    Compiler * inCompiler
@@ -12856,7 +10522,7 @@ void GGS_M_5F_machinesMap::setter_setMIndexForKey (GGS_u_33__32_ inValue,
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_M_5F_machinesMap_2E_element>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_M_5F_machinesMap_2D_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -12876,7 +10542,7 @@ void GGS_M_5F_machinesMap::setter_setMInputVariableCountForKey (GGS_u_33__32_ in
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_M_5F_machinesMap_2E_element>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_M_5F_machinesMap_2D_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -12896,7 +10562,7 @@ void GGS_M_5F_machinesMap::setter_setMInputAndInternalVariableCountForKey (GGS_u
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_M_5F_machinesMap_2E_element>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_M_5F_machinesMap_2D_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -12916,7 +10582,7 @@ void GGS_M_5F_machinesMap::setter_setMVariablesMapForKey (GGS_M_5F_variablesMap 
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_M_5F_machinesMap_2E_element>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_M_5F_machinesMap_2D_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -12936,7 +10602,7 @@ void GGS_M_5F_machinesMap::setter_setMNameListForKey (GGS__5B_string_5D_ inValue
   if (isValid () && inKey.isValid ()) {
     const String key = inKey.stringValue () ;
     mSharedRoot.insulate (HERE) ;
-    OptionalSharedRef <GenericMapNode <GGS_M_5F_machinesMap_2E_element>> node = mSharedRoot->searchNode (key) ;
+    OptionalSharedRef <GenericMapNode <GGS_M_5F_machinesMap_2D_element>> node = mSharedRoot->searchNode (key) ;
     if (node.isNil ()) {
       String message = "cannot write property in map: the '" ;
       message.appendString (key) ;
@@ -12947,76 +10613,6 @@ void GGS_M_5F_machinesMap::setter_setMNameListForKey (GGS__5B_string_5D_ inValue
     }
   }
 }
-//--------------------------------------------------------------------------------------------------
-
-static void GGS_M_5F_machinesMap_internalDescription (const GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element>> & inArray,
-                                                        String & ioString,
-                                                        const int32_t inIndentation) {
-  const int32_t n = inArray.count () ;
-  ioString.appendString (" (") ;
-  ioString.appendSigned (n) ;
-  ioString.appendString (" object") ;
-  if (n > 1) {
-    ioString.appendString ("s") ;
-  }
-  ioString.appendString ("):") ;
-  for (int32_t i = 0 ; i < n ; i++) {
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation) ;
-    ioString.appendString ("|-at ") ;
-    ioString.appendSigned (i) ;
-    ioString.appendString (": key '") ;
-    ioString.appendString (inArray (i COMMA_HERE)->mProperty_lkey.mProperty_string.stringValue ()) ;
-    ioString.appendString ("'") ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mIndex:") ;
-    inArray (i COMMA_HERE)->mProperty_mIndex.description (ioString, inIndentation + 1) ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mInputVariableCount:") ;
-    inArray (i COMMA_HERE)->mProperty_mInputVariableCount.description (ioString, inIndentation + 1) ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mInputAndInternalVariableCount:") ;
-    inArray (i COMMA_HERE)->mProperty_mInputAndInternalVariableCount.description (ioString, inIndentation + 1) ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mVariablesMap:") ;
-    inArray (i COMMA_HERE)->mProperty_mVariablesMap.description (ioString, inIndentation + 1) ;
-    ioString.appendNewLine () ;
-    ioString.appendStringMultiple ("| ", inIndentation + 2) ;
-    ioString.appendString ("mNameList:") ;
-    inArray (i COMMA_HERE)->mProperty_mNameList.description (ioString, inIndentation + 1) ;
-  }
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS_M_5F_machinesMap::description (String & ioString,
-                                          const int32_t inIndentation) const {
-  ioString.appendCString ("<map @M_5F_machinesMap") ;
-  if (isValid ()) {
-    const GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element>> array = sortedInfoArray () ;
-    GGS_M_5F_machinesMap_internalDescription (array, ioString, inIndentation) ;
-    OptionalSharedRef <GenericMapRoot <GGS_M_5F_machinesMap_2E_element>> subRoot = mSharedRoot->overriddenRoot () ;
-    uint32_t idx = 0 ;
-    while (subRoot.isNotNil ()) {
-     idx += 1 ;
-     ioString.appendNewLine () ;
-     ioString.appendStringMultiple ("| ", inIndentation + 1) ;
-     ioString.appendString (" override #") ;
-     ioString.appendUnsigned (idx) ;
-     const auto subRootArray = subRoot->sortedInfoArray () ;
-     GGS_M_5F_machinesMap_internalDescription (subRootArray, ioString, inIndentation) ;
-     subRoot = subRoot->overriddenRoot () ;
-    }
-  }else{
-    ioString.appendCString (" not built") ;
-  }
-  ioString.appendCString (">") ;
-}
-
 //--------------------------------------------------------------------------------------------------
 //  Down Enumerator for @M_5F_machinesMap
 //--------------------------------------------------------------------------------------------------
@@ -13029,7 +10625,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_machinesMap_2E_element DownEnumerator_M_5F_machinesMap::current (LOCATION_ARGS) const {
+GGS_M_5F_machinesMap_2D_element DownEnumerator_M_5F_machinesMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -13080,7 +10676,7 @@ mIndex (0) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_machinesMap_2E_element UpEnumerator_M_5F_machinesMap::current (LOCATION_ARGS) const {
+GGS_M_5F_machinesMap_2D_element UpEnumerator_M_5F_machinesMap::current (LOCATION_ARGS) const {
   return mInfoArray (mIndex COMMA_THERE).value () ;
 }
 
@@ -13123,24 +10719,10 @@ GGS__5B_string_5D_ UpEnumerator_M_5F_machinesMap::current_mNameList (LOCATION_AR
 
 
 //--------------------------------------------------------------------------------------------------
-// @" + M_machinesMap generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_machinesMap ("M_machinesMap",
-                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_M_5F_machinesMap::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_M_5F_machinesMap ;
-}
-
-//--------------------------------------------------------------------------------------------------
 //Class for element of '@_5B_AC_5F_job_5D_' array
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_AC_5F_job_5D_::GGS__5B_AC_5F_job_5D_ (void) :
-AC_GALGAS_root (),
 mSharedArray (),
 mIsValid (false) {
 }
@@ -13148,7 +10730,6 @@ mIsValid (false) {
 //--------------------------------------------------------------------------------------------------
 
 GGS__5B_AC_5F_job_5D_::GGS__5B_AC_5F_job_5D_ (const GGS__5B_AC_5F_job_5D_ & inSource) :
-AC_GALGAS_root (),
 mSharedArray (inSource.mSharedArray),
 mIsValid (inSource.mIsValid) {
 }
@@ -13163,7 +10744,7 @@ GGS__5B_AC_5F_job_5D_ & GGS__5B_AC_5F_job_5D_::operator = (const GGS__5B_AC_5F_j
 
 //--------------------------------------------------------------------------------------------------
 
-GGS__5B_AC_5F_job_5D_ GGS__5B_AC_5F_job_5D_::init (Compiler * COMMA_UNUSED_LOCATION_ARGS) {
+GGS__5B_AC_5F_job_5D_ GGS__5B_AC_5F_job_5D_::init (UNUSED_LOCATION_ARGS) {
   GGS__5B_AC_5F_job_5D_ result ;
   result.mIsValid = true ;
   return result ;
@@ -13194,6 +10775,23 @@ void GGS__5B_AC_5F_job_5D_::plusPlusAssignOperation (const GGS_AC_5F_job & inVal
 
 //--------------------------------------------------------------------------------------------------
 
+GGS_string GGS__5B_AC_5F_job_5D_::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
+  }else{
+    const int32_t n = mSharedArray.count () ;
+    s.appendSigned (n) ;
+    s.appendCString (" element") ;
+    if (n > 1) {
+      s.appendCString ("s") ;
+    }
+  }
+  return GGS_string (s) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 GGS_u_33__32_ GGS__5B_AC_5F_job_5D_::getter_count (UNUSED_LOCATION_ARGS) const {
   GGS_u_33__32_ result ;
   if (isValid ()) {
@@ -13216,17 +10814,6 @@ GGS__5B_AC_5F_job_5D_ GGS__5B_AC_5F_job_5D_::add_operation (const GGS__5B_AC_5F_
     ) ;
   }
   return result ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-void GGS__5B_AC_5F_job_5D_::description (String & ioString,
-                                         const int32_t /* inIndentation */) const {
-  ioString.appendCString ("<array [@AC_5F_job], ") ;
-  ioString.appendSigned (mSharedArray.count ()) ;
-  ioString.appendCString (" object") ;
-  ioString.appendString ((mSharedArray.count () > 1) ? "s" : "") ;
-  ioString.appendCString (">") ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13349,10 +10936,10 @@ GGS__5B_AC_5F_job_5D_ GGS__5B_AC_5F_job_5D_::getter_removingFirst (const GGS_u_3
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_AC_5F_job_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_AC_5F_job_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (n, arrayLength - 1) ;
     }else if (n == int32_t (count ())) {
-      result = GGS__5B_AC_5F_job_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_AC_5F_job_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingFirst' getter call with argument ") ;
@@ -13378,10 +10965,10 @@ GGS__5B_AC_5F_job_5D_ GGS__5B_AC_5F_job_5D_::getter_removingLast (const GGS_u_33
     if (n == 0) {
       result = *this ;
     }else if (n < arrayLength) {
-      result = GGS__5B_AC_5F_job_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_AC_5F_job_5D_::init (THERE) ;
       result.mSharedArray = mSharedArray.subList (0, arrayLength - n - 1) ;
     }else if (n == arrayLength) {
-      result = GGS__5B_AC_5F_job_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_AC_5F_job_5D_::init (THERE) ;
     }else{
       String errorMessage ;
       errorMessage.appendCString ("'removingLast' getter call with argument ") ;
@@ -13406,7 +10993,7 @@ GGS__5B_AC_5F_job_5D_ GGS__5B_AC_5F_job_5D_::getter_sublist (const GGS_u_33__32_
     const int32_t startIndex = int32_t (inStartIndex.u32 ()) ;
     const int32_t length = int32_t (inLength.u32 ()) ;
     if ((startIndex == 0) && (length == 0) && (count () == 0)) {
-      result = GGS__5B_AC_5F_job_5D_::init (inCompiler COMMA_THERE) ;
+      result = GGS__5B_AC_5F_job_5D_::init (THERE) ;
     }else if (startIndex >= int32_t (count ())) {
       String errorMessage ;
       errorMessage.appendCString ("'sublist' getter call with start index ") ;
@@ -13426,7 +11013,7 @@ GGS__5B_AC_5F_job_5D_ GGS__5B_AC_5F_job_5D_::getter_sublist (const GGS_u_33__32_
         errorMessage.appendCString (")") ;
         inCompiler->onTheFlyRunTimeError (errorMessage COMMA_THERE) ;
       }else{
-        result = GGS__5B_AC_5F_job_5D_::init (inCompiler COMMA_THERE) ;
+        result = GGS__5B_AC_5F_job_5D_::init (THERE) ;
         result.mSharedArray = mSharedArray.subList (startIndex, lastIndex) ;
       }
     }
@@ -13524,12 +11111,6 @@ GGS_AC_5F_job DownEnumerator__5B_AC_5F_job_5D_::current (LOCATION_ARGS) const {
 }
 
 //--------------------------------------------------------------------------------------------------
-
-GGS_AC_5F_job DownEnumerator__5B_AC_5F_job_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
 // Up Enumerator for @_5B_AC_5F_job_5D_
 //--------------------------------------------------------------------------------------------------
 
@@ -13542,25 +11123,6 @@ mCurrent (0) {
 
 GGS_AC_5F_job UpEnumerator__5B_AC_5F_job_5D_::current (LOCATION_ARGS) const {
   return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-
-GGS_AC_5F_job UpEnumerator__5B_AC_5F_job_5D_::current_entry (LOCATION_ARGS) const {
-  return mSharedArray (mCurrent COMMA_THERE) ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + [AC_job] generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_AC_5F_job_5D_ ("[AC_job]",
-                                                                      nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS__5B_AC_5F_job_5D_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS__5B_AC_5F_job_5D_ ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -13626,30 +11188,14 @@ void GGS_semanticContext::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_semanticContext::description (String & ioString,
-                                       const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @semanticContext:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_semanticContext::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_componentsMap.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_machinesMap.description (ioString, inIndentation+1) ;
+    s = "@semanticContext" ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + semanticContext generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticContext ("semanticContext",
-                                                                    nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_semanticContext::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_semanticContext ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -14651,8 +12197,6 @@ void Lexique_sara_5F_scanner::enterToken (cTokenFor_sara_5F_scanner & ioToken) {
   ptr->mTokenCode = ioToken.mTokenCode ;
   ptr->mStartLocation = mTokenStartLocation ;
   ptr->mEndLocation = mTokenEndLocation ;
-  ptr->mTemplateStringBeforeToken = ioToken.mTemplateStringBeforeToken ;
-  ioToken.mTemplateStringBeforeToken = "" ;
   ptr->mLexicalAttribute_identifierString = ioToken.mLexicalAttribute_identifierString ;
   ptr->mLexicalAttribute_ulongValue = ioToken.mLexicalAttribute_ulongValue ;
   enterTokenFromPointer (ptr) ;
@@ -14703,7 +12247,7 @@ GGS_lu_33__32_ Lexique_sara_5F_scanner::synthetizedAttribute_ulongValue (void) c
 //--------------------------------------------------------------------------------------------------
 
  GGS__5B_string_5D_ Lexique_sara_5F_scanner::symbols (LOCATION_ARGS) {
-  GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (nullptr COMMA_THERE) ;
+  GGS__5B_string_5D_ result = GGS__5B_string_5D_::init (THERE) ;
   result.plusPlusAssignOperation (GGS_string ("identifier") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("literal_string") COMMA_HERE) ;
   result.plusPlusAssignOperation (GGS_string ("machineIdf") COMMA_HERE) ;
@@ -14888,21 +12432,21 @@ uint32_t Lexique_sara_5F_scanner::styleIndexForTerminal (const int32_t inTermina
 }
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_variablesMap_2E_element::GGS_M_5F_variablesMap_2E_element (void) :
+GGS_M_5F_variablesMap_2D_element::GGS_M_5F_variablesMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mIndex () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_variablesMap_2E_element::GGS_M_5F_variablesMap_2E_element (const GGS_M_5F_variablesMap_2E_element & inSource) :
+GGS_M_5F_variablesMap_2D_element::GGS_M_5F_variablesMap_2D_element (const GGS_M_5F_variablesMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mIndex (inSource.mProperty_mIndex) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_variablesMap_2E_element & GGS_M_5F_variablesMap_2E_element::operator = (const GGS_M_5F_variablesMap_2E_element & inSource) {
+GGS_M_5F_variablesMap_2D_element & GGS_M_5F_variablesMap_2D_element::operator = (const GGS_M_5F_variablesMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mIndex = inSource.mProperty_mIndex ;
   return *this ;
@@ -14910,11 +12454,11 @@ GGS_M_5F_variablesMap_2E_element & GGS_M_5F_variablesMap_2E_element::operator = 
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_M_5F_variablesMap_2E_element GGS_M_5F_variablesMap_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_M_5F_variablesMap_2D_element GGS_M_5F_variablesMap_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
                                                                                  const GGS_u_33__32_ & in_mIndex,
                                                                                  Compiler * inCompiler
                                                                                  COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_M_5F_variablesMap_2E_element result ;
+  GGS_M_5F_variablesMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mIndex = in_mIndex ;
@@ -14923,12 +12467,12 @@ GGS_M_5F_variablesMap_2E_element GGS_M_5F_variablesMap_2E_element::init_21__21_ 
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_variablesMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_M_5F_variablesMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_variablesMap_2E_element::GGS_M_5F_variablesMap_2E_element (const GGS_lstring & inOperand0,
+GGS_M_5F_variablesMap_2D_element::GGS_M_5F_variablesMap_2D_element (const GGS_lstring & inOperand0,
                                                                     const GGS_u_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mIndex (inOperand1) {
@@ -14936,74 +12480,56 @@ mProperty_mIndex (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_M_5F_variablesMap_2E_element::isValid (void) const {
+bool GGS_M_5F_variablesMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mIndex.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_variablesMap_2E_element::drop (void) {
+void GGS_M_5F_variablesMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mIndex.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_variablesMap_2E_element::description (String & ioString,
-                                                    const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @M_variablesMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_M_5F_variablesMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mIndex.description (ioString, inIndentation+1) ;
+    s = "@M_variablesMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + M_variablesMap.element generic code implementation
+//Optional @M_variablesMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_variablesMap_2E_element ("M_variablesMap.element",
-                                                                                 nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_M_5F_variablesMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_M_5F_variablesMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @M_variablesMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_M_5F_variablesMap_2E_element_3F_::GGS_M_5F_variablesMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_M_5F_variablesMap_2D_element_3F_::GGS_M_5F_variablesMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_variablesMap_2E_element_3F_::GGS_M_5F_variablesMap_2E_element_3F_ (const GGS_M_5F_variablesMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_M_5F_variablesMap_2D_element_3F_::GGS_M_5F_variablesMap_2D_element_3F_ (const GGS_M_5F_variablesMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_variablesMap_2E_element_3F_ GGS_M_5F_variablesMap_2E_element_3F_::init_nil (void) {
-  GGS_M_5F_variablesMap_2E_element_3F_ result ;
+GGS_M_5F_variablesMap_2D_element_3F_ GGS_M_5F_variablesMap_2D_element_3F_::init_nil (void) {
+  GGS_M_5F_variablesMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_M_5F_variablesMap_2E_element_3F_::isValid (void) const {
+bool GGS_M_5F_variablesMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -15020,68 +12546,52 @@ bool GGS_M_5F_variablesMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_M_5F_variablesMap_2E_element_3F_::isValuated (void) const {
+bool GGS_M_5F_variablesMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_variablesMap_2E_element_3F_::drop (void) {
+void GGS_M_5F_variablesMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_M_5F_variablesMap_2E_element () ;
+  mValue = GGS_M_5F_variablesMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_variablesMap_2E_element_3F_::description (String & ioString,
-                                                        const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_M_5F_variablesMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + M_variablesMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_variablesMap_2E_element_3F_ ("M_variablesMap.element?",
-                                                                                     nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_M_5F_variablesMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_M_5F_variablesMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_stateMap_2E_element::GGS_M_5F_stateMap_2E_element (void) :
+GGS_M_5F_stateMap_2D_element::GGS_M_5F_stateMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mIndex () {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_stateMap_2E_element::GGS_M_5F_stateMap_2E_element (const GGS_M_5F_stateMap_2E_element & inSource) :
+GGS_M_5F_stateMap_2D_element::GGS_M_5F_stateMap_2D_element (const GGS_M_5F_stateMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mIndex (inSource.mProperty_mIndex) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_stateMap_2E_element & GGS_M_5F_stateMap_2E_element::operator = (const GGS_M_5F_stateMap_2E_element & inSource) {
+GGS_M_5F_stateMap_2D_element & GGS_M_5F_stateMap_2D_element::operator = (const GGS_M_5F_stateMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mIndex = inSource.mProperty_mIndex ;
   return *this ;
@@ -15089,11 +12599,11 @@ GGS_M_5F_stateMap_2E_element & GGS_M_5F_stateMap_2E_element::operator = (const G
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_M_5F_stateMap_2E_element GGS_M_5F_stateMap_2E_element::init_21__21_ (const GGS_lstring & in_lkey,
+GGS_M_5F_stateMap_2D_element GGS_M_5F_stateMap_2D_element::init_21__21_ (const GGS_lstring & in_lkey,
                                                                          const GGS_u_33__32_ & in_mIndex,
                                                                          Compiler * inCompiler
                                                                          COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_M_5F_stateMap_2E_element result ;
+  GGS_M_5F_stateMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mIndex = in_mIndex ;
@@ -15102,12 +12612,12 @@ GGS_M_5F_stateMap_2E_element GGS_M_5F_stateMap_2E_element::init_21__21_ (const G
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_stateMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_M_5F_stateMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_stateMap_2E_element::GGS_M_5F_stateMap_2E_element (const GGS_lstring & inOperand0,
+GGS_M_5F_stateMap_2D_element::GGS_M_5F_stateMap_2D_element (const GGS_lstring & inOperand0,
                                                             const GGS_u_33__32_ & inOperand1) :
 mProperty_lkey (inOperand0),
 mProperty_mIndex (inOperand1) {
@@ -15115,74 +12625,56 @@ mProperty_mIndex (inOperand1) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_M_5F_stateMap_2E_element::isValid (void) const {
+bool GGS_M_5F_stateMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mIndex.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_stateMap_2E_element::drop (void) {
+void GGS_M_5F_stateMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mIndex.drop () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_stateMap_2E_element::description (String & ioString,
-                                                const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @M_stateMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_M_5F_stateMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mIndex.description (ioString, inIndentation+1) ;
+    s = "@M_stateMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + M_stateMap.element generic code implementation
+//Optional @M_stateMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_stateMap_2E_element ("M_stateMap.element",
-                                                                             nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_M_5F_stateMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_M_5F_stateMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @M_stateMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_M_5F_stateMap_2E_element_3F_::GGS_M_5F_stateMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_M_5F_stateMap_2D_element_3F_::GGS_M_5F_stateMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_stateMap_2E_element_3F_::GGS_M_5F_stateMap_2E_element_3F_ (const GGS_M_5F_stateMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_M_5F_stateMap_2D_element_3F_::GGS_M_5F_stateMap_2D_element_3F_ (const GGS_M_5F_stateMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_stateMap_2E_element_3F_ GGS_M_5F_stateMap_2E_element_3F_::init_nil (void) {
-  GGS_M_5F_stateMap_2E_element_3F_ result ;
+GGS_M_5F_stateMap_2D_element_3F_ GGS_M_5F_stateMap_2D_element_3F_::init_nil (void) {
+  GGS_M_5F_stateMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_M_5F_stateMap_2E_element_3F_::isValid (void) const {
+bool GGS_M_5F_stateMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -15199,54 +12691,38 @@ bool GGS_M_5F_stateMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_M_5F_stateMap_2E_element_3F_::isValuated (void) const {
+bool GGS_M_5F_stateMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_stateMap_2E_element_3F_::drop (void) {
+void GGS_M_5F_stateMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_M_5F_stateMap_2E_element () ;
+  mValue = GGS_M_5F_stateMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_stateMap_2E_element_3F_::description (String & ioString,
-                                                    const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_M_5F_stateMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + M_stateMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_stateMap_2E_element_3F_ ("M_stateMap.element?",
-                                                                                 nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_M_5F_stateMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_M_5F_stateMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_modesMap_2E_element::GGS_M_5F_modesMap_2E_element (void) :
+GGS_M_5F_modesMap_2D_element::GGS_M_5F_modesMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mIndex (),
 mProperty_mModeDefinition () {
@@ -15254,7 +12730,7 @@ mProperty_mModeDefinition () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_modesMap_2E_element::GGS_M_5F_modesMap_2E_element (const GGS_M_5F_modesMap_2E_element & inSource) :
+GGS_M_5F_modesMap_2D_element::GGS_M_5F_modesMap_2D_element (const GGS_M_5F_modesMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mIndex (inSource.mProperty_mIndex),
 mProperty_mModeDefinition (inSource.mProperty_mModeDefinition) {
@@ -15262,7 +12738,7 @@ mProperty_mModeDefinition (inSource.mProperty_mModeDefinition) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_modesMap_2E_element & GGS_M_5F_modesMap_2E_element::operator = (const GGS_M_5F_modesMap_2E_element & inSource) {
+GGS_M_5F_modesMap_2D_element & GGS_M_5F_modesMap_2D_element::operator = (const GGS_M_5F_modesMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mIndex = inSource.mProperty_mIndex ;
   mProperty_mModeDefinition = inSource.mProperty_mModeDefinition ;
@@ -15271,12 +12747,12 @@ GGS_M_5F_modesMap_2E_element & GGS_M_5F_modesMap_2E_element::operator = (const G
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_M_5F_modesMap_2E_element GGS_M_5F_modesMap_2E_element::init_21__21__21_ (const GGS_lstring & in_lkey,
+GGS_M_5F_modesMap_2D_element GGS_M_5F_modesMap_2D_element::init_21__21__21_ (const GGS_lstring & in_lkey,
                                                                              const GGS_u_33__32_ & in_mIndex,
                                                                              const GGS_AC_5F_machineDefinition & in_mModeDefinition,
                                                                              Compiler * inCompiler
                                                                              COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_M_5F_modesMap_2E_element result ;
+  GGS_M_5F_modesMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mIndex = in_mIndex ;
@@ -15286,12 +12762,12 @@ GGS_M_5F_modesMap_2E_element GGS_M_5F_modesMap_2E_element::init_21__21__21_ (con
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_modesMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_M_5F_modesMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_modesMap_2E_element::GGS_M_5F_modesMap_2E_element (const GGS_lstring & inOperand0,
+GGS_M_5F_modesMap_2D_element::GGS_M_5F_modesMap_2D_element (const GGS_lstring & inOperand0,
                                                             const GGS_u_33__32_ & inOperand1,
                                                             const GGS_AC_5F_machineDefinition & inOperand2) :
 mProperty_lkey (inOperand0),
@@ -15301,13 +12777,13 @@ mProperty_mModeDefinition (inOperand2) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_M_5F_modesMap_2E_element::isValid (void) const {
+bool GGS_M_5F_modesMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mIndex.isValid () && mProperty_mModeDefinition.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_modesMap_2E_element::drop (void) {
+void GGS_M_5F_modesMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mIndex.drop () ;
   mProperty_mModeDefinition.drop () ;
@@ -15315,63 +12791,43 @@ void GGS_M_5F_modesMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_modesMap_2E_element::description (String & ioString,
-                                                const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @M_modesMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_M_5F_modesMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mIndex.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mModeDefinition.description (ioString, inIndentation+1) ;
+    s = "@M_modesMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + M_modesMap.element generic code implementation
+//Optional @M_modesMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_modesMap_2E_element ("M_modesMap.element",
-                                                                             nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_M_5F_modesMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_M_5F_modesMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @M_modesMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_M_5F_modesMap_2E_element_3F_::GGS_M_5F_modesMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_M_5F_modesMap_2D_element_3F_::GGS_M_5F_modesMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_modesMap_2E_element_3F_::GGS_M_5F_modesMap_2E_element_3F_ (const GGS_M_5F_modesMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_M_5F_modesMap_2D_element_3F_::GGS_M_5F_modesMap_2D_element_3F_ (const GGS_M_5F_modesMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_modesMap_2E_element_3F_ GGS_M_5F_modesMap_2E_element_3F_::init_nil (void) {
-  GGS_M_5F_modesMap_2E_element_3F_ result ;
+GGS_M_5F_modesMap_2D_element_3F_ GGS_M_5F_modesMap_2D_element_3F_::init_nil (void) {
+  GGS_M_5F_modesMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_M_5F_modesMap_2E_element_3F_::isValid (void) const {
+bool GGS_M_5F_modesMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -15388,54 +12844,38 @@ bool GGS_M_5F_modesMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_M_5F_modesMap_2E_element_3F_::isValuated (void) const {
+bool GGS_M_5F_modesMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_modesMap_2E_element_3F_::drop (void) {
+void GGS_M_5F_modesMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_M_5F_modesMap_2E_element () ;
+  mValue = GGS_M_5F_modesMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_modesMap_2E_element_3F_::description (String & ioString,
-                                                    const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_M_5F_modesMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + M_modesMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_modesMap_2E_element_3F_ ("M_modesMap.element?",
-                                                                                 nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_M_5F_modesMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_M_5F_modesMap_2E_element_3F_ ;
+  return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_machinesMap_2E_element::GGS_M_5F_machinesMap_2E_element (void) :
+GGS_M_5F_machinesMap_2D_element::GGS_M_5F_machinesMap_2D_element (void) :
 mProperty_lkey (),
 mProperty_mIndex (),
 mProperty_mInputVariableCount (),
@@ -15446,7 +12886,7 @@ mProperty_mNameList () {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_machinesMap_2E_element::GGS_M_5F_machinesMap_2E_element (const GGS_M_5F_machinesMap_2E_element & inSource) :
+GGS_M_5F_machinesMap_2D_element::GGS_M_5F_machinesMap_2D_element (const GGS_M_5F_machinesMap_2D_element & inSource) :
 mProperty_lkey (inSource.mProperty_lkey),
 mProperty_mIndex (inSource.mProperty_mIndex),
 mProperty_mInputVariableCount (inSource.mProperty_mInputVariableCount),
@@ -15457,7 +12897,7 @@ mProperty_mNameList (inSource.mProperty_mNameList) {
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_machinesMap_2E_element & GGS_M_5F_machinesMap_2E_element::operator = (const GGS_M_5F_machinesMap_2E_element & inSource) {
+GGS_M_5F_machinesMap_2D_element & GGS_M_5F_machinesMap_2D_element::operator = (const GGS_M_5F_machinesMap_2D_element & inSource) {
   mProperty_lkey = inSource.mProperty_lkey ;
   mProperty_mIndex = inSource.mProperty_mIndex ;
   mProperty_mInputVariableCount = inSource.mProperty_mInputVariableCount ;
@@ -15469,7 +12909,7 @@ GGS_M_5F_machinesMap_2E_element & GGS_M_5F_machinesMap_2E_element::operator = (c
 
 //---Synthetized initializer -----------------------------------------------------------------------
 
-GGS_M_5F_machinesMap_2E_element GGS_M_5F_machinesMap_2E_element::init_21__21__21__21__21__21_ (const GGS_lstring & in_lkey,
+GGS_M_5F_machinesMap_2D_element GGS_M_5F_machinesMap_2D_element::init_21__21__21__21__21__21_ (const GGS_lstring & in_lkey,
                                                                                                const GGS_u_33__32_ & in_mIndex,
                                                                                                const GGS_u_33__32_ & in_mInputVariableCount,
                                                                                                const GGS_u_33__32_ & in_mInputAndInternalVariableCount,
@@ -15477,7 +12917,7 @@ GGS_M_5F_machinesMap_2E_element GGS_M_5F_machinesMap_2E_element::init_21__21__21
                                                                                                const GGS__5B_string_5D_ & in_mNameList,
                                                                                                Compiler * inCompiler
                                                                                                COMMA_UNUSED_LOCATION_ARGS) {
-  GGS_M_5F_machinesMap_2E_element result ;
+  GGS_M_5F_machinesMap_2D_element result ;
   result.setInitializedProperties (inCompiler) ;
   result.mProperty_lkey = in_lkey ;
   result.mProperty_mIndex = in_mIndex ;
@@ -15490,12 +12930,12 @@ GGS_M_5F_machinesMap_2E_element GGS_M_5F_machinesMap_2E_element::init_21__21__21
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_machinesMap_2E_element::setInitializedProperties (Compiler * /* inCompiler */) {
+void GGS_M_5F_machinesMap_2D_element::setInitializedProperties (Compiler * /* inCompiler */) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_machinesMap_2E_element::GGS_M_5F_machinesMap_2E_element (const GGS_lstring & inOperand0,
+GGS_M_5F_machinesMap_2D_element::GGS_M_5F_machinesMap_2D_element (const GGS_lstring & inOperand0,
                                                                   const GGS_u_33__32_ & inOperand1,
                                                                   const GGS_u_33__32_ & inOperand2,
                                                                   const GGS_u_33__32_ & inOperand3,
@@ -15511,13 +12951,13 @@ mProperty_mNameList (inOperand5) {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_M_5F_machinesMap_2E_element::isValid (void) const {
+bool GGS_M_5F_machinesMap_2D_element::isValid (void) const {
   return mProperty_lkey.isValid () && mProperty_mIndex.isValid () && mProperty_mInputVariableCount.isValid () && mProperty_mInputAndInternalVariableCount.isValid () && mProperty_mVariablesMap.isValid () && mProperty_mNameList.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_machinesMap_2E_element::drop (void) {
+void GGS_M_5F_machinesMap_2D_element::drop (void) {
   mProperty_lkey.drop () ;
   mProperty_mIndex.drop () ;
   mProperty_mInputVariableCount.drop () ;
@@ -15528,69 +12968,43 @@ void GGS_M_5F_machinesMap_2E_element::drop (void) {
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_machinesMap_2E_element::description (String & ioString,
-                                                   const int32_t inIndentation) const {
-  ioString.appendCString ("<struct @M_machinesMap.element:") ;
-  if (! isValid ()) {
-    ioString.appendCString (" not built") ;
+GGS_string GGS_M_5F_machinesMap_2D_element::getter_description (UNUSED_LOCATION_ARGS) const {
+  String s ;
+  if (!isValid ()) {
+    s = "<not built>" ;
   }else{
-    mProperty_lkey.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mIndex.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mInputVariableCount.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mInputAndInternalVariableCount.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mVariablesMap.description (ioString, inIndentation+1) ;
-    ioString.appendCString (", ") ;
-    mProperty_mNameList.description (ioString, inIndentation+1) ;
+    s = "@M_machinesMap-element" ;
   }
-  ioString.appendCString (">") ;
+  return GGS_string (s) ;
 }
 
 //--------------------------------------------------------------------------------------------------
-// @" + M_machinesMap.element generic code implementation
+//Optional @M_machinesMap-element?
 //--------------------------------------------------------------------------------------------------
 
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_machinesMap_2E_element ("M_machinesMap.element",
-                                                                                nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_M_5F_machinesMap_2E_element::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_M_5F_machinesMap_2E_element ;
-}
-
-//--------------------------------------------------------------------------------------------------
-//Optional @M_machinesMap.element?
-//--------------------------------------------------------------------------------------------------
-
-GGS_M_5F_machinesMap_2E_element_3F_::GGS_M_5F_machinesMap_2E_element_3F_ (void) :
-AC_GALGAS_root (),
+GGS_M_5F_machinesMap_2D_element_3F_::GGS_M_5F_machinesMap_2D_element_3F_ (void) :
 mValue (),
 mState (OptionalState::invalid) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_machinesMap_2E_element_3F_::GGS_M_5F_machinesMap_2E_element_3F_ (const GGS_M_5F_machinesMap_2E_element & inSource) :
-AC_GALGAS_root (),
+GGS_M_5F_machinesMap_2D_element_3F_::GGS_M_5F_machinesMap_2D_element_3F_ (const GGS_M_5F_machinesMap_2D_element & inSource) :
 mValue (inSource),
 mState (OptionalState::valuated) {
 }
 
 //--------------------------------------------------------------------------------------------------
 
-GGS_M_5F_machinesMap_2E_element_3F_ GGS_M_5F_machinesMap_2E_element_3F_::init_nil (void) {
-  GGS_M_5F_machinesMap_2E_element_3F_ result ;
+GGS_M_5F_machinesMap_2D_element_3F_ GGS_M_5F_machinesMap_2D_element_3F_::init_nil (void) {
+  GGS_M_5F_machinesMap_2D_element_3F_ result ;
   result.mState = OptionalState::isNil ;
   return result ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_M_5F_machinesMap_2E_element_3F_::isValid (void) const {
+bool GGS_M_5F_machinesMap_2D_element_3F_::isValid (void) const {
   bool result = false ;
   switch (mState) {
   case OptionalState::invalid :
@@ -15607,55 +13021,39 @@ bool GGS_M_5F_machinesMap_2E_element_3F_::isValid (void) const {
 
 //--------------------------------------------------------------------------------------------------
 
-bool GGS_M_5F_machinesMap_2E_element_3F_::isValuated (void) const {
+bool GGS_M_5F_machinesMap_2D_element_3F_::isValuated (void) const {
   return (mState == OptionalState::valuated) && mValue.isValid () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_machinesMap_2E_element_3F_::drop (void) {
+void GGS_M_5F_machinesMap_2D_element_3F_::drop (void) {
   mState = OptionalState::invalid ;
-  mValue = GGS_M_5F_machinesMap_2E_element () ;
+  mValue = GGS_M_5F_machinesMap_2D_element () ;
 }
 
 //--------------------------------------------------------------------------------------------------
 
-void GGS_M_5F_machinesMap_2E_element_3F_::description (String & ioString,
-                                                       const int32_t inIndentation) const {
-  ioString.appendCString ("<optional @") ;
-  ioString.appendString (staticTypeDescriptor ()->mGalgasTypeName) ;
-  ioString.appendCString (": ") ;
+GGS_string GGS_M_5F_machinesMap_2D_element_3F_::getter_description (UNUSED_LOCATION_ARGS) const {
+  GGS_string result ;
   switch (mState) {
   case OptionalState::invalid :
-    ioString.appendCString ("invalid") ;
+    result = GGS_string ("<not built>") ;
     break ;
   case OptionalState::isNil :
-    ioString.appendCString ("nil") ;
+    result = GGS_string ("<nil>") ;
     break ;
   case OptionalState::valuated :
-    mValue.description (ioString, inIndentation) ;
+    result = mValue.getter_description (HERE) ;
     break ;
   }
-  ioString.appendCString (">") ;
-}
-
-//--------------------------------------------------------------------------------------------------
-// @" + M_machinesMap.element? generic code implementation
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_machinesMap_2E_element_3F_ ("M_machinesMap.element?",
-                                                                                    nullptr) ;
-
-//--------------------------------------------------------------------------------------------------
-
-const GALGAS_TypeDescriptor * GGS_M_5F_machinesMap_2E_element_3F_::staticTypeDescriptor (void) const {
-  return & kTypeDescriptor_GALGAS_M_5F_machinesMap_2E_element_3F_ ;
+  return result ;
 }
 
 //------------------------------------------------------------------------------------------------
 
 void cParser_sara_5F_parser::rule_sara_5F_parser_start_5F_symbol_i0_ (Lexique_sara_5F_scanner * inCompiler) {
-  GGS_semanticContext var_semanticContext_544 = GGS_semanticContext::init_21__21_ (GGS__5B_AC_5F_job_5D_::init (inCompiler COMMA_HERE), GGS_M_5F_machinesMap::init (inCompiler COMMA_HERE), inCompiler COMMA_HERE) ;
+  GGS_semanticContext var_semanticContext_544 = GGS_semanticContext::init_21__21_ (GGS__5B_AC_5F_job_5D_::init (HERE), GGS_M_5F_machinesMap::init (HERE), inCompiler COMMA_HERE) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     nt_component_ (var_semanticContext_544, inCompiler) ;
@@ -15908,8 +13306,8 @@ void cParser_sara_5F_parser::rule_sara_5F_parser_component_i8_indexing (Lexique_
 
 void cParser_sara_5F_parser::rule_sara_5F_parser_component_i9_ (GGS_semanticContext & ioArgument_ioSemanticContext,
                                                                 Lexique_sara_5F_scanner * inCompiler) {
-  GGS_M_5F_variablesMap var_variablesMap_4754 = GGS_M_5F_variablesMap::init (inCompiler COMMA_HERE) ;
-  GGS__5B_string_5D_ var_nameList_4793 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
+  GGS_M_5F_variablesMap var_variablesMap_4754 = GGS_M_5F_variablesMap::init (HERE) ;
+  GGS__5B_string_5D_ var_nameList_4793 = GGS__5B_string_5D_::init (HERE) ;
   GGS_lstring var_machineName_4857 = inCompiler->synthetizedAttribute_identifierString () ;
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken_machineIdf COMMA_SOURCE_FILE ("sara_parser.galgas4", 155)) ;
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken__28_ COMMA_SOURCE_FILE ("sara_parser.galgas4", 156)) ;
@@ -16036,8 +13434,8 @@ void cParser_sara_5F_parser::rule_sara_5F_parser_component_i9_indexing (Lexique_
 
 void cParser_sara_5F_parser::rule_sara_5F_parser_component_i10_ (GGS_semanticContext & ioArgument_ioSemanticContext,
                                                                  Lexique_sara_5F_scanner * inCompiler) {
-  GGS_M_5F_variablesMap var_variablesMap_6439 = GGS_M_5F_variablesMap::init (inCompiler COMMA_HERE) ;
-  GGS__5B_string_5D_ var_nameList_6478 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
+  GGS_M_5F_variablesMap var_variablesMap_6439 = GGS_M_5F_variablesMap::init (HERE) ;
+  GGS__5B_string_5D_ var_nameList_6478 = GGS__5B_string_5D_::init (HERE) ;
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken_modalcompadd COMMA_SOURCE_FILE ("sara_parser.galgas4", 217)) ;
   GGS_lstring var_machineName_6558 = inCompiler->synthetizedAttribute_identifierString () ;
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken_machineIdf COMMA_SOURCE_FILE ("sara_parser.galgas4", 218)) ;
@@ -16167,8 +13565,8 @@ void cParser_sara_5F_parser::rule_sara_5F_parser_component_i10_indexing (Lexique
 
 void cParser_sara_5F_parser::rule_sara_5F_parser_component_i11_ (GGS_semanticContext & ioArgument_ioSemanticContext,
                                                                  Lexique_sara_5F_scanner * inCompiler) {
-  GGS_M_5F_variablesMap var_variablesMap_8189 = GGS_M_5F_variablesMap::init (inCompiler COMMA_HERE) ;
-  GGS__5B_string_5D_ var_nameList_8228 = GGS__5B_string_5D_::init (inCompiler COMMA_HERE) ;
+  GGS_M_5F_variablesMap var_variablesMap_8189 = GGS_M_5F_variablesMap::init (HERE) ;
+  GGS__5B_string_5D_ var_nameList_8228 = GGS__5B_string_5D_::init (HERE) ;
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken_modalcompsub COMMA_SOURCE_FILE ("sara_parser.galgas4", 284)) ;
   GGS_lstring var_machineName_8308 = inCompiler->synthetizedAttribute_identifierString () ;
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken_machineIdf COMMA_SOURCE_FILE ("sara_parser.galgas4", 285)) ;
@@ -16299,7 +13697,7 @@ void cParser_sara_5F_parser::rule_sara_5F_parser_component_i11_indexing (Lexique
 void cParser_sara_5F_parser::rule_sara_5F_parser_component_i12_ (GGS_semanticContext & ioArgument_ioSemanticContext,
                                                                  Lexique_sara_5F_scanner * inCompiler) {
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken_scenario COMMA_SOURCE_FILE ("sara_parser.galgas4", 345)) ;
-  GGS_M_5F_variablesMap var_variablesMap_9951 = GGS_M_5F_variablesMap::init (inCompiler COMMA_HERE) ;
+  GGS_M_5F_variablesMap var_variablesMap_9951 = GGS_M_5F_variablesMap::init (HERE) ;
   GGS_lstring var_machineName_10025 = inCompiler->synthetizedAttribute_identifierString () ;
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken_machineIdf COMMA_SOURCE_FILE ("sara_parser.galgas4", 348)) ;
   GGS_u_33__32_ var_machineIndex_10137 ;
@@ -16390,16 +13788,16 @@ void cParser_sara_5F_parser::rule_sara_5F_parser_component_i12_ (GGS_semanticCon
     }
   }
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken__7B_ COMMA_SOURCE_FILE ("sara_parser.galgas4", 400)) ;
-  GGS__5B_L_5F_scenario_5D_ var_scenarioList_12141 = GGS__5B_L_5F_scenario_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_L_5F_scenario_5D_ var_scenarioList_12141 = GGS__5B_L_5F_scenario_5D_::init (HERE) ;
   bool repeatFlag_9 = true ;
   while (repeatFlag_9) {
     GGS_lstring var_scenarioTitle_12210 = inCompiler->synthetizedAttribute_identifierString () ;
     inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken_literal_5F_string COMMA_SOURCE_FILE ("sara_parser.galgas4", 403)) ;
-    GGS__5B_L_5F_inputScenarioElement_5D_ var_inputScenario_12233 = GGS__5B_L_5F_inputScenarioElement_5D_::init (inCompiler COMMA_HERE) ;
+    GGS__5B_L_5F_inputScenarioElement_5D_ var_inputScenario_12233 = GGS__5B_L_5F_inputScenarioElement_5D_::init (HERE) ;
     bool repeatFlag_10 = true ;
     while (repeatFlag_10) {
       inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken__3A_ COMMA_SOURCE_FILE ("sara_parser.galgas4", 406)) ;
-      GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ var_inputConfigurationForScenario_12309 = GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (inCompiler COMMA_HERE) ;
+      GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ var_inputConfigurationForScenario_12309 = GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_::init (HERE) ;
       bool repeatFlag_11 = true ;
       while (repeatFlag_11) {
         GGS_lu_33__32_ var_v_12432 = inCompiler->synthetizedAttribute_ulongValue () ;
@@ -16738,7 +14136,7 @@ void cParser_sara_5F_parser::rule_sara_5F_parser_io_5F_primary_i20_ (const GGS_s
   GGS_M_5F_variablesMap var_machineVariablesMap_16625 ;
   GGS__5B_string_5D_ joker_16646 ; // Joker input parameter
   constinArgument_inSemanticContext.readProperty_machinesMap ().method_searchKey (var_machineIdentifier_16435, var_indexOfImportedMachine_16521, var_machineInputVariableCount_16550, var_machineInputAndInternalVariableCount_16582, var_machineVariablesMap_16625, joker_16646, inCompiler COMMA_SOURCE_FILE ("sara_parser.galgas4", 535)) ;
-  GGS__5B_L_5F_translationVectorElement_5D_ var_translationVector_16656 = GGS__5B_L_5F_translationVectorElement_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_L_5F_translationVectorElement_5D_ var_translationVector_16656 = GGS__5B_L_5F_translationVectorElement_5D_::init (HERE) ;
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken__28_ COMMA_SOURCE_FILE ("sara_parser.galgas4", 538)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -16983,8 +14381,8 @@ void cParser_sara_5F_parser::rule_sara_5F_parser_modalcompadd_5F_definition_i23_
                                                                                   Lexique_sara_5F_scanner * inCompiler) {
   outArgument_outModeMap.drop () ; // Release 'out' argument
   outArgument_outInclusionList.drop () ; // Release 'out' argument
-  outArgument_outModeMap = GGS_M_5F_modesMap::init (inCompiler COMMA_HERE) ;
-  outArgument_outInclusionList = GGS__5B_Mode_5D_::init (inCompiler COMMA_HERE) ;
+  outArgument_outModeMap = GGS_M_5F_modesMap::init (HERE) ;
+  outArgument_outInclusionList = GGS__5B_Mode_5D_::init (HERE) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     GGS_lstring var_modeName_20896 = inCompiler->synthetizedAttribute_identifierString () ;
@@ -17071,8 +14469,8 @@ void cParser_sara_5F_parser::rule_sara_5F_parser_modalcompsub_5F_definition_i24_
                                                                                   Lexique_sara_5F_scanner * inCompiler) {
   outArgument_outModeMap.drop () ; // Release 'out' argument
   outArgument_outExclusionList.drop () ; // Release 'out' argument
-  outArgument_outModeMap = GGS_M_5F_modesMap::init (inCompiler COMMA_HERE) ;
-  outArgument_outExclusionList = GGS__5B_Mode_5D_::init (inCompiler COMMA_HERE) ;
+  outArgument_outModeMap = GGS_M_5F_modesMap::init (HERE) ;
+  outArgument_outExclusionList = GGS__5B_Mode_5D_::init (HERE) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
     GGS_lstring var_modeName_21964 = inCompiler->synthetizedAttribute_identifierString () ;
@@ -17392,7 +14790,7 @@ void cParser_sara_5F_parser::rule_sara_5F_parser_definition_5F_expression_5F_fac
   GGS_M_5F_variablesMap var_machineVariablesMap_26232 ;
   GGS__5B_string_5D_ joker_26253 ; // Joker input parameter
   constinArgument_inSemanticContext.readProperty_machinesMap ().method_searchKey (var_machineIdentifier_26042, var_indexOfImportedMachine_26128, var_machineInputVariableCount_26157, var_machineInputAndInternalVariableCount_26189, var_machineVariablesMap_26232, joker_26253, inCompiler COMMA_SOURCE_FILE ("sara_parser.galgas4", 812)) ;
-  GGS__5B_L_5F_translationVectorElement_5D_ var_translationVector_26263 = GGS__5B_L_5F_translationVectorElement_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_L_5F_translationVectorElement_5D_ var_translationVector_26263 = GGS__5B_L_5F_translationVectorElement_5D_::init (HERE) ;
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken__28_ COMMA_SOURCE_FILE ("sara_parser.galgas4", 815)) ;
   bool repeatFlag_0 = true ;
   while (repeatFlag_0) {
@@ -17531,8 +14929,8 @@ void cParser_sara_5F_parser::rule_sara_5F_parser_explicit_5F_automaton_i27_ (con
                                                                              GGS_AC_5F_machineDefinition & outArgument_outDefinition,
                                                                              Lexique_sara_5F_scanner * inCompiler) {
   outArgument_outDefinition.drop () ; // Release 'out' argument
-  GGS_M_5F_stateMap var_statesMap_28615 = GGS_M_5F_stateMap::init (inCompiler COMMA_HERE) ;
-  GGS__5B_L_5F_stateDefinitionElement_5D_ var_stateDefinitionList_28647 = GGS__5B_L_5F_stateDefinitionElement_5D_::init (inCompiler COMMA_HERE) ;
+  GGS_M_5F_stateMap var_statesMap_28615 = GGS_M_5F_stateMap::init (HERE) ;
+  GGS__5B_L_5F_stateDefinitionElement_5D_ var_stateDefinitionList_28647 = GGS__5B_L_5F_stateDefinitionElement_5D_::init (HERE) ;
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken_auto COMMA_SOURCE_FILE ("sara_parser.galgas4", 876)) ;
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken__7B_ COMMA_SOURCE_FILE ("sara_parser.galgas4", 877)) ;
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken_state COMMA_SOURCE_FILE ("sara_parser.galgas4", 879)) ;
@@ -17550,7 +14948,7 @@ void cParser_sara_5F_parser::rule_sara_5F_parser_explicit_5F_automaton_i27_ (con
     }
   }
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken__3B_ COMMA_SOURCE_FILE ("sara_parser.galgas4", 886)) ;
-  GGS__5B_L_5F_statesDefinition_5D_ var_initialStatesDefinitionList_28903 = GGS__5B_L_5F_statesDefinition_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_L_5F_statesDefinition_5D_ var_initialStatesDefinitionList_28903 = GGS__5B_L_5F_statesDefinition_5D_::init (HERE) ;
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken_first COMMA_SOURCE_FILE ("sara_parser.galgas4", 889)) ;
   bool repeatFlag_1 = true ;
   while (repeatFlag_1) {
@@ -17566,7 +14964,7 @@ void cParser_sara_5F_parser::rule_sara_5F_parser_explicit_5F_automaton_i27_ (con
     }
   }
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken__3B_ COMMA_SOURCE_FILE ("sara_parser.galgas4", 897)) ;
-  GGS__5B_L_5F_statesDefinition_5D_ var_terminalStatesDefinitionList_29206 = GGS__5B_L_5F_statesDefinition_5D_::init (inCompiler COMMA_HERE) ;
+  GGS__5B_L_5F_statesDefinition_5D_ var_terminalStatesDefinitionList_29206 = GGS__5B_L_5F_statesDefinition_5D_::init (HERE) ;
   switch (select_sara_5F_parser_41 (inCompiler)) {
   case 1: {
   } break ;
@@ -17590,7 +14988,7 @@ void cParser_sara_5F_parser::rule_sara_5F_parser_explicit_5F_automaton_i27_ (con
   default:
     break ;
   }
-  GGS_M_5F_stateMap var_stateDefinitionMap_29561 = GGS_M_5F_stateMap::init (inCompiler COMMA_HERE) ;
+  GGS_M_5F_stateMap var_stateDefinitionMap_29561 = GGS_M_5F_stateMap::init (HERE) ;
   bool repeatFlag_3 = true ;
   while (repeatFlag_3) {
     GGS_lstring var_stateName_29650 = inCompiler->synthetizedAttribute_identifierString () ;
@@ -17605,7 +15003,7 @@ void cParser_sara_5F_parser::rule_sara_5F_parser_explicit_5F_automaton_i27_ (con
     nt_io_5F_bool_5F_expression_ (constinArgument_inSemanticContext, ioArgument_variablesMap, var_stateExpression_29894, inCompiler) ;
     GGS_location var_endOfStateExpression_29929 = GGS_location::class_func_here (inCompiler  COMMA_SOURCE_FILE ("sara_parser.galgas4", 922)) ;
     inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken__7B_ COMMA_SOURCE_FILE ("sara_parser.galgas4", 923)) ;
-    GGS__5B_L_5F_transitionDefinitionElement_5D_ var_transitionsList_30014 = GGS__5B_L_5F_transitionDefinitionElement_5D_::init (inCompiler COMMA_HERE) ;
+    GGS__5B_L_5F_transitionDefinitionElement_5D_ var_transitionsList_30014 = GGS__5B_L_5F_transitionDefinitionElement_5D_::init (HERE) ;
     bool repeatFlag_4 = true ;
     while (repeatFlag_4) {
       if (select_sara_5F_parser_44 (inCompiler) == 2) {
@@ -17717,4 +15115,2215 @@ void cParser_sara_5F_parser::rule_sara_5F_parser_explicit_5F_automaton_i27_index
   }
   inCompiler->acceptTerminal (Lexique_sara_5F_scanner::kToken__7D_ COMMA_SOURCE_FILE ("sara_parser.galgas4", 948)) ;
 }
+
+//--------------------------------------------------------------------------------------------------
+//  Grammar sara_grammar: Unicode strings
+//--------------------------------------------------------------------------------------------------
+
+//--------------------------------------------------------------------------------------------------
+//
+//                                     LL(1) PRODUCTION RULES                                       
+//
+//--------------------------------------------------------------------------------------------------
+
+static const int32_t gProductions_sara_grammar [] = {
+// At index 0 : <start_symbol>, in file 'sara_parser.galgas', line 11
+  TOP_DOWN_NONTERMINAL (1) // <component>
+, TOP_DOWN_NONTERMINAL (11) // <select_sara_5F_parser_0>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 3 : <component>, in file 'sara_parser.galgas', line 25
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_state) // $state$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_display) // $display$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_machineIdf) // $machineIdf$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 8 : <component>, in file 'sara_parser.galgas', line 41
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_trans) // $trans$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_display) // $display$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_machineIdf) // $machineIdf$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 13 : <component>, in file 'sara_parser.galgas', line 57
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_first) // $first$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_state) // $state$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_display) // $display$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_machineIdf) // $machineIdf$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 19 : <component>, in file 'sara_parser.galgas', line 74
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_last) // $last$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_state) // $state$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_display) // $display$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_machineIdf) // $machineIdf$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 25 : <component>, in file 'sara_parser.galgas', line 91
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_check) // $check$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_machineIdf) // $machineIdf$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 29 : <component>, in file 'sara_parser.galgas', line 106
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_checkidentical) // $checkidentical$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_machineIdf) // $machineIdf$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_machineIdf) // $machineIdf$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 35 : <component>, in file 'sara_parser.galgas', line 125
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_checkbool) // $checkbool$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_machineIdf) // $machineIdf$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 39 : <component>, in file 'sara_parser.galgas', line 140
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_bdd) // $bdd$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 42 : <component>, in file 'sara_parser.galgas', line 150
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_machineIdf) // $machineIdf$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (12) // <select_sara_5F_parser_1>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_NONTERMINAL (13) // <select_sara_5F_parser_2>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (15) // <select_sara_5F_parser_4>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3A__3D_) // $:=$
+, TOP_DOWN_NONTERMINAL (5) // <definition_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 58 : <component>, in file 'sara_parser.galgas', line 212
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_modalcompadd) // $modalcompadd$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_machineIdf) // $machineIdf$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (16) // <select_sara_5F_parser_5>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_NONTERMINAL (17) // <select_sara_5F_parser_6>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (19) // <select_sara_5F_parser_8>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3A__3D_) // $:=$
+, TOP_DOWN_NONTERMINAL (7) // <modalcompadd_definition>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 75 : <component>, in file 'sara_parser.galgas', line 279
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_modalcompsub) // $modalcompsub$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_machineIdf) // $machineIdf$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (20) // <select_sara_5F_parser_9>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_NONTERMINAL (21) // <select_sara_5F_parser_10>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (23) // <select_sara_5F_parser_12>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3A__3D_) // $:=$
+, TOP_DOWN_NONTERMINAL (8) // <modalcompsub_definition>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 92 : <component>, in file 'sara_parser.galgas', line 344
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_scenario) // $scenario$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_machineIdf) // $machineIdf$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (24) // <select_sara_5F_parser_13>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_NONTERMINAL (25) // <select_sara_5F_parser_14>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (27) // <select_sara_5F_parser_16>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7B_) // ${$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_literal_5F_string) // $literal_string$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3A_) // $:$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_literal_5F_integer) // $literal_integer$
+, TOP_DOWN_NONTERMINAL (30) // <select_sara_5F_parser_19>
+, TOP_DOWN_NONTERMINAL (29) // <select_sara_5F_parser_18>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_NONTERMINAL (28) // <select_sara_5F_parser_17>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7D_) // $}$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 115 : <io_bool_expression>, in file 'sara_parser.galgas', line 435
+, TOP_DOWN_NONTERMINAL (3) // <io_and_expression>
+, TOP_DOWN_NONTERMINAL (31) // <select_sara_5F_parser_20>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 118 : <io_and_expression>, in file 'sara_parser.galgas', line 462
+, TOP_DOWN_NONTERMINAL (4) // <io_primary>
+, TOP_DOWN_NONTERMINAL (32) // <select_sara_5F_parser_21>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 121 : <io_primary>, in file 'sara_parser.galgas', line 477
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_NONTERMINAL (2) // <io_bool_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 125 : <io_primary>, in file 'sara_parser.galgas', line 488
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 127 : <io_primary>, in file 'sara_parser.galgas', line 499
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7E_) // $~$
+, TOP_DOWN_NONTERMINAL (4) // <io_primary>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 130 : <io_primary>, in file 'sara_parser.galgas', line 510
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_false) // $false$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 132 : <io_primary>, in file 'sara_parser.galgas', line 520
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_true) // $true$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 134 : <io_primary>, in file 'sara_parser.galgas', line 530
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_machineIdf) // $machineIdf$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (33) // <select_sara_5F_parser_22>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_NONTERMINAL (34) // <select_sara_5F_parser_23>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (36) // <select_sara_5F_parser_25>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 147 : <definition_expression>, in file 'sara_parser.galgas', line 596
+, TOP_DOWN_NONTERMINAL (6) // <definition_expression_term>
+, TOP_DOWN_NONTERMINAL (37) // <select_sara_5F_parser_26>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 150 : <definition_expression_term>, in file 'sara_parser.galgas', line 612
+, TOP_DOWN_NONTERMINAL (9) // <definition_expression_factor>
+, TOP_DOWN_NONTERMINAL (38) // <select_sara_5F_parser_27>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 153 : <modalcompadd_definition>, in file 'sara_parser.galgas', line 640
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3A_) // $:$
+, TOP_DOWN_NONTERMINAL (5) // <definition_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_NONTERMINAL (39) // <select_sara_5F_parser_28>
+, TOP_DOWN_NONTERMINAL (40) // <select_sara_5F_parser_29>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 160 : <modalcompsub_definition>, in file 'sara_parser.galgas', line 674
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3A_) // $:$
+, TOP_DOWN_NONTERMINAL (5) // <definition_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_NONTERMINAL (41) // <select_sara_5F_parser_30>
+, TOP_DOWN_NONTERMINAL (42) // <select_sara_5F_parser_31>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 167 : <definition_expression_factor>, in file 'sara_parser.galgas', line 708
+, TOP_DOWN_NONTERMINAL (43) // <select_sara_5F_parser_32>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 169 : <definition_expression_factor>, in file 'sara_parser.galgas', line 807
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_machineIdf) // $machineIdf$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (46) // <select_sara_5F_parser_35>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_NONTERMINAL (47) // <select_sara_5F_parser_36>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (49) // <select_sara_5F_parser_38>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 182 : <explicit_automaton>, in file 'sara_parser.galgas', line 870
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_auto) // $auto$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7B_) // ${$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_state) // $state$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (50) // <select_sara_5F_parser_39>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_first) // $first$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (51) // <select_sara_5F_parser_40>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_NONTERMINAL (52) // <select_sara_5F_parser_41>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3A_) // $:$
+, TOP_DOWN_NONTERMINAL (2) // <io_bool_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7B_) // ${$
+, TOP_DOWN_NONTERMINAL (55) // <select_sara_5F_parser_44>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7D_) // $}$
+, TOP_DOWN_NONTERMINAL (54) // <select_sara_5F_parser_43>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7D_) // $}$
+, TOP_DOWN_END_PRODUCTION ()
+//---- Added productions from 'select' and 'repeat' instructions
+// At index 202 : <select_sara_5F_parser_0>, in file 'sara_parser.galgas', line 16
+, TOP_DOWN_END_PRODUCTION ()
+// At index 203 : <select_sara_5F_parser_0>, in file 'sara_parser.galgas', line 16
+, TOP_DOWN_NONTERMINAL (1) // <component>
+, TOP_DOWN_NONTERMINAL (11) // <select_sara_5F_parser_0>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 206 : <select_sara_5F_parser_1>, in file 'sara_parser.galgas', line 158
+, TOP_DOWN_END_PRODUCTION ()
+// At index 207 : <select_sara_5F_parser_1>, in file 'sara_parser.galgas', line 158
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (12) // <select_sara_5F_parser_1>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 211 : <select_sara_5F_parser_2>, in file 'sara_parser.galgas', line 169
+, TOP_DOWN_END_PRODUCTION ()
+// At index 212 : <select_sara_5F_parser_2>, in file 'sara_parser.galgas', line 169
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (14) // <select_sara_5F_parser_3>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 215 : <select_sara_5F_parser_3>, in file 'sara_parser.galgas', line 171
+, TOP_DOWN_END_PRODUCTION ()
+// At index 216 : <select_sara_5F_parser_3>, in file 'sara_parser.galgas', line 171
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (14) // <select_sara_5F_parser_3>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 220 : <select_sara_5F_parser_4>, in file 'sara_parser.galgas', line 183
+, TOP_DOWN_END_PRODUCTION ()
+// At index 221 : <select_sara_5F_parser_4>, in file 'sara_parser.galgas', line 183
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (15) // <select_sara_5F_parser_4>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 225 : <select_sara_5F_parser_5>, in file 'sara_parser.galgas', line 221
+, TOP_DOWN_END_PRODUCTION ()
+// At index 226 : <select_sara_5F_parser_5>, in file 'sara_parser.galgas', line 221
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (16) // <select_sara_5F_parser_5>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 230 : <select_sara_5F_parser_6>, in file 'sara_parser.galgas', line 232
+, TOP_DOWN_END_PRODUCTION ()
+// At index 231 : <select_sara_5F_parser_6>, in file 'sara_parser.galgas', line 232
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (18) // <select_sara_5F_parser_7>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 234 : <select_sara_5F_parser_7>, in file 'sara_parser.galgas', line 234
+, TOP_DOWN_END_PRODUCTION ()
+// At index 235 : <select_sara_5F_parser_7>, in file 'sara_parser.galgas', line 234
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (18) // <select_sara_5F_parser_7>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 239 : <select_sara_5F_parser_8>, in file 'sara_parser.galgas', line 246
+, TOP_DOWN_END_PRODUCTION ()
+// At index 240 : <select_sara_5F_parser_8>, in file 'sara_parser.galgas', line 246
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (19) // <select_sara_5F_parser_8>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 244 : <select_sara_5F_parser_9>, in file 'sara_parser.galgas', line 288
+, TOP_DOWN_END_PRODUCTION ()
+// At index 245 : <select_sara_5F_parser_9>, in file 'sara_parser.galgas', line 288
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (20) // <select_sara_5F_parser_9>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 249 : <select_sara_5F_parser_10>, in file 'sara_parser.galgas', line 299
+, TOP_DOWN_END_PRODUCTION ()
+// At index 250 : <select_sara_5F_parser_10>, in file 'sara_parser.galgas', line 299
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (22) // <select_sara_5F_parser_11>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 253 : <select_sara_5F_parser_11>, in file 'sara_parser.galgas', line 301
+, TOP_DOWN_END_PRODUCTION ()
+// At index 254 : <select_sara_5F_parser_11>, in file 'sara_parser.galgas', line 301
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (22) // <select_sara_5F_parser_11>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 258 : <select_sara_5F_parser_12>, in file 'sara_parser.galgas', line 313
+, TOP_DOWN_END_PRODUCTION ()
+// At index 259 : <select_sara_5F_parser_12>, in file 'sara_parser.galgas', line 313
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (23) // <select_sara_5F_parser_12>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 263 : <select_sara_5F_parser_13>, in file 'sara_parser.galgas', line 353
+, TOP_DOWN_END_PRODUCTION ()
+// At index 264 : <select_sara_5F_parser_13>, in file 'sara_parser.galgas', line 353
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (24) // <select_sara_5F_parser_13>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 268 : <select_sara_5F_parser_14>, in file 'sara_parser.galgas', line 368
+, TOP_DOWN_END_PRODUCTION ()
+// At index 269 : <select_sara_5F_parser_14>, in file 'sara_parser.galgas', line 368
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (26) // <select_sara_5F_parser_15>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 272 : <select_sara_5F_parser_15>, in file 'sara_parser.galgas', line 370
+, TOP_DOWN_END_PRODUCTION ()
+// At index 273 : <select_sara_5F_parser_15>, in file 'sara_parser.galgas', line 370
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (26) // <select_sara_5F_parser_15>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 277 : <select_sara_5F_parser_16>, in file 'sara_parser.galgas', line 386
+, TOP_DOWN_END_PRODUCTION ()
+// At index 278 : <select_sara_5F_parser_16>, in file 'sara_parser.galgas', line 386
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (27) // <select_sara_5F_parser_16>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 282 : <select_sara_5F_parser_17>, in file 'sara_parser.galgas', line 402
+, TOP_DOWN_END_PRODUCTION ()
+// At index 283 : <select_sara_5F_parser_17>, in file 'sara_parser.galgas', line 402
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_literal_5F_string) // $literal_string$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3A_) // $:$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_literal_5F_integer) // $literal_integer$
+, TOP_DOWN_NONTERMINAL (30) // <select_sara_5F_parser_19>
+, TOP_DOWN_NONTERMINAL (29) // <select_sara_5F_parser_18>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_NONTERMINAL (28) // <select_sara_5F_parser_17>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 291 : <select_sara_5F_parser_18>, in file 'sara_parser.galgas', line 405
+, TOP_DOWN_END_PRODUCTION ()
+// At index 292 : <select_sara_5F_parser_18>, in file 'sara_parser.galgas', line 405
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3A_) // $:$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_literal_5F_integer) // $literal_integer$
+, TOP_DOWN_NONTERMINAL (30) // <select_sara_5F_parser_19>
+, TOP_DOWN_NONTERMINAL (29) // <select_sara_5F_parser_18>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 297 : <select_sara_5F_parser_19>, in file 'sara_parser.galgas', line 408
+, TOP_DOWN_END_PRODUCTION ()
+// At index 298 : <select_sara_5F_parser_19>, in file 'sara_parser.galgas', line 408
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_literal_5F_integer) // $literal_integer$
+, TOP_DOWN_NONTERMINAL (30) // <select_sara_5F_parser_19>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 302 : <select_sara_5F_parser_20>, in file 'sara_parser.galgas', line 440
+, TOP_DOWN_END_PRODUCTION ()
+// At index 303 : <select_sara_5F_parser_20>, in file 'sara_parser.galgas', line 440
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7C_) // $|$
+, TOP_DOWN_NONTERMINAL (3) // <io_and_expression>
+, TOP_DOWN_NONTERMINAL (31) // <select_sara_5F_parser_20>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 307 : <select_sara_5F_parser_20>, in file 'sara_parser.galgas', line 440
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__5E_) // $^$
+, TOP_DOWN_NONTERMINAL (3) // <io_and_expression>
+, TOP_DOWN_NONTERMINAL (31) // <select_sara_5F_parser_20>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 311 : <select_sara_5F_parser_20>, in file 'sara_parser.galgas', line 440
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2D__3E_) // $->$
+, TOP_DOWN_NONTERMINAL (3) // <io_and_expression>
+, TOP_DOWN_NONTERMINAL (31) // <select_sara_5F_parser_20>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 315 : <select_sara_5F_parser_20>, in file 'sara_parser.galgas', line 440
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3D_) // $=$
+, TOP_DOWN_NONTERMINAL (3) // <io_and_expression>
+, TOP_DOWN_NONTERMINAL (31) // <select_sara_5F_parser_20>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 319 : <select_sara_5F_parser_21>, in file 'sara_parser.galgas', line 467
+, TOP_DOWN_END_PRODUCTION ()
+// At index 320 : <select_sara_5F_parser_21>, in file 'sara_parser.galgas', line 467
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__26_) // $&$
+, TOP_DOWN_NONTERMINAL (4) // <io_primary>
+, TOP_DOWN_NONTERMINAL (32) // <select_sara_5F_parser_21>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 324 : <select_sara_5F_parser_22>, in file 'sara_parser.galgas', line 539
+, TOP_DOWN_END_PRODUCTION ()
+// At index 325 : <select_sara_5F_parser_22>, in file 'sara_parser.galgas', line 539
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (33) // <select_sara_5F_parser_22>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 329 : <select_sara_5F_parser_23>, in file 'sara_parser.galgas', line 554
+, TOP_DOWN_END_PRODUCTION ()
+// At index 330 : <select_sara_5F_parser_23>, in file 'sara_parser.galgas', line 554
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (35) // <select_sara_5F_parser_24>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 333 : <select_sara_5F_parser_24>, in file 'sara_parser.galgas', line 556
+, TOP_DOWN_END_PRODUCTION ()
+// At index 334 : <select_sara_5F_parser_24>, in file 'sara_parser.galgas', line 556
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (35) // <select_sara_5F_parser_24>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 338 : <select_sara_5F_parser_25>, in file 'sara_parser.galgas', line 572
+, TOP_DOWN_END_PRODUCTION ()
+// At index 339 : <select_sara_5F_parser_25>, in file 'sara_parser.galgas', line 572
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (36) // <select_sara_5F_parser_25>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 343 : <select_sara_5F_parser_26>, in file 'sara_parser.galgas', line 601
+, TOP_DOWN_END_PRODUCTION ()
+// At index 344 : <select_sara_5F_parser_26>, in file 'sara_parser.galgas', line 601
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2B_) // $+$
+, TOP_DOWN_NONTERMINAL (6) // <definition_expression_term>
+, TOP_DOWN_NONTERMINAL (37) // <select_sara_5F_parser_26>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 348 : <select_sara_5F_parser_27>, in file 'sara_parser.galgas', line 617
+, TOP_DOWN_END_PRODUCTION ()
+// At index 349 : <select_sara_5F_parser_27>, in file 'sara_parser.galgas', line 617
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2A_) // $*$
+, TOP_DOWN_NONTERMINAL (9) // <definition_expression_factor>
+, TOP_DOWN_NONTERMINAL (38) // <select_sara_5F_parser_27>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 353 : <select_sara_5F_parser_27>, in file 'sara_parser.galgas', line 617
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2A__2A_) // $**$
+, TOP_DOWN_NONTERMINAL (9) // <definition_expression_factor>
+, TOP_DOWN_NONTERMINAL (38) // <select_sara_5F_parser_27>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 357 : <select_sara_5F_parser_27>, in file 'sara_parser.galgas', line 617
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7C__7C_) // $||$
+, TOP_DOWN_NONTERMINAL (9) // <definition_expression_factor>
+, TOP_DOWN_NONTERMINAL (38) // <select_sara_5F_parser_27>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 361 : <select_sara_5F_parser_28>, in file 'sara_parser.galgas', line 647
+, TOP_DOWN_END_PRODUCTION ()
+// At index 362 : <select_sara_5F_parser_28>, in file 'sara_parser.galgas', line 647
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3A_) // $:$
+, TOP_DOWN_NONTERMINAL (5) // <definition_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_NONTERMINAL (39) // <select_sara_5F_parser_28>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 368 : <select_sara_5F_parser_29>, in file 'sara_parser.galgas', line 655
+, TOP_DOWN_END_PRODUCTION ()
+// At index 369 : <select_sara_5F_parser_29>, in file 'sara_parser.galgas', line 655
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_include) // $include$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_to) // $to$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_NONTERMINAL (40) // <select_sara_5F_parser_29>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 376 : <select_sara_5F_parser_30>, in file 'sara_parser.galgas', line 681
+, TOP_DOWN_END_PRODUCTION ()
+// At index 377 : <select_sara_5F_parser_30>, in file 'sara_parser.galgas', line 681
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3A_) // $:$
+, TOP_DOWN_NONTERMINAL (5) // <definition_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_NONTERMINAL (41) // <select_sara_5F_parser_30>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 383 : <select_sara_5F_parser_31>, in file 'sara_parser.galgas', line 689
+, TOP_DOWN_END_PRODUCTION ()
+// At index 384 : <select_sara_5F_parser_31>, in file 'sara_parser.galgas', line 689
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_exclude) // $exclude$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_to) // $to$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_NONTERMINAL (42) // <select_sara_5F_parser_31>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 391 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+, TOP_DOWN_NONTERMINAL (10) // <explicit_automaton>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 393 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_NONTERMINAL (5) // <definition_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 397 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3F_) // $?$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (44) // <select_sara_5F_parser_33>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_NONTERMINAL (5) // <definition_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 404 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__21_) // $!$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (45) // <select_sara_5F_parser_34>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_NONTERMINAL (5) // <definition_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 411 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_bool) // $bool$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7B_) // ${$
+, TOP_DOWN_NONTERMINAL (2) // <io_bool_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7D_) // $}$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 416 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__40_) // $@$
+, TOP_DOWN_NONTERMINAL (9) // <definition_expression_factor>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 419 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7E_) // $~$
+, TOP_DOWN_NONTERMINAL (9) // <definition_expression_factor>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 422 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_nofirst) // $nofirst$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_NONTERMINAL (5) // <definition_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 427 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_nolast) // $nolast$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__28_) // $($
+, TOP_DOWN_NONTERMINAL (5) // <definition_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__29_) // $)$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 432 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_modalcompadd) // $modalcompadd$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7B_) // ${$
+, TOP_DOWN_NONTERMINAL (7) // <modalcompadd_definition>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7D_) // $}$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 437 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_modalcompsub) // $modalcompsub$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7B_) // ${$
+, TOP_DOWN_NONTERMINAL (8) // <modalcompsub_definition>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7D_) // $}$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 442 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_trans) // $trans$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7B_) // ${$
+, TOP_DOWN_NONTERMINAL (2) // <io_bool_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_to) // $to$
+, TOP_DOWN_NONTERMINAL (2) // <io_bool_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7D_) // $}$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 449 : <select_sara_5F_parser_33>, in file 'sara_parser.galgas', line 722
+, TOP_DOWN_END_PRODUCTION ()
+// At index 450 : <select_sara_5F_parser_33>, in file 'sara_parser.galgas', line 722
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (44) // <select_sara_5F_parser_33>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 454 : <select_sara_5F_parser_34>, in file 'sara_parser.galgas', line 737
+, TOP_DOWN_END_PRODUCTION ()
+// At index 455 : <select_sara_5F_parser_34>, in file 'sara_parser.galgas', line 737
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (45) // <select_sara_5F_parser_34>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 459 : <select_sara_5F_parser_35>, in file 'sara_parser.galgas', line 816
+, TOP_DOWN_END_PRODUCTION ()
+// At index 460 : <select_sara_5F_parser_35>, in file 'sara_parser.galgas', line 816
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (46) // <select_sara_5F_parser_35>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 464 : <select_sara_5F_parser_36>, in file 'sara_parser.galgas', line 831
+, TOP_DOWN_END_PRODUCTION ()
+// At index 465 : <select_sara_5F_parser_36>, in file 'sara_parser.galgas', line 831
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (48) // <select_sara_5F_parser_37>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 468 : <select_sara_5F_parser_37>, in file 'sara_parser.galgas', line 833
+, TOP_DOWN_END_PRODUCTION ()
+// At index 469 : <select_sara_5F_parser_37>, in file 'sara_parser.galgas', line 833
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (48) // <select_sara_5F_parser_37>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 473 : <select_sara_5F_parser_38>, in file 'sara_parser.galgas', line 849
+, TOP_DOWN_END_PRODUCTION ()
+// At index 474 : <select_sara_5F_parser_38>, in file 'sara_parser.galgas', line 849
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (49) // <select_sara_5F_parser_38>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 478 : <select_sara_5F_parser_39>, in file 'sara_parser.galgas', line 880
+, TOP_DOWN_END_PRODUCTION ()
+// At index 479 : <select_sara_5F_parser_39>, in file 'sara_parser.galgas', line 880
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (50) // <select_sara_5F_parser_39>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 483 : <select_sara_5F_parser_40>, in file 'sara_parser.galgas', line 890
+, TOP_DOWN_END_PRODUCTION ()
+// At index 484 : <select_sara_5F_parser_40>, in file 'sara_parser.galgas', line 890
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (51) // <select_sara_5F_parser_40>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 488 : <select_sara_5F_parser_41>, in file 'sara_parser.galgas', line 900
+, TOP_DOWN_END_PRODUCTION ()
+// At index 489 : <select_sara_5F_parser_41>, in file 'sara_parser.galgas', line 900
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_last) // $last$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (53) // <select_sara_5F_parser_42>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_END_PRODUCTION ()
+// At index 494 : <select_sara_5F_parser_42>, in file 'sara_parser.galgas', line 903
+, TOP_DOWN_END_PRODUCTION ()
+// At index 495 : <select_sara_5F_parser_42>, in file 'sara_parser.galgas', line 903
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__2C_) // $,$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_NONTERMINAL (53) // <select_sara_5F_parser_42>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 499 : <select_sara_5F_parser_43>, in file 'sara_parser.galgas', line 914
+, TOP_DOWN_END_PRODUCTION ()
+// At index 500 : <select_sara_5F_parser_43>, in file 'sara_parser.galgas', line 914
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3A_) // $:$
+, TOP_DOWN_NONTERMINAL (2) // <io_bool_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7B_) // ${$
+, TOP_DOWN_NONTERMINAL (55) // <select_sara_5F_parser_44>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__7D_) // $}$
+, TOP_DOWN_NONTERMINAL (54) // <select_sara_5F_parser_43>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 508 : <select_sara_5F_parser_44>, in file 'sara_parser.galgas', line 926
+, TOP_DOWN_END_PRODUCTION ()
+// At index 509 : <select_sara_5F_parser_44>, in file 'sara_parser.galgas', line 926
+, TOP_DOWN_NONTERMINAL (2) // <io_bool_expression>
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_goto) // $goto$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken_identifier) // $identifier$
+, TOP_DOWN_TERMINAL (Lexique_sara_5F_scanner::kToken__3B_) // $;$
+, TOP_DOWN_NONTERMINAL (55) // <select_sara_5F_parser_44>
+, TOP_DOWN_END_PRODUCTION ()
+// At index 515 : <>, in file '.galgas', line 0
+, TOP_DOWN_NONTERMINAL (0) // <start_symbol>
+, TOP_DOWN_END_PRODUCTION ()
+} ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//                                P R O D U C T I O N    N A M E S                                  
+//
+//--------------------------------------------------------------------------------------------------
+
+static const ProductionNameDescriptor gProductionNames_sara_grammar [134] = {
+ {"<start_symbol>", "sara_parser", 0}, // at index 0
+ {"<component>", "sara_parser", 3}, // at index 1
+ {"<component>", "sara_parser", 8}, // at index 2
+ {"<component>", "sara_parser", 13}, // at index 3
+ {"<component>", "sara_parser", 19}, // at index 4
+ {"<component>", "sara_parser", 25}, // at index 5
+ {"<component>", "sara_parser", 29}, // at index 6
+ {"<component>", "sara_parser", 35}, // at index 7
+ {"<component>", "sara_parser", 39}, // at index 8
+ {"<component>", "sara_parser", 42}, // at index 9
+ {"<component>", "sara_parser", 58}, // at index 10
+ {"<component>", "sara_parser", 75}, // at index 11
+ {"<component>", "sara_parser", 92}, // at index 12
+ {"<io_bool_expression>", "sara_parser", 115}, // at index 13
+ {"<io_and_expression>", "sara_parser", 118}, // at index 14
+ {"<io_primary>", "sara_parser", 121}, // at index 15
+ {"<io_primary>", "sara_parser", 125}, // at index 16
+ {"<io_primary>", "sara_parser", 127}, // at index 17
+ {"<io_primary>", "sara_parser", 130}, // at index 18
+ {"<io_primary>", "sara_parser", 132}, // at index 19
+ {"<io_primary>", "sara_parser", 134}, // at index 20
+ {"<definition_expression>", "sara_parser", 147}, // at index 21
+ {"<definition_expression_term>", "sara_parser", 150}, // at index 22
+ {"<modalcompadd_definition>", "sara_parser", 153}, // at index 23
+ {"<modalcompsub_definition>", "sara_parser", 160}, // at index 24
+ {"<definition_expression_factor>", "sara_parser", 167}, // at index 25
+ {"<definition_expression_factor>", "sara_parser", 169}, // at index 26
+ {"<explicit_automaton>", "sara_parser", 182}, // at index 27
+ {"<select_sara_5F_parser_0>", "sara_parser", 202}, // at index 28
+ {"<select_sara_5F_parser_0>", "sara_parser", 203}, // at index 29
+ {"<select_sara_5F_parser_1>", "sara_parser", 206}, // at index 30
+ {"<select_sara_5F_parser_1>", "sara_parser", 207}, // at index 31
+ {"<select_sara_5F_parser_2>", "sara_parser", 211}, // at index 32
+ {"<select_sara_5F_parser_2>", "sara_parser", 212}, // at index 33
+ {"<select_sara_5F_parser_3>", "sara_parser", 215}, // at index 34
+ {"<select_sara_5F_parser_3>", "sara_parser", 216}, // at index 35
+ {"<select_sara_5F_parser_4>", "sara_parser", 220}, // at index 36
+ {"<select_sara_5F_parser_4>", "sara_parser", 221}, // at index 37
+ {"<select_sara_5F_parser_5>", "sara_parser", 225}, // at index 38
+ {"<select_sara_5F_parser_5>", "sara_parser", 226}, // at index 39
+ {"<select_sara_5F_parser_6>", "sara_parser", 230}, // at index 40
+ {"<select_sara_5F_parser_6>", "sara_parser", 231}, // at index 41
+ {"<select_sara_5F_parser_7>", "sara_parser", 234}, // at index 42
+ {"<select_sara_5F_parser_7>", "sara_parser", 235}, // at index 43
+ {"<select_sara_5F_parser_8>", "sara_parser", 239}, // at index 44
+ {"<select_sara_5F_parser_8>", "sara_parser", 240}, // at index 45
+ {"<select_sara_5F_parser_9>", "sara_parser", 244}, // at index 46
+ {"<select_sara_5F_parser_9>", "sara_parser", 245}, // at index 47
+ {"<select_sara_5F_parser_10>", "sara_parser", 249}, // at index 48
+ {"<select_sara_5F_parser_10>", "sara_parser", 250}, // at index 49
+ {"<select_sara_5F_parser_11>", "sara_parser", 253}, // at index 50
+ {"<select_sara_5F_parser_11>", "sara_parser", 254}, // at index 51
+ {"<select_sara_5F_parser_12>", "sara_parser", 258}, // at index 52
+ {"<select_sara_5F_parser_12>", "sara_parser", 259}, // at index 53
+ {"<select_sara_5F_parser_13>", "sara_parser", 263}, // at index 54
+ {"<select_sara_5F_parser_13>", "sara_parser", 264}, // at index 55
+ {"<select_sara_5F_parser_14>", "sara_parser", 268}, // at index 56
+ {"<select_sara_5F_parser_14>", "sara_parser", 269}, // at index 57
+ {"<select_sara_5F_parser_15>", "sara_parser", 272}, // at index 58
+ {"<select_sara_5F_parser_15>", "sara_parser", 273}, // at index 59
+ {"<select_sara_5F_parser_16>", "sara_parser", 277}, // at index 60
+ {"<select_sara_5F_parser_16>", "sara_parser", 278}, // at index 61
+ {"<select_sara_5F_parser_17>", "sara_parser", 282}, // at index 62
+ {"<select_sara_5F_parser_17>", "sara_parser", 283}, // at index 63
+ {"<select_sara_5F_parser_18>", "sara_parser", 291}, // at index 64
+ {"<select_sara_5F_parser_18>", "sara_parser", 292}, // at index 65
+ {"<select_sara_5F_parser_19>", "sara_parser", 297}, // at index 66
+ {"<select_sara_5F_parser_19>", "sara_parser", 298}, // at index 67
+ {"<select_sara_5F_parser_20>", "sara_parser", 302}, // at index 68
+ {"<select_sara_5F_parser_20>", "sara_parser", 303}, // at index 69
+ {"<select_sara_5F_parser_20>", "sara_parser", 307}, // at index 70
+ {"<select_sara_5F_parser_20>", "sara_parser", 311}, // at index 71
+ {"<select_sara_5F_parser_20>", "sara_parser", 315}, // at index 72
+ {"<select_sara_5F_parser_21>", "sara_parser", 319}, // at index 73
+ {"<select_sara_5F_parser_21>", "sara_parser", 320}, // at index 74
+ {"<select_sara_5F_parser_22>", "sara_parser", 324}, // at index 75
+ {"<select_sara_5F_parser_22>", "sara_parser", 325}, // at index 76
+ {"<select_sara_5F_parser_23>", "sara_parser", 329}, // at index 77
+ {"<select_sara_5F_parser_23>", "sara_parser", 330}, // at index 78
+ {"<select_sara_5F_parser_24>", "sara_parser", 333}, // at index 79
+ {"<select_sara_5F_parser_24>", "sara_parser", 334}, // at index 80
+ {"<select_sara_5F_parser_25>", "sara_parser", 338}, // at index 81
+ {"<select_sara_5F_parser_25>", "sara_parser", 339}, // at index 82
+ {"<select_sara_5F_parser_26>", "sara_parser", 343}, // at index 83
+ {"<select_sara_5F_parser_26>", "sara_parser", 344}, // at index 84
+ {"<select_sara_5F_parser_27>", "sara_parser", 348}, // at index 85
+ {"<select_sara_5F_parser_27>", "sara_parser", 349}, // at index 86
+ {"<select_sara_5F_parser_27>", "sara_parser", 353}, // at index 87
+ {"<select_sara_5F_parser_27>", "sara_parser", 357}, // at index 88
+ {"<select_sara_5F_parser_28>", "sara_parser", 361}, // at index 89
+ {"<select_sara_5F_parser_28>", "sara_parser", 362}, // at index 90
+ {"<select_sara_5F_parser_29>", "sara_parser", 368}, // at index 91
+ {"<select_sara_5F_parser_29>", "sara_parser", 369}, // at index 92
+ {"<select_sara_5F_parser_30>", "sara_parser", 376}, // at index 93
+ {"<select_sara_5F_parser_30>", "sara_parser", 377}, // at index 94
+ {"<select_sara_5F_parser_31>", "sara_parser", 383}, // at index 95
+ {"<select_sara_5F_parser_31>", "sara_parser", 384}, // at index 96
+ {"<select_sara_5F_parser_32>", "sara_parser", 391}, // at index 97
+ {"<select_sara_5F_parser_32>", "sara_parser", 393}, // at index 98
+ {"<select_sara_5F_parser_32>", "sara_parser", 397}, // at index 99
+ {"<select_sara_5F_parser_32>", "sara_parser", 404}, // at index 100
+ {"<select_sara_5F_parser_32>", "sara_parser", 411}, // at index 101
+ {"<select_sara_5F_parser_32>", "sara_parser", 416}, // at index 102
+ {"<select_sara_5F_parser_32>", "sara_parser", 419}, // at index 103
+ {"<select_sara_5F_parser_32>", "sara_parser", 422}, // at index 104
+ {"<select_sara_5F_parser_32>", "sara_parser", 427}, // at index 105
+ {"<select_sara_5F_parser_32>", "sara_parser", 432}, // at index 106
+ {"<select_sara_5F_parser_32>", "sara_parser", 437}, // at index 107
+ {"<select_sara_5F_parser_32>", "sara_parser", 442}, // at index 108
+ {"<select_sara_5F_parser_33>", "sara_parser", 449}, // at index 109
+ {"<select_sara_5F_parser_33>", "sara_parser", 450}, // at index 110
+ {"<select_sara_5F_parser_34>", "sara_parser", 454}, // at index 111
+ {"<select_sara_5F_parser_34>", "sara_parser", 455}, // at index 112
+ {"<select_sara_5F_parser_35>", "sara_parser", 459}, // at index 113
+ {"<select_sara_5F_parser_35>", "sara_parser", 460}, // at index 114
+ {"<select_sara_5F_parser_36>", "sara_parser", 464}, // at index 115
+ {"<select_sara_5F_parser_36>", "sara_parser", 465}, // at index 116
+ {"<select_sara_5F_parser_37>", "sara_parser", 468}, // at index 117
+ {"<select_sara_5F_parser_37>", "sara_parser", 469}, // at index 118
+ {"<select_sara_5F_parser_38>", "sara_parser", 473}, // at index 119
+ {"<select_sara_5F_parser_38>", "sara_parser", 474}, // at index 120
+ {"<select_sara_5F_parser_39>", "sara_parser", 478}, // at index 121
+ {"<select_sara_5F_parser_39>", "sara_parser", 479}, // at index 122
+ {"<select_sara_5F_parser_40>", "sara_parser", 483}, // at index 123
+ {"<select_sara_5F_parser_40>", "sara_parser", 484}, // at index 124
+ {"<select_sara_5F_parser_41>", "sara_parser", 488}, // at index 125
+ {"<select_sara_5F_parser_41>", "sara_parser", 489}, // at index 126
+ {"<select_sara_5F_parser_42>", "sara_parser", 494}, // at index 127
+ {"<select_sara_5F_parser_42>", "sara_parser", 495}, // at index 128
+ {"<select_sara_5F_parser_43>", "sara_parser", 499}, // at index 129
+ {"<select_sara_5F_parser_43>", "sara_parser", 500}, // at index 130
+ {"<select_sara_5F_parser_44>", "sara_parser", 508}, // at index 131
+ {"<select_sara_5F_parser_44>", "sara_parser", 509}, // at index 132
+ {"<>", "", 515} // at index 133
+} ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//                       L L ( 1 )    P R O D U C T I O N    I N D E X E S                          
+//
+//--------------------------------------------------------------------------------------------------
+
+static const int32_t gProductionIndexes_sara_grammar [134] = {
+0, // index 0 : <start_symbol>, in file 'sara_parser.galgas', line 11
+3, // index 1 : <component>, in file 'sara_parser.galgas', line 25
+8, // index 2 : <component>, in file 'sara_parser.galgas', line 41
+13, // index 3 : <component>, in file 'sara_parser.galgas', line 57
+19, // index 4 : <component>, in file 'sara_parser.galgas', line 74
+25, // index 5 : <component>, in file 'sara_parser.galgas', line 91
+29, // index 6 : <component>, in file 'sara_parser.galgas', line 106
+35, // index 7 : <component>, in file 'sara_parser.galgas', line 125
+39, // index 8 : <component>, in file 'sara_parser.galgas', line 140
+42, // index 9 : <component>, in file 'sara_parser.galgas', line 150
+58, // index 10 : <component>, in file 'sara_parser.galgas', line 212
+75, // index 11 : <component>, in file 'sara_parser.galgas', line 279
+92, // index 12 : <component>, in file 'sara_parser.galgas', line 344
+115, // index 13 : <io_bool_expression>, in file 'sara_parser.galgas', line 435
+118, // index 14 : <io_and_expression>, in file 'sara_parser.galgas', line 462
+121, // index 15 : <io_primary>, in file 'sara_parser.galgas', line 477
+125, // index 16 : <io_primary>, in file 'sara_parser.galgas', line 488
+127, // index 17 : <io_primary>, in file 'sara_parser.galgas', line 499
+130, // index 18 : <io_primary>, in file 'sara_parser.galgas', line 510
+132, // index 19 : <io_primary>, in file 'sara_parser.galgas', line 520
+134, // index 20 : <io_primary>, in file 'sara_parser.galgas', line 530
+147, // index 21 : <definition_expression>, in file 'sara_parser.galgas', line 596
+150, // index 22 : <definition_expression_term>, in file 'sara_parser.galgas', line 612
+153, // index 23 : <modalcompadd_definition>, in file 'sara_parser.galgas', line 640
+160, // index 24 : <modalcompsub_definition>, in file 'sara_parser.galgas', line 674
+167, // index 25 : <definition_expression_factor>, in file 'sara_parser.galgas', line 708
+169, // index 26 : <definition_expression_factor>, in file 'sara_parser.galgas', line 807
+182, // index 27 : <explicit_automaton>, in file 'sara_parser.galgas', line 870
+202, // index 28 : <select_sara_5F_parser_0>, in file 'sara_parser.galgas', line 16
+203, // index 29 : <select_sara_5F_parser_0>, in file 'sara_parser.galgas', line 16
+206, // index 30 : <select_sara_5F_parser_1>, in file 'sara_parser.galgas', line 158
+207, // index 31 : <select_sara_5F_parser_1>, in file 'sara_parser.galgas', line 158
+211, // index 32 : <select_sara_5F_parser_2>, in file 'sara_parser.galgas', line 169
+212, // index 33 : <select_sara_5F_parser_2>, in file 'sara_parser.galgas', line 169
+215, // index 34 : <select_sara_5F_parser_3>, in file 'sara_parser.galgas', line 171
+216, // index 35 : <select_sara_5F_parser_3>, in file 'sara_parser.galgas', line 171
+220, // index 36 : <select_sara_5F_parser_4>, in file 'sara_parser.galgas', line 183
+221, // index 37 : <select_sara_5F_parser_4>, in file 'sara_parser.galgas', line 183
+225, // index 38 : <select_sara_5F_parser_5>, in file 'sara_parser.galgas', line 221
+226, // index 39 : <select_sara_5F_parser_5>, in file 'sara_parser.galgas', line 221
+230, // index 40 : <select_sara_5F_parser_6>, in file 'sara_parser.galgas', line 232
+231, // index 41 : <select_sara_5F_parser_6>, in file 'sara_parser.galgas', line 232
+234, // index 42 : <select_sara_5F_parser_7>, in file 'sara_parser.galgas', line 234
+235, // index 43 : <select_sara_5F_parser_7>, in file 'sara_parser.galgas', line 234
+239, // index 44 : <select_sara_5F_parser_8>, in file 'sara_parser.galgas', line 246
+240, // index 45 : <select_sara_5F_parser_8>, in file 'sara_parser.galgas', line 246
+244, // index 46 : <select_sara_5F_parser_9>, in file 'sara_parser.galgas', line 288
+245, // index 47 : <select_sara_5F_parser_9>, in file 'sara_parser.galgas', line 288
+249, // index 48 : <select_sara_5F_parser_10>, in file 'sara_parser.galgas', line 299
+250, // index 49 : <select_sara_5F_parser_10>, in file 'sara_parser.galgas', line 299
+253, // index 50 : <select_sara_5F_parser_11>, in file 'sara_parser.galgas', line 301
+254, // index 51 : <select_sara_5F_parser_11>, in file 'sara_parser.galgas', line 301
+258, // index 52 : <select_sara_5F_parser_12>, in file 'sara_parser.galgas', line 313
+259, // index 53 : <select_sara_5F_parser_12>, in file 'sara_parser.galgas', line 313
+263, // index 54 : <select_sara_5F_parser_13>, in file 'sara_parser.galgas', line 353
+264, // index 55 : <select_sara_5F_parser_13>, in file 'sara_parser.galgas', line 353
+268, // index 56 : <select_sara_5F_parser_14>, in file 'sara_parser.galgas', line 368
+269, // index 57 : <select_sara_5F_parser_14>, in file 'sara_parser.galgas', line 368
+272, // index 58 : <select_sara_5F_parser_15>, in file 'sara_parser.galgas', line 370
+273, // index 59 : <select_sara_5F_parser_15>, in file 'sara_parser.galgas', line 370
+277, // index 60 : <select_sara_5F_parser_16>, in file 'sara_parser.galgas', line 386
+278, // index 61 : <select_sara_5F_parser_16>, in file 'sara_parser.galgas', line 386
+282, // index 62 : <select_sara_5F_parser_17>, in file 'sara_parser.galgas', line 402
+283, // index 63 : <select_sara_5F_parser_17>, in file 'sara_parser.galgas', line 402
+291, // index 64 : <select_sara_5F_parser_18>, in file 'sara_parser.galgas', line 405
+292, // index 65 : <select_sara_5F_parser_18>, in file 'sara_parser.galgas', line 405
+297, // index 66 : <select_sara_5F_parser_19>, in file 'sara_parser.galgas', line 408
+298, // index 67 : <select_sara_5F_parser_19>, in file 'sara_parser.galgas', line 408
+302, // index 68 : <select_sara_5F_parser_20>, in file 'sara_parser.galgas', line 440
+303, // index 69 : <select_sara_5F_parser_20>, in file 'sara_parser.galgas', line 440
+307, // index 70 : <select_sara_5F_parser_20>, in file 'sara_parser.galgas', line 440
+311, // index 71 : <select_sara_5F_parser_20>, in file 'sara_parser.galgas', line 440
+315, // index 72 : <select_sara_5F_parser_20>, in file 'sara_parser.galgas', line 440
+319, // index 73 : <select_sara_5F_parser_21>, in file 'sara_parser.galgas', line 467
+320, // index 74 : <select_sara_5F_parser_21>, in file 'sara_parser.galgas', line 467
+324, // index 75 : <select_sara_5F_parser_22>, in file 'sara_parser.galgas', line 539
+325, // index 76 : <select_sara_5F_parser_22>, in file 'sara_parser.galgas', line 539
+329, // index 77 : <select_sara_5F_parser_23>, in file 'sara_parser.galgas', line 554
+330, // index 78 : <select_sara_5F_parser_23>, in file 'sara_parser.galgas', line 554
+333, // index 79 : <select_sara_5F_parser_24>, in file 'sara_parser.galgas', line 556
+334, // index 80 : <select_sara_5F_parser_24>, in file 'sara_parser.galgas', line 556
+338, // index 81 : <select_sara_5F_parser_25>, in file 'sara_parser.galgas', line 572
+339, // index 82 : <select_sara_5F_parser_25>, in file 'sara_parser.galgas', line 572
+343, // index 83 : <select_sara_5F_parser_26>, in file 'sara_parser.galgas', line 601
+344, // index 84 : <select_sara_5F_parser_26>, in file 'sara_parser.galgas', line 601
+348, // index 85 : <select_sara_5F_parser_27>, in file 'sara_parser.galgas', line 617
+349, // index 86 : <select_sara_5F_parser_27>, in file 'sara_parser.galgas', line 617
+353, // index 87 : <select_sara_5F_parser_27>, in file 'sara_parser.galgas', line 617
+357, // index 88 : <select_sara_5F_parser_27>, in file 'sara_parser.galgas', line 617
+361, // index 89 : <select_sara_5F_parser_28>, in file 'sara_parser.galgas', line 647
+362, // index 90 : <select_sara_5F_parser_28>, in file 'sara_parser.galgas', line 647
+368, // index 91 : <select_sara_5F_parser_29>, in file 'sara_parser.galgas', line 655
+369, // index 92 : <select_sara_5F_parser_29>, in file 'sara_parser.galgas', line 655
+376, // index 93 : <select_sara_5F_parser_30>, in file 'sara_parser.galgas', line 681
+377, // index 94 : <select_sara_5F_parser_30>, in file 'sara_parser.galgas', line 681
+383, // index 95 : <select_sara_5F_parser_31>, in file 'sara_parser.galgas', line 689
+384, // index 96 : <select_sara_5F_parser_31>, in file 'sara_parser.galgas', line 689
+391, // index 97 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+393, // index 98 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+397, // index 99 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+404, // index 100 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+411, // index 101 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+416, // index 102 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+419, // index 103 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+422, // index 104 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+427, // index 105 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+432, // index 106 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+437, // index 107 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+442, // index 108 : <select_sara_5F_parser_32>, in file 'sara_parser.galgas', line 712
+449, // index 109 : <select_sara_5F_parser_33>, in file 'sara_parser.galgas', line 722
+450, // index 110 : <select_sara_5F_parser_33>, in file 'sara_parser.galgas', line 722
+454, // index 111 : <select_sara_5F_parser_34>, in file 'sara_parser.galgas', line 737
+455, // index 112 : <select_sara_5F_parser_34>, in file 'sara_parser.galgas', line 737
+459, // index 113 : <select_sara_5F_parser_35>, in file 'sara_parser.galgas', line 816
+460, // index 114 : <select_sara_5F_parser_35>, in file 'sara_parser.galgas', line 816
+464, // index 115 : <select_sara_5F_parser_36>, in file 'sara_parser.galgas', line 831
+465, // index 116 : <select_sara_5F_parser_36>, in file 'sara_parser.galgas', line 831
+468, // index 117 : <select_sara_5F_parser_37>, in file 'sara_parser.galgas', line 833
+469, // index 118 : <select_sara_5F_parser_37>, in file 'sara_parser.galgas', line 833
+473, // index 119 : <select_sara_5F_parser_38>, in file 'sara_parser.galgas', line 849
+474, // index 120 : <select_sara_5F_parser_38>, in file 'sara_parser.galgas', line 849
+478, // index 121 : <select_sara_5F_parser_39>, in file 'sara_parser.galgas', line 880
+479, // index 122 : <select_sara_5F_parser_39>, in file 'sara_parser.galgas', line 880
+483, // index 123 : <select_sara_5F_parser_40>, in file 'sara_parser.galgas', line 890
+484, // index 124 : <select_sara_5F_parser_40>, in file 'sara_parser.galgas', line 890
+488, // index 125 : <select_sara_5F_parser_41>, in file 'sara_parser.galgas', line 900
+489, // index 126 : <select_sara_5F_parser_41>, in file 'sara_parser.galgas', line 900
+494, // index 127 : <select_sara_5F_parser_42>, in file 'sara_parser.galgas', line 903
+495, // index 128 : <select_sara_5F_parser_42>, in file 'sara_parser.galgas', line 903
+499, // index 129 : <select_sara_5F_parser_43>, in file 'sara_parser.galgas', line 914
+500, // index 130 : <select_sara_5F_parser_43>, in file 'sara_parser.galgas', line 914
+508, // index 131 : <select_sara_5F_parser_44>, in file 'sara_parser.galgas', line 926
+509, // index 132 : <select_sara_5F_parser_44>, in file 'sara_parser.galgas', line 926
+515 // index 133 : <>, in file '.galgas', line 0
+} ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//                 L L ( 1 )    F I R S T    P R O D U C T I O N    I N D E X E S                   
+//
+//--------------------------------------------------------------------------------------------------
+
+static const int32_t gFirstProductionIndexes_sara_grammar [58] = {
+0, // at 0 : <start_symbol>
+1, // at 1 : <component>
+13, // at 2 : <io_bool_expression>
+14, // at 3 : <io_and_expression>
+15, // at 4 : <io_primary>
+21, // at 5 : <definition_expression>
+22, // at 6 : <definition_expression_term>
+23, // at 7 : <modalcompadd_definition>
+24, // at 8 : <modalcompsub_definition>
+25, // at 9 : <definition_expression_factor>
+27, // at 10 : <explicit_automaton>
+28, // at 11 : <select_sara_5F_parser_0>
+30, // at 12 : <select_sara_5F_parser_1>
+32, // at 13 : <select_sara_5F_parser_2>
+34, // at 14 : <select_sara_5F_parser_3>
+36, // at 15 : <select_sara_5F_parser_4>
+38, // at 16 : <select_sara_5F_parser_5>
+40, // at 17 : <select_sara_5F_parser_6>
+42, // at 18 : <select_sara_5F_parser_7>
+44, // at 19 : <select_sara_5F_parser_8>
+46, // at 20 : <select_sara_5F_parser_9>
+48, // at 21 : <select_sara_5F_parser_10>
+50, // at 22 : <select_sara_5F_parser_11>
+52, // at 23 : <select_sara_5F_parser_12>
+54, // at 24 : <select_sara_5F_parser_13>
+56, // at 25 : <select_sara_5F_parser_14>
+58, // at 26 : <select_sara_5F_parser_15>
+60, // at 27 : <select_sara_5F_parser_16>
+62, // at 28 : <select_sara_5F_parser_17>
+64, // at 29 : <select_sara_5F_parser_18>
+66, // at 30 : <select_sara_5F_parser_19>
+68, // at 31 : <select_sara_5F_parser_20>
+73, // at 32 : <select_sara_5F_parser_21>
+75, // at 33 : <select_sara_5F_parser_22>
+77, // at 34 : <select_sara_5F_parser_23>
+79, // at 35 : <select_sara_5F_parser_24>
+81, // at 36 : <select_sara_5F_parser_25>
+83, // at 37 : <select_sara_5F_parser_26>
+85, // at 38 : <select_sara_5F_parser_27>
+89, // at 39 : <select_sara_5F_parser_28>
+91, // at 40 : <select_sara_5F_parser_29>
+93, // at 41 : <select_sara_5F_parser_30>
+95, // at 42 : <select_sara_5F_parser_31>
+97, // at 43 : <select_sara_5F_parser_32>
+109, // at 44 : <select_sara_5F_parser_33>
+111, // at 45 : <select_sara_5F_parser_34>
+113, // at 46 : <select_sara_5F_parser_35>
+115, // at 47 : <select_sara_5F_parser_36>
+117, // at 48 : <select_sara_5F_parser_37>
+119, // at 49 : <select_sara_5F_parser_38>
+121, // at 50 : <select_sara_5F_parser_39>
+123, // at 51 : <select_sara_5F_parser_40>
+125, // at 52 : <select_sara_5F_parser_41>
+127, // at 53 : <select_sara_5F_parser_42>
+129, // at 54 : <select_sara_5F_parser_43>
+131, // at 55 : <select_sara_5F_parser_44>
+133, // at 56 : <>
+0} ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//                          L L ( 1 )    D E C I S I O N    T A B L E S                             
+//
+//--------------------------------------------------------------------------------------------------
+
+static const int32_t gDecision_sara_grammar [] = {
+// At index 0 : <start_symbol> only one production, no choice
+  -1,
+// At index 1 : <component>
+Lexique_sara_5F_scanner::kToken_state, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_trans, -1, // Choice 2
+Lexique_sara_5F_scanner::kToken_first, -1, // Choice 3
+Lexique_sara_5F_scanner::kToken_last, -1, // Choice 4
+Lexique_sara_5F_scanner::kToken_check, -1, // Choice 5
+Lexique_sara_5F_scanner::kToken_checkidentical, -1, // Choice 6
+Lexique_sara_5F_scanner::kToken_checkbool, -1, // Choice 7
+Lexique_sara_5F_scanner::kToken_bdd, -1, // Choice 8
+Lexique_sara_5F_scanner::kToken_machineIdf, -1, // Choice 9
+Lexique_sara_5F_scanner::kToken_modalcompadd, -1, // Choice 10
+Lexique_sara_5F_scanner::kToken_modalcompsub, -1, // Choice 11
+Lexique_sara_5F_scanner::kToken_scenario, -1, // Choice 12
+  -1,
+// At index 26 : <io_bool_expression> only one production, no choice
+  -1,
+// At index 27 : <io_and_expression> only one production, no choice
+  -1,
+// At index 28 : <io_primary>
+Lexique_sara_5F_scanner::kToken__28_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_identifier, -1, // Choice 2
+Lexique_sara_5F_scanner::kToken__7E_, -1, // Choice 3
+Lexique_sara_5F_scanner::kToken_false, -1, // Choice 4
+Lexique_sara_5F_scanner::kToken_true, -1, // Choice 5
+Lexique_sara_5F_scanner::kToken_machineIdf, -1, // Choice 6
+  -1,
+// At index 41 : <definition_expression> only one production, no choice
+  -1,
+// At index 42 : <definition_expression_term> only one production, no choice
+  -1,
+// At index 43 : <modalcompadd_definition> only one production, no choice
+  -1,
+// At index 44 : <modalcompsub_definition> only one production, no choice
+  -1,
+// At index 45 : <definition_expression_factor>
+Lexique_sara_5F_scanner::kToken_trans, Lexique_sara_5F_scanner::kToken__28_, Lexique_sara_5F_scanner::kToken_modalcompadd, Lexique_sara_5F_scanner::kToken_modalcompsub, Lexique_sara_5F_scanner::kToken__7E_, Lexique_sara_5F_scanner::kToken__3F_, Lexique_sara_5F_scanner::kToken__21_, Lexique_sara_5F_scanner::kToken_bool, Lexique_sara_5F_scanner::kToken__40_, Lexique_sara_5F_scanner::kToken_nofirst, Lexique_sara_5F_scanner::kToken_nolast, Lexique_sara_5F_scanner::kToken_auto, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_machineIdf, -1, // Choice 2
+  -1,
+// At index 61 : <explicit_automaton> only one production, no choice
+  -1,
+//---- Added non terminal symbols from 'select' and 'repeat' instructions
+// At index 62 : <select_sara_5F_parser_0>
+Lexique_sara_5F_scanner::kToken_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_state, Lexique_sara_5F_scanner::kToken_machineIdf, Lexique_sara_5F_scanner::kToken_trans, Lexique_sara_5F_scanner::kToken_first, Lexique_sara_5F_scanner::kToken_last, Lexique_sara_5F_scanner::kToken_check, Lexique_sara_5F_scanner::kToken_checkidentical, Lexique_sara_5F_scanner::kToken_checkbool, Lexique_sara_5F_scanner::kToken_bdd, Lexique_sara_5F_scanner::kToken_modalcompadd, Lexique_sara_5F_scanner::kToken_modalcompsub, Lexique_sara_5F_scanner::kToken_scenario, -1, // Choice 2
+  -1,
+// At index 78 : <select_sara_5F_parser_1>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 83 : <select_sara_5F_parser_2>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_identifier, -1, // Choice 2
+  -1,
+// At index 88 : <select_sara_5F_parser_3>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 93 : <select_sara_5F_parser_4>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 98 : <select_sara_5F_parser_5>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 103 : <select_sara_5F_parser_6>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_identifier, -1, // Choice 2
+  -1,
+// At index 108 : <select_sara_5F_parser_7>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 113 : <select_sara_5F_parser_8>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 118 : <select_sara_5F_parser_9>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 123 : <select_sara_5F_parser_10>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_identifier, -1, // Choice 2
+  -1,
+// At index 128 : <select_sara_5F_parser_11>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 133 : <select_sara_5F_parser_12>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 138 : <select_sara_5F_parser_13>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 143 : <select_sara_5F_parser_14>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_identifier, -1, // Choice 2
+  -1,
+// At index 148 : <select_sara_5F_parser_15>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 153 : <select_sara_5F_parser_16>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 158 : <select_sara_5F_parser_17>
+Lexique_sara_5F_scanner::kToken__7D_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_literal_5F_string, -1, // Choice 2
+  -1,
+// At index 163 : <select_sara_5F_parser_18>
+Lexique_sara_5F_scanner::kToken__3B_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__3A_, -1, // Choice 2
+  -1,
+// At index 168 : <select_sara_5F_parser_19>
+Lexique_sara_5F_scanner::kToken__3B_, Lexique_sara_5F_scanner::kToken__3A_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 174 : <select_sara_5F_parser_20>
+Lexique_sara_5F_scanner::kToken__29_, Lexique_sara_5F_scanner::kToken__7B_, Lexique_sara_5F_scanner::kToken__7D_, Lexique_sara_5F_scanner::kToken_to, Lexique_sara_5F_scanner::kToken_goto, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__7C_, -1, // Choice 2
+Lexique_sara_5F_scanner::kToken__5E_, -1, // Choice 3
+Lexique_sara_5F_scanner::kToken__2D__3E_, -1, // Choice 4
+Lexique_sara_5F_scanner::kToken__3D_, -1, // Choice 5
+  -1,
+// At index 189 : <select_sara_5F_parser_21>
+Lexique_sara_5F_scanner::kToken__29_, Lexique_sara_5F_scanner::kToken__7B_, Lexique_sara_5F_scanner::kToken__7D_, Lexique_sara_5F_scanner::kToken__7C_, Lexique_sara_5F_scanner::kToken__5E_, Lexique_sara_5F_scanner::kToken__2D__3E_, Lexique_sara_5F_scanner::kToken__3D_, Lexique_sara_5F_scanner::kToken_to, Lexique_sara_5F_scanner::kToken_goto, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__26_, -1, // Choice 2
+  -1,
+// At index 202 : <select_sara_5F_parser_22>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 207 : <select_sara_5F_parser_23>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_identifier, -1, // Choice 2
+  -1,
+// At index 212 : <select_sara_5F_parser_24>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 217 : <select_sara_5F_parser_25>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 222 : <select_sara_5F_parser_26>
+Lexique_sara_5F_scanner::kToken__3B_, Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2B_, -1, // Choice 2
+  -1,
+// At index 228 : <select_sara_5F_parser_27>
+Lexique_sara_5F_scanner::kToken__3B_, Lexique_sara_5F_scanner::kToken__29_, Lexique_sara_5F_scanner::kToken__2B_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2A_, -1, // Choice 2
+Lexique_sara_5F_scanner::kToken__2A__2A_, -1, // Choice 3
+Lexique_sara_5F_scanner::kToken__7C__7C_, -1, // Choice 4
+  -1,
+// At index 239 : <select_sara_5F_parser_28>
+Lexique_sara_5F_scanner::kToken__3B_, Lexique_sara_5F_scanner::kToken__7D_, Lexique_sara_5F_scanner::kToken_include, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_identifier, -1, // Choice 2
+  -1,
+// At index 246 : <select_sara_5F_parser_29>
+Lexique_sara_5F_scanner::kToken__3B_, Lexique_sara_5F_scanner::kToken__7D_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_include, -1, // Choice 2
+  -1,
+// At index 252 : <select_sara_5F_parser_30>
+Lexique_sara_5F_scanner::kToken__3B_, Lexique_sara_5F_scanner::kToken__7D_, Lexique_sara_5F_scanner::kToken_exclude, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_identifier, -1, // Choice 2
+  -1,
+// At index 259 : <select_sara_5F_parser_31>
+Lexique_sara_5F_scanner::kToken__3B_, Lexique_sara_5F_scanner::kToken__7D_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_exclude, -1, // Choice 2
+  -1,
+// At index 265 : <select_sara_5F_parser_32>
+Lexique_sara_5F_scanner::kToken_auto, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__28_, -1, // Choice 2
+Lexique_sara_5F_scanner::kToken__3F_, -1, // Choice 3
+Lexique_sara_5F_scanner::kToken__21_, -1, // Choice 4
+Lexique_sara_5F_scanner::kToken_bool, -1, // Choice 5
+Lexique_sara_5F_scanner::kToken__40_, -1, // Choice 6
+Lexique_sara_5F_scanner::kToken__7E_, -1, // Choice 7
+Lexique_sara_5F_scanner::kToken_nofirst, -1, // Choice 8
+Lexique_sara_5F_scanner::kToken_nolast, -1, // Choice 9
+Lexique_sara_5F_scanner::kToken_modalcompadd, -1, // Choice 10
+Lexique_sara_5F_scanner::kToken_modalcompsub, -1, // Choice 11
+Lexique_sara_5F_scanner::kToken_trans, -1, // Choice 12
+  -1,
+// At index 290 : <select_sara_5F_parser_33>
+Lexique_sara_5F_scanner::kToken__28_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 295 : <select_sara_5F_parser_34>
+Lexique_sara_5F_scanner::kToken__28_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 300 : <select_sara_5F_parser_35>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 305 : <select_sara_5F_parser_36>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_identifier, -1, // Choice 2
+  -1,
+// At index 310 : <select_sara_5F_parser_37>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 315 : <select_sara_5F_parser_38>
+Lexique_sara_5F_scanner::kToken__29_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 320 : <select_sara_5F_parser_39>
+Lexique_sara_5F_scanner::kToken__3B_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 325 : <select_sara_5F_parser_40>
+Lexique_sara_5F_scanner::kToken__3B_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 330 : <select_sara_5F_parser_41>
+Lexique_sara_5F_scanner::kToken_identifier, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_last, -1, // Choice 2
+  -1,
+// At index 335 : <select_sara_5F_parser_42>
+Lexique_sara_5F_scanner::kToken__3B_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken__2C_, -1, // Choice 2
+  -1,
+// At index 340 : <select_sara_5F_parser_43>
+Lexique_sara_5F_scanner::kToken__7D_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_identifier, -1, // Choice 2
+  -1,
+// At index 345 : <select_sara_5F_parser_44>
+Lexique_sara_5F_scanner::kToken__7D_, -1, // Choice 1
+Lexique_sara_5F_scanner::kToken_machineIdf, Lexique_sara_5F_scanner::kToken__28_, Lexique_sara_5F_scanner::kToken_identifier, Lexique_sara_5F_scanner::kToken__7E_, Lexique_sara_5F_scanner::kToken_false, Lexique_sara_5F_scanner::kToken_true, -1, // Choice 2
+  -1,
+// At index 355 : <> only one production, no choice
+  -1,
+0} ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  L L ( 1 )    D E C I S I O N    T A B L E S    I N D E X E S                    
+//
+//--------------------------------------------------------------------------------------------------
+
+static const int32_t gDecisionIndexes_sara_grammar [58] = {
+0, // at 0 : <start_symbol>
+1, // at 1 : <component>
+26, // at 2 : <io_bool_expression>
+27, // at 3 : <io_and_expression>
+28, // at 4 : <io_primary>
+41, // at 5 : <definition_expression>
+42, // at 6 : <definition_expression_term>
+43, // at 7 : <modalcompadd_definition>
+44, // at 8 : <modalcompsub_definition>
+45, // at 9 : <definition_expression_factor>
+61, // at 10 : <explicit_automaton>
+62, // at 11 : <select_sara_5F_parser_0>
+78, // at 12 : <select_sara_5F_parser_1>
+83, // at 13 : <select_sara_5F_parser_2>
+88, // at 14 : <select_sara_5F_parser_3>
+93, // at 15 : <select_sara_5F_parser_4>
+98, // at 16 : <select_sara_5F_parser_5>
+103, // at 17 : <select_sara_5F_parser_6>
+108, // at 18 : <select_sara_5F_parser_7>
+113, // at 19 : <select_sara_5F_parser_8>
+118, // at 20 : <select_sara_5F_parser_9>
+123, // at 21 : <select_sara_5F_parser_10>
+128, // at 22 : <select_sara_5F_parser_11>
+133, // at 23 : <select_sara_5F_parser_12>
+138, // at 24 : <select_sara_5F_parser_13>
+143, // at 25 : <select_sara_5F_parser_14>
+148, // at 26 : <select_sara_5F_parser_15>
+153, // at 27 : <select_sara_5F_parser_16>
+158, // at 28 : <select_sara_5F_parser_17>
+163, // at 29 : <select_sara_5F_parser_18>
+168, // at 30 : <select_sara_5F_parser_19>
+174, // at 31 : <select_sara_5F_parser_20>
+189, // at 32 : <select_sara_5F_parser_21>
+202, // at 33 : <select_sara_5F_parser_22>
+207, // at 34 : <select_sara_5F_parser_23>
+212, // at 35 : <select_sara_5F_parser_24>
+217, // at 36 : <select_sara_5F_parser_25>
+222, // at 37 : <select_sara_5F_parser_26>
+228, // at 38 : <select_sara_5F_parser_27>
+239, // at 39 : <select_sara_5F_parser_28>
+246, // at 40 : <select_sara_5F_parser_29>
+252, // at 41 : <select_sara_5F_parser_30>
+259, // at 42 : <select_sara_5F_parser_31>
+265, // at 43 : <select_sara_5F_parser_32>
+290, // at 44 : <select_sara_5F_parser_33>
+295, // at 45 : <select_sara_5F_parser_34>
+300, // at 46 : <select_sara_5F_parser_35>
+305, // at 47 : <select_sara_5F_parser_36>
+310, // at 48 : <select_sara_5F_parser_37>
+315, // at 49 : <select_sara_5F_parser_38>
+320, // at 50 : <select_sara_5F_parser_39>
+325, // at 51 : <select_sara_5F_parser_40>
+330, // at 52 : <select_sara_5F_parser_41>
+335, // at 53 : <select_sara_5F_parser_42>
+340, // at 54 : <select_sara_5F_parser_43>
+345, // at 55 : <select_sara_5F_parser_44>
+355, // at 56 : <>
+0} ;
+
+//--------------------------------------------------------------------------------------------------
+//
+//                           'start_symbol' non terminal implementation                             
+//
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_sara_5F_grammar::nt_start_5F_symbol_indexing (Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_start_5F_symbol_i0_indexing(inLexique) ;
+}
+
+void cGrammar_sara_5F_grammar::nt_start_5F_symbol_ (Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_start_5F_symbol_i0_(inLexique) ;
+}
+
+void cGrammar_sara_5F_grammar::performIndexing (Compiler * inCompiler,
+             const String & inSourceFilePath) {
+  Lexique_sara_5F_scanner * scanner = nullptr ;
+  macroMyNew (scanner, Lexique_sara_5F_scanner (inCompiler, inSourceFilePath COMMA_HERE)) ;
+  scanner->enableIndexing () ;
+  if (scanner->sourceText ().isValid ()) {
+    const bool ok = scanner->performTopDownParsing (gProductions_sara_grammar, gProductionNames_sara_grammar, gProductionIndexes_sara_grammar,
+                                                    gFirstProductionIndexes_sara_grammar, gDecision_sara_grammar, gDecisionIndexes_sara_grammar, 515) ;
+    if (ok) {
+      cGrammar_sara_5F_grammar grammar ;
+      grammar.nt_start_5F_symbol_indexing (scanner) ;
+    }
+    scanner->generateIndexFile () ;
+  }
+  macroDetachSharedObject (scanner) ;
+}
+
+void cGrammar_sara_5F_grammar::performOnlyLexicalAnalysis (Compiler * inCompiler,
+             const String & inSourceFilePath) {
+  Lexique_sara_5F_scanner * scanner = nullptr ;
+  macroMyNew (scanner, Lexique_sara_5F_scanner (inCompiler, inSourceFilePath COMMA_HERE)) ;
+  if (scanner->sourceText ().isValid ()) {
+    scanner->performLexicalAnalysis () ;
+  }
+  macroDetachSharedObject (scanner) ;
+}
+
+void cGrammar_sara_5F_grammar::performOnlySyntaxAnalysis (Compiler * inCompiler,
+             const String & inSourceFilePath) {
+  Lexique_sara_5F_scanner * scanner = nullptr ;
+  macroMyNew (scanner, Lexique_sara_5F_scanner (inCompiler, inSourceFilePath COMMA_HERE)) ;
+  if (scanner->sourceText ().isValid ()) {
+    scanner->performTopDownParsing (gProductions_sara_grammar, gProductionNames_sara_grammar, gProductionIndexes_sara_grammar,
+                                    gFirstProductionIndexes_sara_grammar, gDecision_sara_grammar, gDecisionIndexes_sara_grammar, 515) ;
+  }
+  macroDetachSharedObject (scanner) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                              Grammar start symbol implementation                                 
+//
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_sara_5F_grammar::performSourceFileParsing_ (Compiler * inCompiler,
+                                GGS_lstring inFilePath
+                                COMMA_LOCATION_ARGS) {
+  if (inFilePath.isValid ()) {
+    const GGS_string filePathAsString = inFilePath.readProperty_string () ;
+    String filePath = filePathAsString.stringValue () ;
+    if (! FileManager::isAbsolutePath (filePath)) {
+      filePath = inCompiler->sourceFilePath ().deletingLastPathComponent ().appendingPathComponent (filePath) ;
+    }
+    if (FileManager::fileExistsAtPath (filePath)) {
+    Lexique_sara_5F_scanner * scanner = nullptr ;
+    macroMyNew (scanner, Lexique_sara_5F_scanner (inCompiler, filePath COMMA_HERE)) ;
+    if (scanner->sourceText ().isValid ()) {
+      const bool ok = scanner->performTopDownParsing (gProductions_sara_grammar, gProductionNames_sara_grammar, gProductionIndexes_sara_grammar,
+                                                      gFirstProductionIndexes_sara_grammar, gDecision_sara_grammar, gDecisionIndexes_sara_grammar, 515) ;
+      if (ok && ! executionModeIsSyntaxAnalysisOnly ()) {
+        cGrammar_sara_5F_grammar grammar ;
+        grammar.nt_start_5F_symbol_ (scanner) ;
+        }
+      }else{
+        String message ;
+        message.appendString ("the '") ;
+        message.appendString (filePath) ;
+        message.appendString ("' file exists, but cannot be read") ;
+        const GGS_location errorLocation (inFilePath.readProperty_location ()) ;
+        inCompiler->semanticErrorAtLocation (errorLocation, message, GenericArray <FixItDescription> () COMMA_THERE) ;
+      }
+      macroDetachSharedObject (scanner) ;
+    }else{
+      String message ;
+      message.appendString ("the '") ;
+      message.appendString (filePath) ;
+      message.appendString ("' file does not exist") ;
+      const GGS_location errorLocation (inFilePath.readProperty_location ()) ;
+      inCompiler->semanticErrorAtLocation (errorLocation, message, GenericArray <FixItDescription> () COMMA_THERE) ;
+    }
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_sara_5F_grammar::_performSourceStringParsing_ (Compiler * inCompiler,
+                                GGS_string inSourceString,
+                                GGS_string inNameString
+                                COMMA_UNUSED_LOCATION_ARGS) {
+  if (inSourceString.isValid () && inNameString.isValid ()) {
+    const String sourceString = inSourceString.stringValue () ;
+    const String nameString = inNameString.stringValue () ;
+    Lexique_sara_5F_scanner * scanner = nullptr ;
+    macroMyNew (scanner, Lexique_sara_5F_scanner (inCompiler, sourceString, nameString COMMA_HERE)) ;
+    const bool ok = scanner->performTopDownParsing (gProductions_sara_grammar, gProductionNames_sara_grammar, gProductionIndexes_sara_grammar,
+                                                    gFirstProductionIndexes_sara_grammar, gDecision_sara_grammar, gDecisionIndexes_sara_grammar, 515) ;
+    if (ok && ! executionModeIsSyntaxAnalysisOnly ()) {
+      cGrammar_sara_5F_grammar grammar ;
+      grammar.nt_start_5F_symbol_ (scanner) ;
+    }
+    macroDetachSharedObject (scanner) ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                            'component' non terminal implementation                               
+//
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_sara_5F_grammar::nt_component_indexing (Lexique_sara_5F_scanner * inLexique) {
+  switch (inLexique->nextProductionIndex ()) {
+  case 1 :
+    rule_sara_5F_parser_component_i1_indexing(inLexique) ;
+    break ;
+  case 2 :
+    rule_sara_5F_parser_component_i2_indexing(inLexique) ;
+    break ;
+  case 3 :
+    rule_sara_5F_parser_component_i3_indexing(inLexique) ;
+    break ;
+  case 4 :
+    rule_sara_5F_parser_component_i4_indexing(inLexique) ;
+    break ;
+  case 5 :
+    rule_sara_5F_parser_component_i5_indexing(inLexique) ;
+    break ;
+  case 6 :
+    rule_sara_5F_parser_component_i6_indexing(inLexique) ;
+    break ;
+  case 7 :
+    rule_sara_5F_parser_component_i7_indexing(inLexique) ;
+    break ;
+  case 8 :
+    rule_sara_5F_parser_component_i8_indexing(inLexique) ;
+    break ;
+  case 9 :
+    rule_sara_5F_parser_component_i9_indexing(inLexique) ;
+    break ;
+  case 10 :
+    rule_sara_5F_parser_component_i10_indexing(inLexique) ;
+    break ;
+  case 11 :
+    rule_sara_5F_parser_component_i11_indexing(inLexique) ;
+    break ;
+  case 12 :
+    rule_sara_5F_parser_component_i12_indexing(inLexique) ;
+    break ;
+  default :
+    break ;
+  }
+}
+
+void cGrammar_sara_5F_grammar::nt_component_ (GGS_semanticContext & parameter_1,
+                                Lexique_sara_5F_scanner * inLexique) {
+  switch (inLexique->nextProductionIndex ()) {
+  case 1 :
+    rule_sara_5F_parser_component_i1_(parameter_1, inLexique) ;
+    break ;
+  case 2 :
+    rule_sara_5F_parser_component_i2_(parameter_1, inLexique) ;
+    break ;
+  case 3 :
+    rule_sara_5F_parser_component_i3_(parameter_1, inLexique) ;
+    break ;
+  case 4 :
+    rule_sara_5F_parser_component_i4_(parameter_1, inLexique) ;
+    break ;
+  case 5 :
+    rule_sara_5F_parser_component_i5_(parameter_1, inLexique) ;
+    break ;
+  case 6 :
+    rule_sara_5F_parser_component_i6_(parameter_1, inLexique) ;
+    break ;
+  case 7 :
+    rule_sara_5F_parser_component_i7_(parameter_1, inLexique) ;
+    break ;
+  case 8 :
+    rule_sara_5F_parser_component_i8_(parameter_1, inLexique) ;
+    break ;
+  case 9 :
+    rule_sara_5F_parser_component_i9_(parameter_1, inLexique) ;
+    break ;
+  case 10 :
+    rule_sara_5F_parser_component_i10_(parameter_1, inLexique) ;
+    break ;
+  case 11 :
+    rule_sara_5F_parser_component_i11_(parameter_1, inLexique) ;
+    break ;
+  case 12 :
+    rule_sara_5F_parser_component_i12_(parameter_1, inLexique) ;
+    break ;
+  default :
+    break ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                        'io_bool_expression' non terminal implementation                          
+//
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_sara_5F_grammar::nt_io_5F_bool_5F_expression_indexing (Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_io_5F_bool_5F_expression_i13_indexing(inLexique) ;
+}
+
+void cGrammar_sara_5F_grammar::nt_io_5F_bool_5F_expression_ (const GGS_semanticContext parameter_1,
+                                GGS_M_5F_variablesMap & parameter_2,
+                                GGS_AC_5F_boolExpression & parameter_3,
+                                Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_io_5F_bool_5F_expression_i13_(parameter_1, parameter_2, parameter_3, inLexique) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                        'io_and_expression' non terminal implementation                           
+//
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_sara_5F_grammar::nt_io_5F_and_5F_expression_indexing (Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_io_5F_and_5F_expression_i14_indexing(inLexique) ;
+}
+
+void cGrammar_sara_5F_grammar::nt_io_5F_and_5F_expression_ (const GGS_semanticContext parameter_1,
+                                GGS_M_5F_variablesMap & parameter_2,
+                                GGS_AC_5F_boolExpression & parameter_3,
+                                Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_io_5F_and_5F_expression_i14_(parameter_1, parameter_2, parameter_3, inLexique) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                            'io_primary' non terminal implementation                              
+//
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_sara_5F_grammar::nt_io_5F_primary_indexing (Lexique_sara_5F_scanner * inLexique) {
+  switch (inLexique->nextProductionIndex ()) {
+  case 1 :
+    rule_sara_5F_parser_io_5F_primary_i15_indexing(inLexique) ;
+    break ;
+  case 2 :
+    rule_sara_5F_parser_io_5F_primary_i16_indexing(inLexique) ;
+    break ;
+  case 3 :
+    rule_sara_5F_parser_io_5F_primary_i17_indexing(inLexique) ;
+    break ;
+  case 4 :
+    rule_sara_5F_parser_io_5F_primary_i18_indexing(inLexique) ;
+    break ;
+  case 5 :
+    rule_sara_5F_parser_io_5F_primary_i19_indexing(inLexique) ;
+    break ;
+  case 6 :
+    rule_sara_5F_parser_io_5F_primary_i20_indexing(inLexique) ;
+    break ;
+  default :
+    break ;
+  }
+}
+
+void cGrammar_sara_5F_grammar::nt_io_5F_primary_ (const GGS_semanticContext parameter_1,
+                                GGS_M_5F_variablesMap & parameter_2,
+                                GGS_AC_5F_boolExpression & parameter_3,
+                                Lexique_sara_5F_scanner * inLexique) {
+  switch (inLexique->nextProductionIndex ()) {
+  case 1 :
+    rule_sara_5F_parser_io_5F_primary_i15_(parameter_1, parameter_2, parameter_3, inLexique) ;
+    break ;
+  case 2 :
+    rule_sara_5F_parser_io_5F_primary_i16_(parameter_1, parameter_2, parameter_3, inLexique) ;
+    break ;
+  case 3 :
+    rule_sara_5F_parser_io_5F_primary_i17_(parameter_1, parameter_2, parameter_3, inLexique) ;
+    break ;
+  case 4 :
+    rule_sara_5F_parser_io_5F_primary_i18_(parameter_1, parameter_2, parameter_3, inLexique) ;
+    break ;
+  case 5 :
+    rule_sara_5F_parser_io_5F_primary_i19_(parameter_1, parameter_2, parameter_3, inLexique) ;
+    break ;
+  case 6 :
+    rule_sara_5F_parser_io_5F_primary_i20_(parameter_1, parameter_2, parameter_3, inLexique) ;
+    break ;
+  default :
+    break ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                      'definition_expression' non terminal implementation                         
+//
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_sara_5F_grammar::nt_definition_5F_expression_indexing (Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_definition_5F_expression_i21_indexing(inLexique) ;
+}
+
+void cGrammar_sara_5F_grammar::nt_definition_5F_expression_ (const GGS_semanticContext parameter_1,
+                                GGS_M_5F_variablesMap & parameter_2,
+                                GGS_AC_5F_machineDefinition & parameter_3,
+                                Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_definition_5F_expression_i21_(parameter_1, parameter_2, parameter_3, inLexique) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                    'definition_expression_term' non terminal implementation                      
+//
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_sara_5F_grammar::nt_definition_5F_expression_5F_term_indexing (Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_definition_5F_expression_5F_term_i22_indexing(inLexique) ;
+}
+
+void cGrammar_sara_5F_grammar::nt_definition_5F_expression_5F_term_ (const GGS_semanticContext parameter_1,
+                                GGS_M_5F_variablesMap & parameter_2,
+                                GGS_AC_5F_machineDefinition & parameter_3,
+                                Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_definition_5F_expression_5F_term_i22_(parameter_1, parameter_2, parameter_3, inLexique) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                     'modalcompadd_definition' non terminal implementation                        
+//
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_sara_5F_grammar::nt_modalcompadd_5F_definition_indexing (Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_modalcompadd_5F_definition_i23_indexing(inLexique) ;
+}
+
+void cGrammar_sara_5F_grammar::nt_modalcompadd_5F_definition_ (const GGS_semanticContext parameter_1,
+                                GGS_M_5F_variablesMap & parameter_2,
+                                GGS_M_5F_modesMap & parameter_3,
+                                GGS__5B_Mode_5D_ & parameter_4,
+                                Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_modalcompadd_5F_definition_i23_(parameter_1, parameter_2, parameter_3, parameter_4, inLexique) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                     'modalcompsub_definition' non terminal implementation                        
+//
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_sara_5F_grammar::nt_modalcompsub_5F_definition_indexing (Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_modalcompsub_5F_definition_i24_indexing(inLexique) ;
+}
+
+void cGrammar_sara_5F_grammar::nt_modalcompsub_5F_definition_ (const GGS_semanticContext parameter_1,
+                                GGS_M_5F_variablesMap & parameter_2,
+                                GGS_M_5F_modesMap & parameter_3,
+                                GGS__5B_Mode_5D_ & parameter_4,
+                                Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_modalcompsub_5F_definition_i24_(parameter_1, parameter_2, parameter_3, parameter_4, inLexique) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                   'definition_expression_factor' non terminal implementation                     
+//
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_sara_5F_grammar::nt_definition_5F_expression_5F_factor_indexing (Lexique_sara_5F_scanner * inLexique) {
+  switch (inLexique->nextProductionIndex ()) {
+  case 1 :
+    rule_sara_5F_parser_definition_5F_expression_5F_factor_i25_indexing(inLexique) ;
+    break ;
+  case 2 :
+    rule_sara_5F_parser_definition_5F_expression_5F_factor_i26_indexing(inLexique) ;
+    break ;
+  default :
+    break ;
+  }
+}
+
+void cGrammar_sara_5F_grammar::nt_definition_5F_expression_5F_factor_ (const GGS_semanticContext parameter_1,
+                                GGS_M_5F_variablesMap & parameter_2,
+                                GGS_AC_5F_machineDefinition & parameter_3,
+                                Lexique_sara_5F_scanner * inLexique) {
+  switch (inLexique->nextProductionIndex ()) {
+  case 1 :
+    rule_sara_5F_parser_definition_5F_expression_5F_factor_i25_(parameter_1, parameter_2, parameter_3, inLexique) ;
+    break ;
+  case 2 :
+    rule_sara_5F_parser_definition_5F_expression_5F_factor_i26_(parameter_1, parameter_2, parameter_3, inLexique) ;
+    break ;
+  default :
+    break ;
+  }
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                        'explicit_automaton' non terminal implementation                          
+//
+//--------------------------------------------------------------------------------------------------
+
+void cGrammar_sara_5F_grammar::nt_explicit_5F_automaton_indexing (Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_explicit_5F_automaton_i27_indexing(inLexique) ;
+}
+
+void cGrammar_sara_5F_grammar::nt_explicit_5F_automaton_ (const GGS_semanticContext parameter_1,
+                                GGS_M_5F_variablesMap & parameter_2,
+                                GGS_AC_5F_machineDefinition & parameter_3,
+                                Lexique_sara_5F_scanner * inLexique) {
+  rule_sara_5F_parser_explicit_5F_automaton_i27_(parameter_1, parameter_2, parameter_3, inLexique) ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_0' added non terminal implementation                     
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_0 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_1' added non terminal implementation                     
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_1 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_2' added non terminal implementation                     
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_2 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_3' added non terminal implementation                     
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_3 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_4' added non terminal implementation                     
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_4 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_5' added non terminal implementation                     
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_5 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_6' added non terminal implementation                     
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_6 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_7' added non terminal implementation                     
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_7 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_8' added non terminal implementation                     
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_8 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_9' added non terminal implementation                     
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_9 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_10' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_10 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_11' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_11 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_12' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_12 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_13' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_13 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_14' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_14 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_15' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_15 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_16' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_16 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_17' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_17 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_18' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_18 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_19' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_19 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_20' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_20 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_21' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_21 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_22' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_22 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_23' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_23 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_24' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_24 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_25' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_25 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_26' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_26 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_27' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_27 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_28' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_28 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_29' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_29 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_30' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_30 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_31' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_31 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_32' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_32 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_33' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_33 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_34' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_34 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_35' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_35 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_36' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_36 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_37' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_37 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_38' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_38 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_39' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_39 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_40' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_40 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_41' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_41 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_42' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_42 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_43' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_43 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+//
+//                  'select_sara_5F_parser_44' added non terminal implementation                    
+//
+//--------------------------------------------------------------------------------------------------
+
+int32_t cGrammar_sara_5F_grammar::select_sara_5F_parser_44 (Lexique_sara_5F_scanner * inLexique) {
+  return inLexique->nextProductionIndex () ;
+}
+
+//--------------------------------------------------------------------------------------------------
+
 

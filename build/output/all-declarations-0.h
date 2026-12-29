@@ -30,9 +30,9 @@ class DownEnumerator_M_5F_variablesMap final {
 
   public: class GGS_u_33__32_ current_mIndex (LOCATION_ARGS) const ;
 
-  public: class GGS_M_5F_variablesMap_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_variablesMap_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_M_5F_variablesMap (const DownEnumerator_M_5F_variablesMap &) = delete ;
@@ -54,9 +54,9 @@ class UpEnumerator_M_5F_variablesMap final {
 
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
   public: class GGS_u_33__32_ current_mIndex (LOCATION_ARGS) const ;
-  public: class GGS_M_5F_variablesMap_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_variablesMap_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_M_5F_variablesMap (const UpEnumerator_M_5F_variablesMap &) = delete ;
@@ -65,16 +65,16 @@ class UpEnumerator_M_5F_variablesMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_variablesMap final : public AC_GALGAS_root {
+class GGS_M_5F_variablesMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_variablesMap_2E_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_variablesMap_2D_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_M_5F_variablesMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_M_5F_variablesMap (void) ;
+//--- Destructor
+  public: ~ GGS_M_5F_variablesMap (void) ;
 
 //--- Handle copy
   public: GGS_M_5F_variablesMap (const GGS_M_5F_variablesMap & inSource) ;
@@ -84,32 +84,28 @@ class GGS_M_5F_variablesMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
-
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_M_5F_variablesMap_2E_element & inElement,
+  protected: void performInsert (const class GGS_M_5F_variablesMap_2D_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2E_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2D_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2E_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_variablesMap_2D_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -118,11 +114,10 @@ class GGS_M_5F_variablesMap final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_variablesMap init (Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_M_5F_variablesMap class_func_mapWithMapToOverride (const class GGS_M_5F_variablesMap & inOperand0
-                                                                              COMMA_LOCATION_ARGS) ;
+  public: static GGS_M_5F_variablesMap init (LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -151,42 +146,24 @@ class GGS_M_5F_variablesMap final : public AC_GALGAS_root {
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
-                                               const class GGS_u_33__32_ & constinOperand1
-                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
+  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
   public: class GGS_stringset getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_mIndexForKey (const class GGS_string & constinOperand0,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_M_5F_variablesMap getter_overriddenMap (Compiler * inCompiler
-                                                            COMMA_LOCATION_ARGS) const ;
-
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_variablesMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+  public: class GGS_M_5F_variablesMap_2D_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_M_5F_variablesMap ;
   friend class DownEnumerator_M_5F_variablesMap ;
@@ -194,14 +171,10 @@ class GGS_M_5F_variablesMap final : public AC_GALGAS_root {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_variablesMap ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @M_variablesMap.element struct
+// Phase 1: @M_variablesMap-element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_variablesMap_2E_element final : public AC_GALGAS_root {
+class GGS_M_5F_variablesMap_2D_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -214,11 +187,11 @@ class GGS_M_5F_variablesMap_2E_element final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_variablesMap_2E_element (void) ;
+  public: GGS_M_5F_variablesMap_2D_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -233,25 +206,26 @@ class GGS_M_5F_variablesMap_2E_element final : public AC_GALGAS_root {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_variablesMap_2E_element (const GGS_lstring & in_lkey,
+  public: GGS_M_5F_variablesMap_2D_element (const GGS_lstring & in_lkey,
                                             const GGS_u_33__32_ & in_mIndex) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_M_5F_variablesMap_2E_element (const GGS_M_5F_variablesMap_2E_element & inSource) ;
+  public: GGS_M_5F_variablesMap_2D_element (const GGS_M_5F_variablesMap_2D_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_M_5F_variablesMap_2E_element & operator = (const GGS_M_5F_variablesMap_2E_element & inSource) ;
+  public: GGS_M_5F_variablesMap_2D_element & operator = (const GGS_M_5F_variablesMap_2D_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_variablesMap_2E_element init_21__21_ (const class GGS_lstring & inOperand0,
+  public: static GGS_M_5F_variablesMap_2D_element init_21__21_ (const class GGS_lstring & inOperand0,
                                                                 const class GGS_u_33__32_ & inOperand1,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -265,38 +239,30 @@ class GGS_M_5F_variablesMap_2E_element final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_variablesMap_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: M_variablesMap.element? optional
+// Phase 1: M_variablesMap-element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_variablesMap_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_M_5F_variablesMap_2D_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_M_5F_variablesMap_2E_element mValue ;
+  private: GGS_M_5F_variablesMap_2D_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_variablesMap_2E_element_3F_ (void) ;
+  public: GGS_M_5F_variablesMap_2D_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_M_5F_variablesMap_2E_element_3F_ (const GGS_M_5F_variablesMap_2E_element & inSource) ;
+  public: GGS_M_5F_variablesMap_2D_element_3F_ (const GGS_M_5F_variablesMap_2D_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_M_5F_variablesMap_2E_element_3F_ init_nil (void) ;
+  public: static GGS_M_5F_variablesMap_2D_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_M_5F_variablesMap_2E_element unwrappedValue (void) const {
+  public: inline GGS_M_5F_variablesMap_2D_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -311,16 +277,16 @@ class GGS_M_5F_variablesMap_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -334,15 +300,7 @@ class GGS_M_5F_variablesMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_variablesMap_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @M_5F_stateMap map
@@ -366,9 +324,9 @@ class DownEnumerator_M_5F_stateMap final {
 
   public: class GGS_u_33__32_ current_mIndex (LOCATION_ARGS) const ;
 
-  public: class GGS_M_5F_stateMap_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_stateMap_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_M_5F_stateMap (const DownEnumerator_M_5F_stateMap &) = delete ;
@@ -390,9 +348,9 @@ class UpEnumerator_M_5F_stateMap final {
 
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
   public: class GGS_u_33__32_ current_mIndex (LOCATION_ARGS) const ;
-  public: class GGS_M_5F_stateMap_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_stateMap_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_M_5F_stateMap (const UpEnumerator_M_5F_stateMap &) = delete ;
@@ -401,16 +359,16 @@ class UpEnumerator_M_5F_stateMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_stateMap final : public AC_GALGAS_root {
+class GGS_M_5F_stateMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_stateMap_2E_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_stateMap_2D_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_M_5F_stateMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_M_5F_stateMap (void) ;
+//--- Destructor
+  public: ~ GGS_M_5F_stateMap (void) ;
 
 //--- Handle copy
   public: GGS_M_5F_stateMap (const GGS_M_5F_stateMap & inSource) ;
@@ -420,32 +378,28 @@ class GGS_M_5F_stateMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
-
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_M_5F_stateMap_2E_element & inElement,
+  protected: void performInsert (const class GGS_M_5F_stateMap_2D_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2E_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2D_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2E_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_stateMap_2D_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -454,11 +408,10 @@ class GGS_M_5F_stateMap final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_stateMap init (Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_M_5F_stateMap class_func_mapWithMapToOverride (const class GGS_M_5F_stateMap & inOperand0
-                                                                          COMMA_LOCATION_ARGS) ;
+  public: static GGS_M_5F_stateMap init (LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -492,42 +445,24 @@ class GGS_M_5F_stateMap final : public AC_GALGAS_root {
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
-                                               const class GGS_u_33__32_ & constinOperand1
-                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
+  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
   public: class GGS_stringset getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_mIndexForKey (const class GGS_string & constinOperand0,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_M_5F_stateMap getter_overriddenMap (Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) const ;
-
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_stateMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+  public: class GGS_M_5F_stateMap_2D_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_M_5F_stateMap ;
   friend class DownEnumerator_M_5F_stateMap ;
@@ -535,14 +470,10 @@ class GGS_M_5F_stateMap final : public AC_GALGAS_root {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_stateMap ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @M_stateMap.element struct
+// Phase 1: @M_stateMap-element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_stateMap_2E_element final : public AC_GALGAS_root {
+class GGS_M_5F_stateMap_2D_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -555,11 +486,11 @@ class GGS_M_5F_stateMap_2E_element final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_stateMap_2E_element (void) ;
+  public: GGS_M_5F_stateMap_2D_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -574,25 +505,26 @@ class GGS_M_5F_stateMap_2E_element final : public AC_GALGAS_root {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_stateMap_2E_element (const GGS_lstring & in_lkey,
+  public: GGS_M_5F_stateMap_2D_element (const GGS_lstring & in_lkey,
                                         const GGS_u_33__32_ & in_mIndex) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_M_5F_stateMap_2E_element (const GGS_M_5F_stateMap_2E_element & inSource) ;
+  public: GGS_M_5F_stateMap_2D_element (const GGS_M_5F_stateMap_2D_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_M_5F_stateMap_2E_element & operator = (const GGS_M_5F_stateMap_2E_element & inSource) ;
+  public: GGS_M_5F_stateMap_2D_element & operator = (const GGS_M_5F_stateMap_2D_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_stateMap_2E_element init_21__21_ (const class GGS_lstring & inOperand0,
+  public: static GGS_M_5F_stateMap_2D_element init_21__21_ (const class GGS_lstring & inOperand0,
                                                             const class GGS_u_33__32_ & inOperand1,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -606,38 +538,30 @@ class GGS_M_5F_stateMap_2E_element final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_stateMap_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: M_stateMap.element? optional
+// Phase 1: M_stateMap-element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_stateMap_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_M_5F_stateMap_2D_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_M_5F_stateMap_2E_element mValue ;
+  private: GGS_M_5F_stateMap_2D_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_stateMap_2E_element_3F_ (void) ;
+  public: GGS_M_5F_stateMap_2D_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_M_5F_stateMap_2E_element_3F_ (const GGS_M_5F_stateMap_2E_element & inSource) ;
+  public: GGS_M_5F_stateMap_2D_element_3F_ (const GGS_M_5F_stateMap_2D_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_M_5F_stateMap_2E_element_3F_ init_nil (void) ;
+  public: static GGS_M_5F_stateMap_2D_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_M_5F_stateMap_2E_element unwrappedValue (void) const {
+  public: inline GGS_M_5F_stateMap_2D_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -652,16 +576,16 @@ class GGS_M_5F_stateMap_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -675,21 +599,13 @@ class GGS_M_5F_stateMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_stateMap_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @L_translationVectorElement struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_L_5F_translationVectorElement final : public AC_GALGAS_root {
+class GGS_L_5F_translationVectorElement final {
 //--------------------------------- Properties
   public: GGS_u_33__32_ mProperty_mTargetSlot ;
   public: inline GGS_u_33__32_ readProperty_mTargetSlot (void) const {
@@ -697,8 +613,8 @@ class GGS_L_5F_translationVectorElement final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_L_5F_translationVectorElement (void) ;
@@ -726,9 +642,10 @@ class GGS_L_5F_translationVectorElement final : public AC_GALGAS_root {
   public: static GGS_L_5F_translationVectorElement init_21_ (const class GGS_u_33__32_ & inOperand0,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -742,15 +659,7 @@ class GGS_L_5F_translationVectorElement final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_L_5F_translationVectorElement ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @AC_5F_boolExpression reference class
@@ -771,6 +680,7 @@ class GGS_AC_5F_boolExpression : public AC_GALGAS_reference_class {
 //--------------------------------- Initializers
   public: static GGS_AC_5F_boolExpression init (Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_AC_5F_boolExpression & inOperand) const ;
 
@@ -786,15 +696,7 @@ class GGS_AC_5F_boolExpression : public AC_GALGAS_reference_class {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AC_5F_boolExpression ;
 
 #include "separateHeaderFor_AC_5F_boolExpression.h"
 
@@ -819,7 +721,6 @@ class DownEnumerator__5B_L_5F_translationVectorElement_5D_ final {
 
 //--- Current element access
   public: class GGS_L_5F_translationVectorElement current (LOCATION_ARGS) const ;
-  public: class GGS_L_5F_translationVectorElement current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_L_5F_translationVectorElement> mSharedArray ;
@@ -848,7 +749,6 @@ class UpEnumerator__5B_L_5F_translationVectorElement_5D_ final {
 
 //--- Current element access
   public: class GGS_L_5F_translationVectorElement current (LOCATION_ARGS) const ;
-  public: class GGS_L_5F_translationVectorElement current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_L_5F_translationVectorElement> mSharedArray ;
@@ -857,7 +757,7 @@ class UpEnumerator__5B_L_5F_translationVectorElement_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_L_5F_translationVectorElement_5D_ final : public AC_GALGAS_root {
+class GGS__5B_L_5F_translationVectorElement_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_L_5F_translationVectorElement> mSharedArray ;
   private: bool mIsValid ;
@@ -869,23 +769,24 @@ class GGS__5B_L_5F_translationVectorElement_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_L_5F_translationVectorElement_5D_ (const GGS__5B_L_5F_translationVectorElement_5D_ & inSource) ;
   public: GGS__5B_L_5F_translationVectorElement_5D_ & operator = (const GGS__5B_L_5F_translationVectorElement_5D_ & inSource) ;
 
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_L_5F_translationVectorElement_5D_ ;
+ friend class DownEnumerator__5B_L_5F_translationVectorElement_5D_ ;
+
 //--------------------------------- Direct access
   public: void removeAll (void) ;
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_L_5F_translationVectorElement_5D_ init (Compiler * inCompiler
-                                                                 COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_L_5F_translationVectorElement_5D_ init (LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_L_5F_translationVectorElement_5D_ inOperand,
                                     Compiler * inCompiler
@@ -898,6 +799,9 @@ class GGS__5B_L_5F_translationVectorElement_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_L_5F_translationVectorElement_5D_ add_operation (const GGS__5B_L_5F_translationVectorElement_5D_ & inOperand,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -967,18 +871,7 @@ class GGS__5B_L_5F_translationVectorElement_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_L_5F_translationVectorElement_5D_ ;
-  friend class DownEnumerator__5B_L_5F_translationVectorElement_5D_ ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_L_5F_translationVectorElement_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @C_5F_importBoolMachine reference class
@@ -1011,6 +904,7 @@ class GGS_C_5F_importBoolMachine : public GGS_AC_5F_boolExpression {
                                                               const class GGS__5B_L_5F_translationVectorElement_5D_ & inOperand2,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_importBoolMachine & inOperand) const ;
 
@@ -1026,15 +920,7 @@ class GGS_C_5F_importBoolMachine : public GGS_AC_5F_boolExpression {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_importBoolMachine ;
 
 #include "separateHeaderFor_C_5F_importBoolMachine.h"
 
@@ -1065,6 +951,7 @@ class GGS_C_5F_andExpression : public GGS_AC_5F_boolExpression {
                                                       const class GGS_AC_5F_boolExpression & inOperand1,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_andExpression & inOperand) const ;
 
@@ -1080,15 +967,7 @@ class GGS_C_5F_andExpression : public GGS_AC_5F_boolExpression {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_andExpression ;
 
 #include "separateHeaderFor_C_5F_andExpression.h"
 
@@ -1119,6 +998,7 @@ class GGS_C_5F_orExpression : public GGS_AC_5F_boolExpression {
                                                      const class GGS_AC_5F_boolExpression & inOperand1,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_orExpression & inOperand) const ;
 
@@ -1134,15 +1014,7 @@ class GGS_C_5F_orExpression : public GGS_AC_5F_boolExpression {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_orExpression ;
 
 #include "separateHeaderFor_C_5F_orExpression.h"
 
@@ -1173,6 +1045,7 @@ class GGS_C_5F_xorExpression : public GGS_AC_5F_boolExpression {
                                                       const class GGS_AC_5F_boolExpression & inOperand1,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_xorExpression & inOperand) const ;
 
@@ -1188,15 +1061,7 @@ class GGS_C_5F_xorExpression : public GGS_AC_5F_boolExpression {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_xorExpression ;
 
 #include "separateHeaderFor_C_5F_xorExpression.h"
 
@@ -1227,6 +1092,7 @@ class GGS_C_5F_impliesExpression : public GGS_AC_5F_boolExpression {
                                                           const class GGS_AC_5F_boolExpression & inOperand1,
                                                           Compiler * inCompiler
                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_impliesExpression & inOperand) const ;
 
@@ -1242,15 +1108,7 @@ class GGS_C_5F_impliesExpression : public GGS_AC_5F_boolExpression {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_impliesExpression ;
 
 #include "separateHeaderFor_C_5F_impliesExpression.h"
 
@@ -1281,6 +1139,7 @@ class GGS_C_5F_equalExpression : public GGS_AC_5F_boolExpression {
                                                         const class GGS_AC_5F_boolExpression & inOperand1,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_equalExpression & inOperand) const ;
 
@@ -1296,15 +1155,7 @@ class GGS_C_5F_equalExpression : public GGS_AC_5F_boolExpression {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_equalExpression ;
 
 #include "separateHeaderFor_C_5F_equalExpression.h"
 
@@ -1331,6 +1182,7 @@ class GGS_C_5F_notExpression : public GGS_AC_5F_boolExpression {
   public: static GGS_C_5F_notExpression init_21_ (const class GGS_AC_5F_boolExpression & inOperand0,
                                                   Compiler * inCompiler
                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_notExpression & inOperand) const ;
 
@@ -1346,15 +1198,7 @@ class GGS_C_5F_notExpression : public GGS_AC_5F_boolExpression {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_notExpression ;
 
 #include "separateHeaderFor_C_5F_notExpression.h"
 
@@ -1381,6 +1225,7 @@ class GGS_C_5F_VariableExpression : public GGS_AC_5F_boolExpression {
   public: static GGS_C_5F_VariableExpression init_21_ (const class GGS_u_33__32_ & inOperand0,
                                                        Compiler * inCompiler
                                                        COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_VariableExpression & inOperand) const ;
 
@@ -1396,15 +1241,7 @@ class GGS_C_5F_VariableExpression : public GGS_AC_5F_boolExpression {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_VariableExpression ;
 
 #include "separateHeaderFor_C_5F_VariableExpression.h"
 
@@ -1427,6 +1264,7 @@ class GGS_C_5F_trueExpression : public GGS_AC_5F_boolExpression {
 //--------------------------------- Initializers
   public: static GGS_C_5F_trueExpression init (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_trueExpression & inOperand) const ;
 
@@ -1442,15 +1280,7 @@ class GGS_C_5F_trueExpression : public GGS_AC_5F_boolExpression {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_trueExpression ;
 
 #include "separateHeaderFor_C_5F_trueExpression.h"
 
@@ -1473,6 +1303,7 @@ class GGS_C_5F_falseExpression : public GGS_AC_5F_boolExpression {
 //--------------------------------- Initializers
   public: static GGS_C_5F_falseExpression init (Compiler * inCompiler
                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_falseExpression & inOperand) const ;
 
@@ -1488,15 +1319,7 @@ class GGS_C_5F_falseExpression : public GGS_AC_5F_boolExpression {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_falseExpression ;
 
 #include "separateHeaderFor_C_5F_falseExpression.h"
 
@@ -1504,7 +1327,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_falseExpression ;
 // Phase 1: @L_transitionDefinitionElement struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_L_5F_transitionDefinitionElement final : public AC_GALGAS_root {
+class GGS_L_5F_transitionDefinitionElement final {
 //--------------------------------- Properties
   public: GGS_AC_5F_boolExpression mProperty_mActionExpression ;
   public: inline GGS_AC_5F_boolExpression readProperty_mActionExpression (void) const {
@@ -1522,8 +1345,8 @@ class GGS_L_5F_transitionDefinitionElement final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_L_5F_transitionDefinitionElement (void) ;
@@ -1563,9 +1386,10 @@ class GGS_L_5F_transitionDefinitionElement final : public AC_GALGAS_root {
                                                                         const class GGS_u_33__32_ & inOperand2,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -1579,15 +1403,7 @@ class GGS_L_5F_transitionDefinitionElement final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_L_5F_transitionDefinitionElement ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [L_transitionDefinitionElement] array
@@ -1610,7 +1426,6 @@ class DownEnumerator__5B_L_5F_transitionDefinitionElement_5D_ final {
 
 //--- Current element access
   public: class GGS_L_5F_transitionDefinitionElement current (LOCATION_ARGS) const ;
-  public: class GGS_L_5F_transitionDefinitionElement current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_L_5F_transitionDefinitionElement> mSharedArray ;
@@ -1639,7 +1454,6 @@ class UpEnumerator__5B_L_5F_transitionDefinitionElement_5D_ final {
 
 //--- Current element access
   public: class GGS_L_5F_transitionDefinitionElement current (LOCATION_ARGS) const ;
-  public: class GGS_L_5F_transitionDefinitionElement current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_L_5F_transitionDefinitionElement> mSharedArray ;
@@ -1648,7 +1462,7 @@ class UpEnumerator__5B_L_5F_transitionDefinitionElement_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_L_5F_transitionDefinitionElement_5D_ final : public AC_GALGAS_root {
+class GGS__5B_L_5F_transitionDefinitionElement_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_L_5F_transitionDefinitionElement> mSharedArray ;
   private: bool mIsValid ;
@@ -1660,23 +1474,24 @@ class GGS__5B_L_5F_transitionDefinitionElement_5D_ final : public AC_GALGAS_root
   public: GGS__5B_L_5F_transitionDefinitionElement_5D_ (const GGS__5B_L_5F_transitionDefinitionElement_5D_ & inSource) ;
   public: GGS__5B_L_5F_transitionDefinitionElement_5D_ & operator = (const GGS__5B_L_5F_transitionDefinitionElement_5D_ & inSource) ;
 
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_L_5F_transitionDefinitionElement_5D_ ;
+ friend class DownEnumerator__5B_L_5F_transitionDefinitionElement_5D_ ;
+
 //--------------------------------- Direct access
   public: void removeAll (void) ;
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_L_5F_transitionDefinitionElement_5D_ init (Compiler * inCompiler
-                                                                    COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_L_5F_transitionDefinitionElement_5D_ init (LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_L_5F_transitionDefinitionElement_5D_ inOperand,
                                     Compiler * inCompiler
@@ -1689,6 +1504,9 @@ class GGS__5B_L_5F_transitionDefinitionElement_5D_ final : public AC_GALGAS_root
   public: GGS__5B_L_5F_transitionDefinitionElement_5D_ add_operation (const GGS__5B_L_5F_transitionDefinitionElement_5D_ & inOperand,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -1758,24 +1576,13 @@ class GGS__5B_L_5F_transitionDefinitionElement_5D_ final : public AC_GALGAS_root
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_L_5F_transitionDefinitionElement_5D_ ;
-  friend class DownEnumerator__5B_L_5F_transitionDefinitionElement_5D_ ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_L_5F_transitionDefinitionElement_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @L_stateDefinitionElement struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_L_5F_stateDefinitionElement final : public AC_GALGAS_root {
+class GGS_L_5F_stateDefinitionElement final {
 //--------------------------------- Properties
   public: GGS_u_33__32_ mProperty_mStateIndex ;
   public: inline GGS_u_33__32_ readProperty_mStateIndex (void) const {
@@ -1798,8 +1605,8 @@ class GGS_L_5F_stateDefinitionElement final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_L_5F_stateDefinitionElement (void) ;
@@ -1845,9 +1652,10 @@ class GGS_L_5F_stateDefinitionElement final : public AC_GALGAS_root {
                                                                        const class GGS__5B_L_5F_transitionDefinitionElement_5D_ & inOperand3,
                                                                        Compiler * inCompiler
                                                                        COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -1861,21 +1669,13 @@ class GGS_L_5F_stateDefinitionElement final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_L_5F_stateDefinitionElement ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @L_statesDefinition struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_L_5F_statesDefinition final : public AC_GALGAS_root {
+class GGS_L_5F_statesDefinition final {
 //--------------------------------- Properties
   public: GGS_u_33__32_ mProperty_mStateIndex ;
   public: inline GGS_u_33__32_ readProperty_mStateIndex (void) const {
@@ -1888,8 +1688,8 @@ class GGS_L_5F_statesDefinition final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_L_5F_statesDefinition (void) ;
@@ -1923,9 +1723,10 @@ class GGS_L_5F_statesDefinition final : public AC_GALGAS_root {
                                                          const class GGS_location & inOperand1,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -1939,15 +1740,7 @@ class GGS_L_5F_statesDefinition final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_L_5F_statesDefinition ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @AC_5F_machineDefinition reference class
@@ -1968,6 +1761,7 @@ class GGS_AC_5F_machineDefinition : public AC_GALGAS_reference_class {
 //--------------------------------- Initializers
   public: static GGS_AC_5F_machineDefinition init (Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_AC_5F_machineDefinition & inOperand) const ;
 
@@ -1983,15 +1777,7 @@ class GGS_AC_5F_machineDefinition : public AC_GALGAS_reference_class {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AC_5F_machineDefinition ;
 
 #include "separateHeaderFor_AC_5F_machineDefinition.h"
 
@@ -2019,9 +1805,9 @@ class DownEnumerator_M_5F_modesMap final {
 
   public: class GGS_AC_5F_machineDefinition current_mModeDefinition (LOCATION_ARGS) const ;
 
-  public: class GGS_M_5F_modesMap_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_modesMap_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_M_5F_modesMap (const DownEnumerator_M_5F_modesMap &) = delete ;
@@ -2044,9 +1830,9 @@ class UpEnumerator_M_5F_modesMap final {
   public: class GGS_lstring current_lkey (LOCATION_ARGS) const ;
   public: class GGS_u_33__32_ current_mIndex (LOCATION_ARGS) const ;
   public: class GGS_AC_5F_machineDefinition current_mModeDefinition (LOCATION_ARGS) const ;
-  public: class GGS_M_5F_modesMap_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_modesMap_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_M_5F_modesMap (const UpEnumerator_M_5F_modesMap &) = delete ;
@@ -2055,16 +1841,16 @@ class UpEnumerator_M_5F_modesMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_modesMap final : public AC_GALGAS_root {
+class GGS_M_5F_modesMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_modesMap_2E_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_modesMap_2D_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_M_5F_modesMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_M_5F_modesMap (void) ;
+//--- Destructor
+  public: ~ GGS_M_5F_modesMap (void) ;
 
 //--- Handle copy
   public: GGS_M_5F_modesMap (const GGS_M_5F_modesMap & inSource) ;
@@ -2074,32 +1860,28 @@ class GGS_M_5F_modesMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
-
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_M_5F_modesMap_2E_element & inElement,
+  protected: void performInsert (const class GGS_M_5F_modesMap_2D_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2E_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2D_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2E_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_modesMap_2D_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -2108,11 +1890,10 @@ class GGS_M_5F_modesMap final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_modesMap init (Compiler * inCompiler
-                                         COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_M_5F_modesMap class_func_mapWithMapToOverride (const class GGS_M_5F_modesMap & inOperand0
-                                                                          COMMA_LOCATION_ARGS) ;
+  public: static GGS_M_5F_modesMap init (LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -2148,46 +1929,24 @@ class GGS_M_5F_modesMap final : public AC_GALGAS_root {
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
-                                               const class GGS_u_33__32_ & constinOperand1
-                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
+  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
   public: class GGS_stringset getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_mIndexForKey (const class GGS_string & constinOperand0,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_AC_5F_machineDefinition getter_mModeDefinitionForKey (const class GGS_string & constinOperand0,
-                                                                          Compiler * inCompiler
-                                                                          COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_M_5F_modesMap getter_overriddenMap (Compiler * inCompiler
-                                                        COMMA_LOCATION_ARGS) const ;
-
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_modesMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+  public: class GGS_M_5F_modesMap_2D_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
                                                                      Compiler * inCompiler
                                                                      COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_M_5F_modesMap ;
   friend class DownEnumerator_M_5F_modesMap ;
@@ -2195,14 +1954,10 @@ class GGS_M_5F_modesMap final : public AC_GALGAS_root {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_modesMap ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @M_modesMap.element struct
+// Phase 1: @M_modesMap-element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_modesMap_2E_element final : public AC_GALGAS_root {
+class GGS_M_5F_modesMap_2D_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -2220,11 +1975,11 @@ class GGS_M_5F_modesMap_2E_element final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_modesMap_2E_element (void) ;
+  public: GGS_M_5F_modesMap_2D_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -2243,27 +1998,28 @@ class GGS_M_5F_modesMap_2E_element final : public AC_GALGAS_root {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_modesMap_2E_element (const GGS_lstring & in_lkey,
+  public: GGS_M_5F_modesMap_2D_element (const GGS_lstring & in_lkey,
                                         const GGS_u_33__32_ & in_mIndex,
                                         const GGS_AC_5F_machineDefinition & in_mModeDefinition) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_M_5F_modesMap_2E_element (const GGS_M_5F_modesMap_2E_element & inSource) ;
+  public: GGS_M_5F_modesMap_2D_element (const GGS_M_5F_modesMap_2D_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_M_5F_modesMap_2E_element & operator = (const GGS_M_5F_modesMap_2E_element & inSource) ;
+  public: GGS_M_5F_modesMap_2D_element & operator = (const GGS_M_5F_modesMap_2D_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_modesMap_2E_element init_21__21__21_ (const class GGS_lstring & inOperand0,
+  public: static GGS_M_5F_modesMap_2D_element init_21__21__21_ (const class GGS_lstring & inOperand0,
                                                                 const class GGS_u_33__32_ & inOperand1,
                                                                 const class GGS_AC_5F_machineDefinition & inOperand2,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -2277,38 +2033,30 @@ class GGS_M_5F_modesMap_2E_element final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_modesMap_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: M_modesMap.element? optional
+// Phase 1: M_modesMap-element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_modesMap_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_M_5F_modesMap_2D_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_M_5F_modesMap_2E_element mValue ;
+  private: GGS_M_5F_modesMap_2D_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_modesMap_2E_element_3F_ (void) ;
+  public: GGS_M_5F_modesMap_2D_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_M_5F_modesMap_2E_element_3F_ (const GGS_M_5F_modesMap_2E_element & inSource) ;
+  public: GGS_M_5F_modesMap_2D_element_3F_ (const GGS_M_5F_modesMap_2D_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_M_5F_modesMap_2E_element_3F_ init_nil (void) ;
+  public: static GGS_M_5F_modesMap_2D_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_M_5F_modesMap_2E_element unwrappedValue (void) const {
+  public: inline GGS_M_5F_modesMap_2D_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -2323,16 +2071,16 @@ class GGS_M_5F_modesMap_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -2346,21 +2094,13 @@ class GGS_M_5F_modesMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_modesMap_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @Mode struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_Mode final : public AC_GALGAS_root {
+class GGS_Mode final {
 //--------------------------------- Properties
   public: GGS_u_33__32_ mProperty_mSourceMode ;
   public: inline GGS_u_33__32_ readProperty_mSourceMode (void) const {
@@ -2373,8 +2113,8 @@ class GGS_Mode final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_Mode (void) ;
@@ -2408,9 +2148,10 @@ class GGS_Mode final : public AC_GALGAS_root {
                                         const class GGS_u_33__32_ & inOperand1,
                                         Compiler * inCompiler
                                         COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -2424,15 +2165,7 @@ class GGS_Mode final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_Mode ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [Mode] array
@@ -2455,7 +2188,6 @@ class DownEnumerator__5B_Mode_5D_ final {
 
 //--- Current element access
   public: class GGS_Mode current (LOCATION_ARGS) const ;
-  public: class GGS_Mode current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_Mode> mSharedArray ;
@@ -2484,7 +2216,6 @@ class UpEnumerator__5B_Mode_5D_ final {
 
 //--- Current element access
   public: class GGS_Mode current (LOCATION_ARGS) const ;
-  public: class GGS_Mode current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_Mode> mSharedArray ;
@@ -2493,7 +2224,7 @@ class UpEnumerator__5B_Mode_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_Mode_5D_ final : public AC_GALGAS_root {
+class GGS__5B_Mode_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_Mode> mSharedArray ;
   private: bool mIsValid ;
@@ -2505,23 +2236,24 @@ class GGS__5B_Mode_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_Mode_5D_ (const GGS__5B_Mode_5D_ & inSource) ;
   public: GGS__5B_Mode_5D_ & operator = (const GGS__5B_Mode_5D_ & inSource) ;
 
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_Mode_5D_ ;
+ friend class DownEnumerator__5B_Mode_5D_ ;
+
 //--------------------------------- Direct access
   public: void removeAll (void) ;
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_Mode_5D_ init (Compiler * inCompiler
-                                        COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_Mode_5D_ init (LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_Mode_5D_ inOperand,
                                     Compiler * inCompiler
@@ -2534,6 +2266,9 @@ class GGS__5B_Mode_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_Mode_5D_ add_operation (const GGS__5B_Mode_5D_ & inOperand,
                                           Compiler * inCompiler
                                           COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -2603,18 +2338,7 @@ class GGS__5B_Mode_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_Mode_5D_ ;
-  friend class DownEnumerator__5B_Mode_5D_ ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_Mode_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @C_5F_substractiveModalCompositionComponent reference class
@@ -2643,6 +2367,7 @@ class GGS_C_5F_substractiveModalCompositionComponent : public GGS_AC_5F_machineD
                                                                               const class GGS__5B_Mode_5D_ & inOperand1,
                                                                               Compiler * inCompiler
                                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_substractiveModalCompositionComponent & inOperand) const ;
 
@@ -2658,15 +2383,7 @@ class GGS_C_5F_substractiveModalCompositionComponent : public GGS_AC_5F_machineD
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_substractiveModalCompositionComponent ;
 
 #include "separateHeaderFor_C_5F_substractiveModalCompositionComponent.h"
 
@@ -2697,6 +2414,7 @@ class GGS_C_5F_additiveModalCompositionComponent : public GGS_AC_5F_machineDefin
                                                                           const class GGS__5B_Mode_5D_ & inOperand1,
                                                                           Compiler * inCompiler
                                                                           COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_additiveModalCompositionComponent & inOperand) const ;
 
@@ -2712,15 +2430,7 @@ class GGS_C_5F_additiveModalCompositionComponent : public GGS_AC_5F_machineDefin
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_additiveModalCompositionComponent ;
 
 #include "separateHeaderFor_C_5F_additiveModalCompositionComponent.h"
 
@@ -2751,6 +2461,7 @@ class GGS_C_5F_trans : public GGS_AC_5F_machineDefinition {
                                               const class GGS_AC_5F_boolExpression & inOperand1,
                                               Compiler * inCompiler
                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_trans & inOperand) const ;
 
@@ -2766,15 +2477,7 @@ class GGS_C_5F_trans : public GGS_AC_5F_machineDefinition {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_trans ;
 
 #include "separateHeaderFor_C_5F_trans.h"
 
@@ -2805,6 +2508,7 @@ class GGS_C_5F_importMachine : public GGS_AC_5F_machineDefinition {
                                                       const class GGS__5B_L_5F_translationVectorElement_5D_ & inOperand1,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_importMachine & inOperand) const ;
 
@@ -2820,15 +2524,7 @@ class GGS_C_5F_importMachine : public GGS_AC_5F_machineDefinition {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_importMachine ;
 
 #include "separateHeaderFor_C_5F_importMachine.h"
 
@@ -2853,7 +2549,6 @@ class DownEnumerator__5B_L_5F_statesDefinition_5D_ final {
 
 //--- Current element access
   public: class GGS_L_5F_statesDefinition current (LOCATION_ARGS) const ;
-  public: class GGS_L_5F_statesDefinition current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_L_5F_statesDefinition> mSharedArray ;
@@ -2882,7 +2577,6 @@ class UpEnumerator__5B_L_5F_statesDefinition_5D_ final {
 
 //--- Current element access
   public: class GGS_L_5F_statesDefinition current (LOCATION_ARGS) const ;
-  public: class GGS_L_5F_statesDefinition current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_L_5F_statesDefinition> mSharedArray ;
@@ -2891,7 +2585,7 @@ class UpEnumerator__5B_L_5F_statesDefinition_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_L_5F_statesDefinition_5D_ final : public AC_GALGAS_root {
+class GGS__5B_L_5F_statesDefinition_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_L_5F_statesDefinition> mSharedArray ;
   private: bool mIsValid ;
@@ -2903,23 +2597,24 @@ class GGS__5B_L_5F_statesDefinition_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_L_5F_statesDefinition_5D_ (const GGS__5B_L_5F_statesDefinition_5D_ & inSource) ;
   public: GGS__5B_L_5F_statesDefinition_5D_ & operator = (const GGS__5B_L_5F_statesDefinition_5D_ & inSource) ;
 
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_L_5F_statesDefinition_5D_ ;
+ friend class DownEnumerator__5B_L_5F_statesDefinition_5D_ ;
+
 //--------------------------------- Direct access
   public: void removeAll (void) ;
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_L_5F_statesDefinition_5D_ init (Compiler * inCompiler
-                                                         COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_L_5F_statesDefinition_5D_ init (LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_L_5F_statesDefinition_5D_ inOperand,
                                     Compiler * inCompiler
@@ -2932,6 +2627,9 @@ class GGS__5B_L_5F_statesDefinition_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_L_5F_statesDefinition_5D_ add_operation (const GGS__5B_L_5F_statesDefinition_5D_ & inOperand,
                                                            Compiler * inCompiler
                                                            COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -3001,18 +2699,7 @@ class GGS__5B_L_5F_statesDefinition_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_L_5F_statesDefinition_5D_ ;
-  friend class DownEnumerator__5B_L_5F_statesDefinition_5D_ ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_L_5F_statesDefinition_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [L_stateDefinitionElement] array
@@ -3035,7 +2722,6 @@ class DownEnumerator__5B_L_5F_stateDefinitionElement_5D_ final {
 
 //--- Current element access
   public: class GGS_L_5F_stateDefinitionElement current (LOCATION_ARGS) const ;
-  public: class GGS_L_5F_stateDefinitionElement current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_L_5F_stateDefinitionElement> mSharedArray ;
@@ -3064,7 +2750,6 @@ class UpEnumerator__5B_L_5F_stateDefinitionElement_5D_ final {
 
 //--- Current element access
   public: class GGS_L_5F_stateDefinitionElement current (LOCATION_ARGS) const ;
-  public: class GGS_L_5F_stateDefinitionElement current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_L_5F_stateDefinitionElement> mSharedArray ;
@@ -3073,7 +2758,7 @@ class UpEnumerator__5B_L_5F_stateDefinitionElement_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_L_5F_stateDefinitionElement_5D_ final : public AC_GALGAS_root {
+class GGS__5B_L_5F_stateDefinitionElement_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_L_5F_stateDefinitionElement> mSharedArray ;
   private: bool mIsValid ;
@@ -3085,23 +2770,24 @@ class GGS__5B_L_5F_stateDefinitionElement_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_L_5F_stateDefinitionElement_5D_ (const GGS__5B_L_5F_stateDefinitionElement_5D_ & inSource) ;
   public: GGS__5B_L_5F_stateDefinitionElement_5D_ & operator = (const GGS__5B_L_5F_stateDefinitionElement_5D_ & inSource) ;
 
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_L_5F_stateDefinitionElement_5D_ ;
+ friend class DownEnumerator__5B_L_5F_stateDefinitionElement_5D_ ;
+
 //--------------------------------- Direct access
   public: void removeAll (void) ;
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_L_5F_stateDefinitionElement_5D_ init (Compiler * inCompiler
-                                                               COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_L_5F_stateDefinitionElement_5D_ init (LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_L_5F_stateDefinitionElement_5D_ inOperand,
                                     Compiler * inCompiler
@@ -3114,6 +2800,9 @@ class GGS__5B_L_5F_stateDefinitionElement_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_L_5F_stateDefinitionElement_5D_ add_operation (const GGS__5B_L_5F_stateDefinitionElement_5D_ & inOperand,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -3183,18 +2872,7 @@ class GGS__5B_L_5F_stateDefinitionElement_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_L_5F_stateDefinitionElement_5D_ ;
-  friend class DownEnumerator__5B_L_5F_stateDefinitionElement_5D_ ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_L_5F_stateDefinitionElement_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @C_5F_explicitAutomatonDefinition reference class
@@ -3235,6 +2913,7 @@ class GGS_C_5F_explicitAutomatonDefinition : public GGS_AC_5F_machineDefinition 
                                                                                 const class GGS_location & inOperand4,
                                                                                 Compiler * inCompiler
                                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_explicitAutomatonDefinition & inOperand) const ;
 
@@ -3250,15 +2929,7 @@ class GGS_C_5F_explicitAutomatonDefinition : public GGS_AC_5F_machineDefinition 
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_explicitAutomatonDefinition ;
 
 #include "separateHeaderFor_C_5F_explicitAutomatonDefinition.h"
 
@@ -3285,6 +2956,7 @@ class GGS_C_5F_boolToSeqExpression : public GGS_AC_5F_machineDefinition {
   public: static GGS_C_5F_boolToSeqExpression init_21_ (const class GGS_AC_5F_boolExpression & inOperand0,
                                                         Compiler * inCompiler
                                                         COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_boolToSeqExpression & inOperand) const ;
 
@@ -3300,15 +2972,7 @@ class GGS_C_5F_boolToSeqExpression : public GGS_AC_5F_machineDefinition {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_boolToSeqExpression ;
 
 #include "separateHeaderFor_C_5F_boolToSeqExpression.h"
 
@@ -3343,6 +3007,7 @@ class GGS_C_5F_existsDefinition : public GGS_AC_5F_machineDefinition {
                                                              const class GGS_AC_5F_machineDefinition & inOperand2,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_existsDefinition & inOperand) const ;
 
@@ -3358,15 +3023,7 @@ class GGS_C_5F_existsDefinition : public GGS_AC_5F_machineDefinition {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_existsDefinition ;
 
 #include "separateHeaderFor_C_5F_existsDefinition.h"
 
@@ -3401,6 +3058,7 @@ class GGS_C_5F_forallDefinition : public GGS_AC_5F_machineDefinition {
                                                              const class GGS_AC_5F_machineDefinition & inOperand2,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_forallDefinition & inOperand) const ;
 
@@ -3416,15 +3074,7 @@ class GGS_C_5F_forallDefinition : public GGS_AC_5F_machineDefinition {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_forallDefinition ;
 
 #include "separateHeaderFor_C_5F_forallDefinition.h"
 
@@ -3455,6 +3105,7 @@ class GGS_C_5F_parallelComposition : public GGS_AC_5F_machineDefinition {
                                                             const class GGS_AC_5F_machineDefinition & inOperand1,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_parallelComposition & inOperand) const ;
 
@@ -3470,15 +3121,7 @@ class GGS_C_5F_parallelComposition : public GGS_AC_5F_machineDefinition {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_parallelComposition ;
 
 #include "separateHeaderFor_C_5F_parallelComposition.h"
 
@@ -3509,6 +3152,7 @@ class GGS_C_5F_orComposition : public GGS_AC_5F_machineDefinition {
                                                       const class GGS_AC_5F_machineDefinition & inOperand1,
                                                       Compiler * inCompiler
                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_orComposition & inOperand) const ;
 
@@ -3524,15 +3168,7 @@ class GGS_C_5F_orComposition : public GGS_AC_5F_machineDefinition {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_orComposition ;
 
 #include "separateHeaderFor_C_5F_orComposition.h"
 
@@ -3567,6 +3203,7 @@ class GGS_C_5F_strongModalComposition : public GGS_AC_5F_machineDefinition {
                                                                    const class GGS_AC_5F_machineDefinition & inOperand2,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_strongModalComposition & inOperand) const ;
 
@@ -3582,15 +3219,7 @@ class GGS_C_5F_strongModalComposition : public GGS_AC_5F_machineDefinition {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_strongModalComposition ;
 
 #include "separateHeaderFor_C_5F_strongModalComposition.h"
 
@@ -3625,6 +3254,7 @@ class GGS_C_5F_weakModalComposition : public GGS_AC_5F_machineDefinition {
                                                                  const class GGS_AC_5F_machineDefinition & inOperand2,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_weakModalComposition & inOperand) const ;
 
@@ -3640,15 +3270,7 @@ class GGS_C_5F_weakModalComposition : public GGS_AC_5F_machineDefinition {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_weakModalComposition ;
 
 #include "separateHeaderFor_C_5F_weakModalComposition.h"
 
@@ -3675,6 +3297,7 @@ class GGS_C_5F_fullSaturationOperation : public GGS_AC_5F_machineDefinition {
   public: static GGS_C_5F_fullSaturationOperation init_21_ (const class GGS_AC_5F_machineDefinition & inOperand0,
                                                             Compiler * inCompiler
                                                             COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_fullSaturationOperation & inOperand) const ;
 
@@ -3690,15 +3313,7 @@ class GGS_C_5F_fullSaturationOperation : public GGS_AC_5F_machineDefinition {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_fullSaturationOperation ;
 
 #include "separateHeaderFor_C_5F_fullSaturationOperation.h"
 
@@ -3725,6 +3340,7 @@ class GGS_C_5F_complementationOperation : public GGS_AC_5F_machineDefinition {
   public: static GGS_C_5F_complementationOperation init_21_ (const class GGS_AC_5F_machineDefinition & inOperand0,
                                                              Compiler * inCompiler
                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_complementationOperation & inOperand) const ;
 
@@ -3740,15 +3356,7 @@ class GGS_C_5F_complementationOperation : public GGS_AC_5F_machineDefinition {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_complementationOperation ;
 
 #include "separateHeaderFor_C_5F_complementationOperation.h"
 
@@ -3775,6 +3383,7 @@ class GGS_C_5F_suppressTerminalStatesOperation : public GGS_AC_5F_machineDefinit
   public: static GGS_C_5F_suppressTerminalStatesOperation init_21_ (const class GGS_AC_5F_machineDefinition & inOperand0,
                                                                     Compiler * inCompiler
                                                                     COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_suppressTerminalStatesOperation & inOperand) const ;
 
@@ -3790,15 +3399,7 @@ class GGS_C_5F_suppressTerminalStatesOperation : public GGS_AC_5F_machineDefinit
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_suppressTerminalStatesOperation ;
 
 #include "separateHeaderFor_C_5F_suppressTerminalStatesOperation.h"
 
@@ -3825,6 +3426,7 @@ class GGS_C_5F_suppressInitialStatesOperation : public GGS_AC_5F_machineDefiniti
   public: static GGS_C_5F_suppressInitialStatesOperation init_21_ (const class GGS_AC_5F_machineDefinition & inOperand0,
                                                                    Compiler * inCompiler
                                                                    COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_suppressInitialStatesOperation & inOperand) const ;
 
@@ -3840,15 +3442,7 @@ class GGS_C_5F_suppressInitialStatesOperation : public GGS_AC_5F_machineDefiniti
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_suppressInitialStatesOperation ;
 
 #include "separateHeaderFor_C_5F_suppressInitialStatesOperation.h"
 
@@ -3871,6 +3465,7 @@ class GGS_AC_5F_job : public AC_GALGAS_reference_class {
 //--------------------------------- Initializers
   public: static GGS_AC_5F_job init (Compiler * inCompiler
                                      COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_AC_5F_job & inOperand) const ;
 
@@ -3886,15 +3481,7 @@ class GGS_AC_5F_job : public AC_GALGAS_reference_class {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_AC_5F_job ;
 
 #include "separateHeaderFor_AC_5F_job.h"
 
@@ -3921,6 +3508,7 @@ class GGS_C_5F_machineDisplayStates : public GGS_AC_5F_job {
   public: static GGS_C_5F_machineDisplayStates init_21_ (const class GGS_u_33__32_ & inOperand0,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_machineDisplayStates & inOperand) const ;
 
@@ -3936,15 +3524,7 @@ class GGS_C_5F_machineDisplayStates : public GGS_AC_5F_job {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineDisplayStates ;
 
 #include "separateHeaderFor_C_5F_machineDisplayStates.h"
 
@@ -3971,6 +3551,7 @@ class GGS_C_5F_machineDisplayInitialStates : public GGS_AC_5F_job {
   public: static GGS_C_5F_machineDisplayInitialStates init_21_ (const class GGS_u_33__32_ & inOperand0,
                                                                 Compiler * inCompiler
                                                                 COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_machineDisplayInitialStates & inOperand) const ;
 
@@ -3986,15 +3567,7 @@ class GGS_C_5F_machineDisplayInitialStates : public GGS_AC_5F_job {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineDisplayInitialStates ;
 
 #include "separateHeaderFor_C_5F_machineDisplayInitialStates.h"
 
@@ -4021,6 +3594,7 @@ class GGS_C_5F_machineDisplayTerminalStates : public GGS_AC_5F_job {
   public: static GGS_C_5F_machineDisplayTerminalStates init_21_ (const class GGS_u_33__32_ & inOperand0,
                                                                  Compiler * inCompiler
                                                                  COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_machineDisplayTerminalStates & inOperand) const ;
 
@@ -4036,15 +3610,7 @@ class GGS_C_5F_machineDisplayTerminalStates : public GGS_AC_5F_job {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineDisplayTerminalStates ;
 
 #include "separateHeaderFor_C_5F_machineDisplayTerminalStates.h"
 
@@ -4071,6 +3637,7 @@ class GGS_C_5F_machineDisplayTransitions : public GGS_AC_5F_job {
   public: static GGS_C_5F_machineDisplayTransitions init_21_ (const class GGS_u_33__32_ & inOperand0,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_machineDisplayTransitions & inOperand) const ;
 
@@ -4086,15 +3653,7 @@ class GGS_C_5F_machineDisplayTransitions : public GGS_AC_5F_job {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineDisplayTransitions ;
 
 #include "separateHeaderFor_C_5F_machineDisplayTransitions.h"
 
@@ -4125,6 +3684,7 @@ class GGS_C_5F_machineCheck : public GGS_AC_5F_job {
                                                      const class GGS_bool & inOperand1,
                                                      Compiler * inCompiler
                                                      COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_machineCheck & inOperand) const ;
 
@@ -4140,15 +3700,7 @@ class GGS_C_5F_machineCheck : public GGS_AC_5F_job {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineCheck ;
 
 #include "separateHeaderFor_C_5F_machineCheck.h"
 
@@ -4179,6 +3731,7 @@ class GGS_C_5F_machineCheckIdentical : public GGS_AC_5F_job {
                                                               const class GGS_u_33__32_ & inOperand1,
                                                               Compiler * inCompiler
                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_machineCheckIdentical & inOperand) const ;
 
@@ -4194,15 +3747,7 @@ class GGS_C_5F_machineCheckIdentical : public GGS_AC_5F_job {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineCheckIdentical ;
 
 #include "separateHeaderFor_C_5F_machineCheckIdentical.h"
 
@@ -4253,6 +3798,7 @@ class GGS_C_5F_machineComponent : public GGS_AC_5F_job {
                                                                              const class GGS_AC_5F_machineDefinition & inOperand6,
                                                                              Compiler * inCompiler
                                                                              COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_machineComponent & inOperand) const ;
 
@@ -4268,15 +3814,7 @@ class GGS_C_5F_machineComponent : public GGS_AC_5F_job {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineComponent ;
 
 #include "separateHeaderFor_C_5F_machineComponent.h"
 
@@ -4327,6 +3865,7 @@ class GGS_C_5F_machineDefinedByAdditiveModalComp : public GGS_AC_5F_job {
                                                                                               const class GGS__5B_Mode_5D_ & inOperand6,
                                                                                               Compiler * inCompiler
                                                                                               COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_machineDefinedByAdditiveModalComp & inOperand) const ;
 
@@ -4342,15 +3881,7 @@ class GGS_C_5F_machineDefinedByAdditiveModalComp : public GGS_AC_5F_job {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineDefinedByAdditiveModalComp ;
 
 #include "separateHeaderFor_C_5F_machineDefinedByAdditiveModalComp.h"
 
@@ -4401,6 +3932,7 @@ class GGS_C_5F_machineDefinedBySubstractiveModalComp : public GGS_AC_5F_job {
                                                                                                   const class GGS__5B_Mode_5D_ & inOperand6,
                                                                                                   Compiler * inCompiler
                                                                                                   COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_machineDefinedBySubstractiveModalComp & inOperand) const ;
 
@@ -4416,15 +3948,7 @@ class GGS_C_5F_machineDefinedBySubstractiveModalComp : public GGS_AC_5F_job {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineDefinedBySubstractiveModalComp ;
 
 #include "separateHeaderFor_C_5F_machineDefinedBySubstractiveModalComp.h"
 
@@ -4432,7 +3956,7 @@ extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_machineDefinedByS
 // Phase 1: @L_inputConfigurationForScenarioElement struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_L_5F_inputConfigurationForScenarioElement final : public AC_GALGAS_root {
+class GGS_L_5F_inputConfigurationForScenarioElement final {
 //--------------------------------- Properties
   public: GGS_lu_33__32_ mProperty_mInputValue ;
   public: inline GGS_lu_33__32_ readProperty_mInputValue (void) const {
@@ -4440,8 +3964,8 @@ class GGS_L_5F_inputConfigurationForScenarioElement final : public AC_GALGAS_roo
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_L_5F_inputConfigurationForScenarioElement (void) ;
@@ -4469,9 +3993,10 @@ class GGS_L_5F_inputConfigurationForScenarioElement final : public AC_GALGAS_roo
   public: static GGS_L_5F_inputConfigurationForScenarioElement init_21_ (const class GGS_lu_33__32_ & inOperand0,
                                                                          Compiler * inCompiler
                                                                          COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -4485,15 +4010,7 @@ class GGS_L_5F_inputConfigurationForScenarioElement final : public AC_GALGAS_roo
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_L_5F_inputConfigurationForScenarioElement ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [L_inputConfigurationForScenarioElement] array
@@ -4516,7 +4033,6 @@ class DownEnumerator__5B_L_5F_inputConfigurationForScenarioElement_5D_ final {
 
 //--- Current element access
   public: class GGS_L_5F_inputConfigurationForScenarioElement current (LOCATION_ARGS) const ;
-  public: class GGS_L_5F_inputConfigurationForScenarioElement current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_L_5F_inputConfigurationForScenarioElement> mSharedArray ;
@@ -4545,7 +4061,6 @@ class UpEnumerator__5B_L_5F_inputConfigurationForScenarioElement_5D_ final {
 
 //--- Current element access
   public: class GGS_L_5F_inputConfigurationForScenarioElement current (LOCATION_ARGS) const ;
-  public: class GGS_L_5F_inputConfigurationForScenarioElement current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_L_5F_inputConfigurationForScenarioElement> mSharedArray ;
@@ -4554,7 +4069,7 @@ class UpEnumerator__5B_L_5F_inputConfigurationForScenarioElement_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ final : public AC_GALGAS_root {
+class GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_L_5F_inputConfigurationForScenarioElement> mSharedArray ;
   private: bool mIsValid ;
@@ -4566,23 +4081,24 @@ class GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ final : public AC_GA
   public: GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ (const GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ & inSource) ;
   public: GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ & operator = (const GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ & inSource) ;
 
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_L_5F_inputConfigurationForScenarioElement_5D_ ;
+ friend class DownEnumerator__5B_L_5F_inputConfigurationForScenarioElement_5D_ ;
+
 //--------------------------------- Direct access
   public: void removeAll (void) ;
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ init (Compiler * inCompiler
-                                                                             COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ init (LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ inOperand,
                                     Compiler * inCompiler
@@ -4595,6 +4111,9 @@ class GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ final : public AC_GA
   public: GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ add_operation (const GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ & inOperand,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -4664,24 +4183,13 @@ class GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ final : public AC_GA
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_L_5F_inputConfigurationForScenarioElement_5D_ ;
-  friend class DownEnumerator__5B_L_5F_inputConfigurationForScenarioElement_5D_ ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_L_5F_inputConfigurationForScenarioElement_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @L_inputScenarioElement struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_L_5F_inputScenarioElement final : public AC_GALGAS_root {
+class GGS_L_5F_inputScenarioElement final {
 //--------------------------------- Properties
   public: GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ mProperty_mInputConfiguration ;
   public: inline GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ readProperty_mInputConfiguration (void) const {
@@ -4689,8 +4197,8 @@ class GGS_L_5F_inputScenarioElement final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_L_5F_inputScenarioElement (void) ;
@@ -4718,9 +4226,10 @@ class GGS_L_5F_inputScenarioElement final : public AC_GALGAS_root {
   public: static GGS_L_5F_inputScenarioElement init_21_ (const class GGS__5B_L_5F_inputConfigurationForScenarioElement_5D_ & inOperand0,
                                                          Compiler * inCompiler
                                                          COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -4734,15 +4243,7 @@ class GGS_L_5F_inputScenarioElement final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_L_5F_inputScenarioElement ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [L_inputScenarioElement] array
@@ -4765,7 +4266,6 @@ class DownEnumerator__5B_L_5F_inputScenarioElement_5D_ final {
 
 //--- Current element access
   public: class GGS_L_5F_inputScenarioElement current (LOCATION_ARGS) const ;
-  public: class GGS_L_5F_inputScenarioElement current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_L_5F_inputScenarioElement> mSharedArray ;
@@ -4794,7 +4294,6 @@ class UpEnumerator__5B_L_5F_inputScenarioElement_5D_ final {
 
 //--- Current element access
   public: class GGS_L_5F_inputScenarioElement current (LOCATION_ARGS) const ;
-  public: class GGS_L_5F_inputScenarioElement current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_L_5F_inputScenarioElement> mSharedArray ;
@@ -4803,7 +4302,7 @@ class UpEnumerator__5B_L_5F_inputScenarioElement_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_L_5F_inputScenarioElement_5D_ final : public AC_GALGAS_root {
+class GGS__5B_L_5F_inputScenarioElement_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_L_5F_inputScenarioElement> mSharedArray ;
   private: bool mIsValid ;
@@ -4815,23 +4314,24 @@ class GGS__5B_L_5F_inputScenarioElement_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_L_5F_inputScenarioElement_5D_ (const GGS__5B_L_5F_inputScenarioElement_5D_ & inSource) ;
   public: GGS__5B_L_5F_inputScenarioElement_5D_ & operator = (const GGS__5B_L_5F_inputScenarioElement_5D_ & inSource) ;
 
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_L_5F_inputScenarioElement_5D_ ;
+ friend class DownEnumerator__5B_L_5F_inputScenarioElement_5D_ ;
+
 //--------------------------------- Direct access
   public: void removeAll (void) ;
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_L_5F_inputScenarioElement_5D_ init (Compiler * inCompiler
-                                                             COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_L_5F_inputScenarioElement_5D_ init (LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_L_5F_inputScenarioElement_5D_ inOperand,
                                     Compiler * inCompiler
@@ -4844,6 +4344,9 @@ class GGS__5B_L_5F_inputScenarioElement_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_L_5F_inputScenarioElement_5D_ add_operation (const GGS__5B_L_5F_inputScenarioElement_5D_ & inOperand,
                                                                Compiler * inCompiler
                                                                COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -4913,24 +4416,13 @@ class GGS__5B_L_5F_inputScenarioElement_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_L_5F_inputScenarioElement_5D_ ;
-  friend class DownEnumerator__5B_L_5F_inputScenarioElement_5D_ ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_L_5F_inputScenarioElement_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @L_scenario struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_L_5F_scenario final : public AC_GALGAS_root {
+class GGS_L_5F_scenario final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_mScenarioTitle ;
   public: inline GGS_lstring readProperty_mScenarioTitle (void) const {
@@ -4943,8 +4435,8 @@ class GGS_L_5F_scenario final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_L_5F_scenario (void) ;
@@ -4978,9 +4470,10 @@ class GGS_L_5F_scenario final : public AC_GALGAS_root {
                                                  const class GGS__5B_L_5F_inputScenarioElement_5D_ & inOperand1,
                                                  Compiler * inCompiler
                                                  COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -4994,15 +4487,7 @@ class GGS_L_5F_scenario final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_L_5F_scenario ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [L_scenario] array
@@ -5025,7 +4510,6 @@ class DownEnumerator__5B_L_5F_scenario_5D_ final {
 
 //--- Current element access
   public: class GGS_L_5F_scenario current (LOCATION_ARGS) const ;
-  public: class GGS_L_5F_scenario current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_L_5F_scenario> mSharedArray ;
@@ -5054,7 +4538,6 @@ class UpEnumerator__5B_L_5F_scenario_5D_ final {
 
 //--- Current element access
   public: class GGS_L_5F_scenario current (LOCATION_ARGS) const ;
-  public: class GGS_L_5F_scenario current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_L_5F_scenario> mSharedArray ;
@@ -5063,7 +4546,7 @@ class UpEnumerator__5B_L_5F_scenario_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_L_5F_scenario_5D_ final : public AC_GALGAS_root {
+class GGS__5B_L_5F_scenario_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_L_5F_scenario> mSharedArray ;
   private: bool mIsValid ;
@@ -5075,23 +4558,24 @@ class GGS__5B_L_5F_scenario_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_L_5F_scenario_5D_ (const GGS__5B_L_5F_scenario_5D_ & inSource) ;
   public: GGS__5B_L_5F_scenario_5D_ & operator = (const GGS__5B_L_5F_scenario_5D_ & inSource) ;
 
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_L_5F_scenario_5D_ ;
+ friend class DownEnumerator__5B_L_5F_scenario_5D_ ;
+
 //--------------------------------- Direct access
   public: void removeAll (void) ;
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_L_5F_scenario_5D_ init (Compiler * inCompiler
-                                                 COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_L_5F_scenario_5D_ init (LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_L_5F_scenario_5D_ inOperand,
                                     Compiler * inCompiler
@@ -5104,6 +4588,9 @@ class GGS__5B_L_5F_scenario_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_L_5F_scenario_5D_ add_operation (const GGS__5B_L_5F_scenario_5D_ & inOperand,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -5173,18 +4660,7 @@ class GGS__5B_L_5F_scenario_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_L_5F_scenario_5D_ ;
-  friend class DownEnumerator__5B_L_5F_scenario_5D_ ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_L_5F_scenario_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @C_5F_scenarioComponent reference class
@@ -5225,6 +4701,7 @@ class GGS_C_5F_scenarioComponent : public GGS_AC_5F_job {
                                                                       const class GGS__5B_L_5F_scenario_5D_ & inOperand4,
                                                                       Compiler * inCompiler
                                                                       COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_C_5F_scenarioComponent & inOperand) const ;
 
@@ -5240,15 +4717,7 @@ class GGS_C_5F_scenarioComponent : public GGS_AC_5F_job {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_C_5F_scenarioComponent ;
 
 #include "separateHeaderFor_C_5F_scenarioComponent.h"
 
@@ -5271,6 +4740,7 @@ class GGS_typeDisplayBDDstats : public GGS_AC_5F_job {
 //--------------------------------- Initializers
   public: static GGS_typeDisplayBDDstats init (Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) ;
+
 //--------------------------------- Comparison
   public: ComparisonResult objectCompare (const GGS_typeDisplayBDDstats & inOperand) const ;
 
@@ -5286,15 +4756,7 @@ class GGS_typeDisplayBDDstats : public GGS_AC_5F_job {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_typeDisplayBDDstats ;
 
 #include "separateHeaderFor_typeDisplayBDDstats.h"
 
@@ -5328,9 +4790,9 @@ class DownEnumerator_M_5F_machinesMap final {
 
   public: class GGS__5B_string_5D_ current_mNameList (LOCATION_ARGS) const ;
 
-  public: class GGS_M_5F_machinesMap_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_machinesMap_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: DownEnumerator_M_5F_machinesMap (const DownEnumerator_M_5F_machinesMap &) = delete ;
@@ -5356,9 +4818,9 @@ class UpEnumerator_M_5F_machinesMap final {
   public: class GGS_u_33__32_ current_mInputAndInternalVariableCount (LOCATION_ARGS) const ;
   public: class GGS_M_5F_variablesMap current_mVariablesMap (LOCATION_ARGS) const ;
   public: class GGS__5B_string_5D_ current_mNameList (LOCATION_ARGS) const ;
-  public: class GGS_M_5F_machinesMap_2E_element current (LOCATION_ARGS) const ;
+  public: class GGS_M_5F_machinesMap_2D_element current (LOCATION_ARGS) const ;
 
-  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element>> mInfoArray ;
+  private: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2D_element>> mInfoArray ;
   private: int32_t mIndex ;
 
   private: UpEnumerator_M_5F_machinesMap (const UpEnumerator_M_5F_machinesMap &) = delete ;
@@ -5367,16 +4829,16 @@ class UpEnumerator_M_5F_machinesMap final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_machinesMap final : public AC_GALGAS_root {
+class GGS_M_5F_machinesMap final {
 
 //--- Private property
-  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_machinesMap_2E_element>> mSharedRoot ;
+  private: OptionalSharedRef <GenericMapRoot <GGS_M_5F_machinesMap_2D_element>> mSharedRoot ;
 
 //--- Default constructor
   public: GGS_M_5F_machinesMap (void) ;
 
-//--- Virtual destructor
-  public: virtual ~ GGS_M_5F_machinesMap (void) ;
+//--- Destructor
+  public: ~ GGS_M_5F_machinesMap (void) ;
 
 //--- Handle copy
   public: GGS_M_5F_machinesMap (const GGS_M_5F_machinesMap & inSource) ;
@@ -5386,32 +4848,28 @@ class GGS_M_5F_machinesMap final : public AC_GALGAS_root {
   protected: void build (LOCATION_ARGS) ;
 
 //--- isValid
-  public: bool isValid (void) const override ;
+  public: bool isValid (void) const ;
 
 //--- Drop
-  public: void drop (void) override ;
-
-//--- Description
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 
 
 //--- performInsert
-  protected: void performInsert (const class GGS_M_5F_machinesMap_2E_element & inElement,
+  protected: void performInsert (const class GGS_M_5F_machinesMap_2D_element & inElement,
                                  const char * inInsertErrorMessage,
                                  const char * inShadowErrorMessage,
                                  Compiler * inCompiler
                                  COMMA_LOCATION_ARGS) ;
 
 //--- infoForKey
-  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element> infoForKey (const String & inKey) const ;
+  protected: const SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2D_element> infoForKey (const String & inKey) const ;
 
 //--- Count
   public: int32_t count (void) const ;
 
 //--- sortedInfoArray
-  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2E_element>> sortedInfoArray (void) const ;
+  protected: GenericArray <SharedGenericPtrWithValueSemantics <GGS_M_5F_machinesMap_2D_element>> sortedInfoArray (void) const ;
 
 //--- findNearestKey
   protected: void findNearestKey (const String & inKey,
@@ -5420,11 +4878,10 @@ class GGS_M_5F_machinesMap final : public AC_GALGAS_root {
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_machinesMap init (Compiler * inCompiler
-                                            COMMA_LOCATION_ARGS) ;
-//--------------------------------- GALGAS class functions
-  public: static class GGS_M_5F_machinesMap class_func_mapWithMapToOverride (const class GGS_M_5F_machinesMap & inOperand0
-                                                                             COMMA_LOCATION_ARGS) ;
+  public: static GGS_M_5F_machinesMap init (LOCATION_ARGS) ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -5490,58 +4947,24 @@ class GGS_M_5F_machinesMap final : public AC_GALGAS_root {
 
   public: class GGS_u_33__32_ getter_count (LOCATION_ARGS) const ;
 
-  public: class GGS_bool getter_hasKeyAtLevel (const class GGS_string & constinOperand0,
-                                               const class GGS_u_33__32_ & constinOperand1
-                                               COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_lstring_5D_ getter_keyList (Compiler * inCompiler
-                                                    COMMA_LOCATION_ARGS) const ;
+  public: class GGS__5B_lstring_5D_ getter_keyList (LOCATION_ARGS) const ;
 
   public: class GGS_stringset getter_keySet (Compiler * inCompiler
                                              COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_levels (LOCATION_ARGS) const ;
 
   public: class GGS_location getter_locationForKey (const class GGS_string & constinOperand0,
                                                     Compiler * inCompiler
                                                     COMMA_LOCATION_ARGS) const ;
 
-  public: class GGS_u_33__32_ getter_mIndexForKey (const class GGS_string & constinOperand0,
-                                                   Compiler * inCompiler
-                                                   COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_mInputAndInternalVariableCountForKey (const class GGS_string & constinOperand0,
-                                                                           Compiler * inCompiler
-                                                                           COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_u_33__32_ getter_mInputVariableCountForKey (const class GGS_string & constinOperand0,
-                                                                Compiler * inCompiler
-                                                                COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS__5B_string_5D_ getter_mNameListForKey (const class GGS_string & constinOperand0,
-                                                           Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_M_5F_variablesMap getter_mVariablesMapForKey (const class GGS_string & constinOperand0,
-                                                                  Compiler * inCompiler
-                                                                  COMMA_LOCATION_ARGS) const ;
-
-  public: class GGS_M_5F_machinesMap getter_overriddenMap (Compiler * inCompiler
-                                                           COMMA_LOCATION_ARGS) const ;
-
 
 //--------------------------------- Read subcripts
-  public: class GGS_M_5F_machinesMap_2E_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
+  public: class GGS_M_5F_machinesMap_2D_element_3F_ readSubscript__3F_ (const class GGS_string & in0,
                                                                         Compiler * inCompiler
                                                                         COMMA_LOCATION_ARGS) const ;
 
 
 
 //--------------------------------- Write subcripts
-
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
 //--------------------------------- Friend
   friend class UpEnumerator_M_5F_machinesMap ;
   friend class DownEnumerator_M_5F_machinesMap ;
@@ -5549,14 +4972,10 @@ class GGS_M_5F_machinesMap final : public AC_GALGAS_root {
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_machinesMap ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: @M_machinesMap.element struct
+// Phase 1: @M_machinesMap-element struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_machinesMap_2E_element final : public AC_GALGAS_root {
+class GGS_M_5F_machinesMap_2D_element final {
 //--------------------------------- Properties
   public: GGS_lstring mProperty_lkey ;
   public: inline GGS_lstring readProperty_lkey (void) const {
@@ -5589,11 +5008,11 @@ class GGS_M_5F_machinesMap_2E_element final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_machinesMap_2E_element (void) ;
+  public: GGS_M_5F_machinesMap_2D_element (void) ;
 
 //--------------------------------- Property setters
   public: inline void setter_setLkey (const GGS_lstring & inValue COMMA_UNUSED_LOCATION_ARGS) {
@@ -5624,7 +5043,7 @@ class GGS_M_5F_machinesMap_2E_element final : public AC_GALGAS_root {
   private: void setInitializedProperties (Compiler * inCompiler) ;
 
 //--------------------------------- Native constructor
-  public: GGS_M_5F_machinesMap_2E_element (const GGS_lstring & in_lkey,
+  public: GGS_M_5F_machinesMap_2D_element (const GGS_lstring & in_lkey,
                                            const GGS_u_33__32_ & in_mIndex,
                                            const GGS_u_33__32_ & in_mInputVariableCount,
                                            const GGS_u_33__32_ & in_mInputAndInternalVariableCount,
@@ -5632,15 +5051,15 @@ class GGS_M_5F_machinesMap_2E_element final : public AC_GALGAS_root {
                                            const GGS__5B_string_5D_ & in_mNameList) ;
 
 //--------------------------------- Copy constructor
-  public: GGS_M_5F_machinesMap_2E_element (const GGS_M_5F_machinesMap_2E_element & inSource) ;
+  public: GGS_M_5F_machinesMap_2D_element (const GGS_M_5F_machinesMap_2D_element & inSource) ;
 
 //--------------------------------- Assignment operator
-  public: GGS_M_5F_machinesMap_2E_element & operator = (const GGS_M_5F_machinesMap_2E_element & inSource) ;
+  public: GGS_M_5F_machinesMap_2D_element & operator = (const GGS_M_5F_machinesMap_2D_element & inSource) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS_M_5F_machinesMap_2E_element init_21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
+  public: static GGS_M_5F_machinesMap_2D_element init_21__21__21__21__21__21_ (const class GGS_lstring & inOperand0,
                                                                                const class GGS_u_33__32_ & inOperand1,
                                                                                const class GGS_u_33__32_ & inOperand2,
                                                                                const class GGS_u_33__32_ & inOperand3,
@@ -5648,9 +5067,10 @@ class GGS_M_5F_machinesMap_2E_element final : public AC_GALGAS_root {
                                                                                const class GGS__5B_string_5D_ & inOperand5,
                                                                                Compiler * inCompiler
                                                                                COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -5664,38 +5084,30 @@ class GGS_M_5F_machinesMap_2E_element final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
 
 //--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_machinesMap_2E_element ;
-
-//--------------------------------------------------------------------------------------------------
-// Phase 1: M_machinesMap.element? optional
+// Phase 1: M_machinesMap-element? optional
 //--------------------------------------------------------------------------------------------------
 
-class GGS_M_5F_machinesMap_2E_element_3F_ : public AC_GALGAS_root {
+class GGS_M_5F_machinesMap_2D_element_3F_ {
 //--------------------------------- Private property
-  private: GGS_M_5F_machinesMap_2E_element mValue ;
+  private: GGS_M_5F_machinesMap_2D_element mValue ;
   private: OptionalState mState ;
 
 //--------------------------------- Default constructor
-  public: GGS_M_5F_machinesMap_2E_element_3F_ (void) ;
+  public: GGS_M_5F_machinesMap_2D_element_3F_ (void) ;
 
 //--------------------------------- Constructor from unwrapped type
-  public: GGS_M_5F_machinesMap_2E_element_3F_ (const GGS_M_5F_machinesMap_2E_element & inSource) ;
+  public: GGS_M_5F_machinesMap_2D_element_3F_ (const GGS_M_5F_machinesMap_2D_element & inSource) ;
 
 //--------------------------------- nil initializer
-  public: static GGS_M_5F_machinesMap_2E_element_3F_ init_nil (void) ;
+  public: static GGS_M_5F_machinesMap_2D_element_3F_ init_nil (void) ;
 
   public: inline bool isNil (void) const { return mState == OptionalState::isNil ; }
 
   public: bool isValuated (void) const ;
-  public: inline GGS_M_5F_machinesMap_2E_element unwrappedValue (void) const {
+  public: inline GGS_M_5F_machinesMap_2D_element unwrappedValue (void) const {
     return mValue ;
   }
 
@@ -5710,16 +5122,16 @@ class GGS_M_5F_machinesMap_2E_element_3F_ : public AC_GALGAS_root {
 
   
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override ;
+  public: bool isValid (void) const ;
   
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -5733,15 +5145,7 @@ class GGS_M_5F_machinesMap_2E_element_3F_ : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_M_5F_machinesMap_2E_element_3F_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: [AC_job] array
@@ -5764,7 +5168,6 @@ class DownEnumerator__5B_AC_5F_job_5D_ final {
 
 //--- Current element access
   public: class GGS_AC_5F_job current (LOCATION_ARGS) const ;
-  public: class GGS_AC_5F_job current_entry (LOCATION_ARGS) const ; // Pour instruction for dans template
 
 //---- Properties
   private: const GenericArray <GGS_AC_5F_job> mSharedArray ;
@@ -5793,7 +5196,6 @@ class UpEnumerator__5B_AC_5F_job_5D_ final {
 
 //--- Current element access
   public: class GGS_AC_5F_job current (LOCATION_ARGS) const ;
-  public: class GGS_AC_5F_job current_entry (LOCATION_ARGS) const ;
 
 //---- Properties
   private: const GenericArray <GGS_AC_5F_job> mSharedArray ;
@@ -5802,7 +5204,7 @@ class UpEnumerator__5B_AC_5F_job_5D_ final {
 
 //--------------------------------------------------------------------------------------------------
 
-class GGS__5B_AC_5F_job_5D_ final : public AC_GALGAS_root {
+class GGS__5B_AC_5F_job_5D_ final {
 //--------------------------------- Private property
   private: GenericArray <GGS_AC_5F_job> mSharedArray ;
   private: bool mIsValid ;
@@ -5814,23 +5216,24 @@ class GGS__5B_AC_5F_job_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_AC_5F_job_5D_ (const GGS__5B_AC_5F_job_5D_ & inSource) ;
   public: GGS__5B_AC_5F_job_5D_ & operator = (const GGS__5B_AC_5F_job_5D_ & inSource) ;
 
+//--------------------------------- Friends
+ friend class UpEnumerator__5B_AC_5F_job_5D_ ;
+ friend class DownEnumerator__5B_AC_5F_job_5D_ ;
+
 //--------------------------------- Direct access
   public: void removeAll (void) ;
   public: inline uint32_t count (void) const { return uint32_t (mSharedArray.count ()) ; }
 
 //--- Methods that every type should implement
-  public: virtual bool isValid (void) const override { return mIsValid ; }
+  public: bool isValid (void) const { return mIsValid ; }
 
-  public: virtual void drop (void) override ;
-
-  public: virtual void description (String & ioString,
-                                    const int32_t inIndentation) const override ;
+  public: void drop (void) ;
 
 //-- Start of type generic part
 
 //--------------------------------- Initializers
-  public: static GGS__5B_AC_5F_job_5D_ init (Compiler * inCompiler
-                                             COMMA_LOCATION_ARGS) ;
+  public: static GGS__5B_AC_5F_job_5D_ init (LOCATION_ARGS) ;
+
 //--------------------------------- += operator
   public: void plusAssignOperation (const GGS__5B_AC_5F_job_5D_ inOperand,
                                     Compiler * inCompiler
@@ -5843,6 +5246,9 @@ class GGS__5B_AC_5F_job_5D_ final : public AC_GALGAS_root {
   public: GGS__5B_AC_5F_job_5D_ add_operation (const GGS__5B_AC_5F_job_5D_ & inOperand,
                                                Compiler * inCompiler
                                                COMMA_LOCATION_ARGS) const ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
 
 
 //--------------------------------- Setters
@@ -5912,24 +5318,13 @@ class GGS__5B_AC_5F_job_5D_ final : public AC_GALGAS_root {
                                     COMMA_LOCATION_ARGS) ;
 
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-//--------------------------------- Friend
-  friend class UpEnumerator__5B_AC_5F_job_5D_ ;
-  friend class DownEnumerator__5B_AC_5F_job_5D_ ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS__5B_AC_5F_job_5D_ ;
 
 //--------------------------------------------------------------------------------------------------
 // Phase 1: @semanticContext struct
 //--------------------------------------------------------------------------------------------------
 
-class GGS_semanticContext final : public AC_GALGAS_root {
+class GGS_semanticContext final {
 //--------------------------------- Properties
   public: GGS__5B_AC_5F_job_5D_ mProperty_componentsMap ;
   public: inline GGS__5B_AC_5F_job_5D_ readProperty_componentsMap (void) const {
@@ -5942,8 +5337,8 @@ class GGS_semanticContext final : public AC_GALGAS_root {
   }
 
 //--------------------------------- Accessors
-  public: VIRTUAL_IN_DEBUG bool isValid (void) const override ;
-  public: VIRTUAL_IN_DEBUG void drop (void) override ;
+  public: bool isValid (void) const ;
+  public: void drop (void) ;
 
 //--------------------------------- Default constructor
   public: GGS_semanticContext (void) ;
@@ -5977,9 +5372,10 @@ class GGS_semanticContext final : public AC_GALGAS_root {
                                                    const class GGS_M_5F_machinesMap & inOperand1,
                                                    Compiler * inCompiler
                                                    COMMA_LOCATION_ARGS) ;
-//--------------------------------- Implementation of func 'description'
-  public: void description (String & ioString,
-                            const int32_t inIndentation) const override ;
+
+//--------------------------------- 'description' getter
+  public: GGS_string getter_description (LOCATION_ARGS) const ;
+
 
 //--------------------------------- Setters
 
@@ -5993,15 +5389,7 @@ class GGS_semanticContext final : public AC_GALGAS_root {
 
 //--------------------------------- Write subcripts
 
-
-//--------------------------------- Introspection
-  public: const GALGAS_TypeDescriptor * staticTypeDescriptor (void) const override ;
-
 } ;
-
-//--------------------------------------------------------------------------------------------------
-
-extern const GALGAS_TypeDescriptor kTypeDescriptor_GALGAS_semanticContext ;
 
 //--------------------------------------------------------------------------------------------------
 //   LEXIQUE  sara_5F_scanner
@@ -6498,4 +5886,231 @@ class cParser_sara_5F_parser {
 void routine_performComputations_3F_ (const class GGS__5B_AC_5F_job_5D_ constinArgument0,
                                       Compiler * inCompiler
                                       COMMA_LOCATION_ARGS) ;
+
+//--------------------------------------------------------------------------------------------------
+//  GRAMMAR sara_grammar
+//--------------------------------------------------------------------------------------------------
+
+class cGrammar_sara_5F_grammar : public cParser_sara_5F_parser {
+//------------------------------------- 'component' non terminal
+//--- indexing
+  public: virtual void nt_component_indexing (Lexique_sara_5F_scanner * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_component_ (GGS_semanticContext & ioArgument0,
+                                      Lexique_sara_5F_scanner * inCompiler) ;
+
+//------------------------------------- 'definition_expression' non terminal
+//--- indexing
+  public: virtual void nt_definition_5F_expression_indexing (Lexique_sara_5F_scanner * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_definition_5F_expression_ (const GGS_semanticContext inArgument0,
+                                                     GGS_M_5F_variablesMap & ioArgument1,
+                                                     GGS_AC_5F_machineDefinition & outArgument2,
+                                                     Lexique_sara_5F_scanner * inCompiler) ;
+
+//------------------------------------- 'definition_expression_factor' non terminal
+//--- indexing
+  public: virtual void nt_definition_5F_expression_5F_factor_indexing (Lexique_sara_5F_scanner * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_definition_5F_expression_5F_factor_ (const GGS_semanticContext inArgument0,
+                                                               GGS_M_5F_variablesMap & ioArgument1,
+                                                               GGS_AC_5F_machineDefinition & outArgument2,
+                                                               Lexique_sara_5F_scanner * inCompiler) ;
+
+//------------------------------------- 'definition_expression_term' non terminal
+//--- indexing
+  public: virtual void nt_definition_5F_expression_5F_term_indexing (Lexique_sara_5F_scanner * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_definition_5F_expression_5F_term_ (const GGS_semanticContext inArgument0,
+                                                             GGS_M_5F_variablesMap & ioArgument1,
+                                                             GGS_AC_5F_machineDefinition & outArgument2,
+                                                             Lexique_sara_5F_scanner * inCompiler) ;
+
+//------------------------------------- 'explicit_automaton' non terminal
+//--- indexing
+  public: virtual void nt_explicit_5F_automaton_indexing (Lexique_sara_5F_scanner * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_explicit_5F_automaton_ (const GGS_semanticContext inArgument0,
+                                                  GGS_M_5F_variablesMap & ioArgument1,
+                                                  GGS_AC_5F_machineDefinition & outArgument2,
+                                                  Lexique_sara_5F_scanner * inCompiler) ;
+
+//------------------------------------- 'io_and_expression' non terminal
+//--- indexing
+  public: virtual void nt_io_5F_and_5F_expression_indexing (Lexique_sara_5F_scanner * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_io_5F_and_5F_expression_ (const GGS_semanticContext inArgument0,
+                                                    GGS_M_5F_variablesMap & ioArgument1,
+                                                    GGS_AC_5F_boolExpression & outArgument2,
+                                                    Lexique_sara_5F_scanner * inCompiler) ;
+
+//------------------------------------- 'io_bool_expression' non terminal
+//--- indexing
+  public: virtual void nt_io_5F_bool_5F_expression_indexing (Lexique_sara_5F_scanner * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_io_5F_bool_5F_expression_ (const GGS_semanticContext inArgument0,
+                                                     GGS_M_5F_variablesMap & ioArgument1,
+                                                     GGS_AC_5F_boolExpression & outArgument2,
+                                                     Lexique_sara_5F_scanner * inCompiler) ;
+
+//------------------------------------- 'io_primary' non terminal
+//--- indexing
+  public: virtual void nt_io_5F_primary_indexing (Lexique_sara_5F_scanner * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_io_5F_primary_ (const GGS_semanticContext inArgument0,
+                                          GGS_M_5F_variablesMap & ioArgument1,
+                                          GGS_AC_5F_boolExpression & outArgument2,
+                                          Lexique_sara_5F_scanner * inCompiler) ;
+
+//------------------------------------- 'modalcompadd_definition' non terminal
+//--- indexing
+  public: virtual void nt_modalcompadd_5F_definition_indexing (Lexique_sara_5F_scanner * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_modalcompadd_5F_definition_ (const GGS_semanticContext inArgument0,
+                                                       GGS_M_5F_variablesMap & ioArgument1,
+                                                       GGS_M_5F_modesMap & outArgument2,
+                                                       GGS__5B_Mode_5D_ & outArgument3,
+                                                       Lexique_sara_5F_scanner * inCompiler) ;
+
+//------------------------------------- 'modalcompsub_definition' non terminal
+//--- indexing
+  public: virtual void nt_modalcompsub_5F_definition_indexing (Lexique_sara_5F_scanner * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_modalcompsub_5F_definition_ (const GGS_semanticContext inArgument0,
+                                                       GGS_M_5F_variablesMap & ioArgument1,
+                                                       GGS_M_5F_modesMap & outArgument2,
+                                                       GGS__5B_Mode_5D_ & outArgument3,
+                                                       Lexique_sara_5F_scanner * inCompiler) ;
+
+//------------------------------------- 'start_symbol' non terminal
+//--- indexing
+  public: virtual void nt_start_5F_symbol_indexing (Lexique_sara_5F_scanner * inCompiler) ;
+
+//----------- '' label
+  public: virtual void nt_start_5F_symbol_ (Lexique_sara_5F_scanner * inCompiler) ;
+
+//--- Start symbol
+  public: static void performSourceFileParsing_ (Compiler * inCompiler,
+                                                 GGS_lstring inFileName
+                                                 COMMA_LOCATION_ARGS) ;
+
+  public: static void _performSourceStringParsing_ (Compiler * inCompiler,
+                                                    GGS_string inSourceString,
+                                                    GGS_string inNameString
+                                                    COMMA_LOCATION_ARGS) ;
+
+//--- Indexing
+  public: static void performIndexing (Compiler * inCompiler,
+                                       const String & inSourceFilePath) ;
+
+//--- Only lexical analysis
+  public: static void performOnlyLexicalAnalysis (Compiler * inCompiler,
+                                                  const String & inSourceFilePath) ;
+
+//--- Only syntax analysis
+  public: static void performOnlySyntaxAnalysis (Compiler * inCompiler,
+                                                 const String & inSourceFilePath) ;
+
+  public: virtual int32_t select_sara_5F_parser_0 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_1 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_2 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_3 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_4 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_5 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_6 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_7 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_8 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_9 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_10 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_11 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_12 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_13 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_14 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_15 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_16 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_17 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_18 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_19 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_20 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_21 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_22 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_23 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_24 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_25 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_26 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_27 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_28 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_29 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_30 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_31 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_32 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_33 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_34 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_35 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_36 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_37 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_38 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_39 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_40 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_41 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_42 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_43 (Lexique_sara_5F_scanner *) ;
+
+  public: virtual int32_t select_sara_5F_parser_44 (Lexique_sara_5F_scanner *) ;
+} ;
+
+//--------------------------------------------------------------------------------------------------
 

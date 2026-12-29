@@ -7,6 +7,8 @@
 #macSwiftApp
 #macAppBundleBaseName : "fr.irccyn"
 
+#build-source-with-extension "sara" #grammar sara_grammar #proc buildProject
+
 #lexical-style identifier : "Identifiers"
 #lexical-style keyWords : "Key words"
 #lexical-style machineNameStyle : "Machine names"

@@ -4,9 +4,9 @@
 //                                                                           *
 //---------------------------------------------------------------------------*
 
-case . "sara"
-#errorMessage "a '.sara' source file"
-grammar sara_grammar
-?sourceFilePath:@lstring inSourceFile {
-  grammar sara_grammar () in inSourceFile
+//case . "sara"
+//#errorMessage "a '.sara' source file"
+//grammar sara_grammar
+proc buildProject (?sourceFilePath: @string _inSourceFile) {
+//  grammar sara_grammar () in inSourceFile
 }
