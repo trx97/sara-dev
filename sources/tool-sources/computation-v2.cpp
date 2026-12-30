@@ -882,7 +882,7 @@ compute (Compiler * /* inCompiler */,
     }
   //--- Display initial configuration
     printBDD (currentState, ioSaraSystemArray ((int32_t) mProperty_mMachineIndex.u32 () COMMA_HERE).mNamesArray, 3) ;
-    uint64_t valuesCount = currentState.valueCount64 (shift) ;
+    uint64_t valuesCount = currentState.valueCount64 (variableCount) ;
   //--- Loop throught input sequence
     currentInput.gotoNextObject () ;
     while ((currentInput.hasCurrentObject ()) && (valuesCount == 1)) {
@@ -901,7 +901,7 @@ compute (Compiler * /* inCompiler */,
       currentState = currentState.existsOnBitsAfterNumber (variableCount) ;
     //--- Display current configuration
       printBDDWithoutHeader (currentState, ioSaraSystemArray ((int32_t) mProperty_mMachineIndex.u32 () COMMA_HERE).mNamesArray, (int32_t) variableCount, 3) ;
-      valuesCount = currentState.valueCount64 (shift) ;
+      valuesCount = currentState.valueCount64 (variableCount) ;
     //--- Goto next input
       currentInput.gotoNextObject () ;
     }
